@@ -1,0 +1,68 @@
+[
+  {
+    "question": "What does this lesson's citation validation establish?",
+    "options": [
+      "The cited source is true",
+      "The quote matches a chunk retrieved for the exact request and scope",
+      "The answer is fully entailed by the source",
+      "The user is authorized to every source"
+    ],
+    "answer": 1,
+    "explanation": "The check binds provenance and retrieval scope; truth and semantic entailment need separate evaluation."
+  },
+  {
+    "question": "Why include a source version and content digest?",
+    "options": [
+      "To prove the source can never change",
+      "To detect stale or altered content relative to the retrieved chunk",
+      "To make the quote more persuasive",
+      "To identify the user's group"
+    ],
+    "answer": 1,
+    "explanation": "Version and digest bind the citation to exact content rather than an ambiguous document name."
+  },
+  {
+    "question": "Who should supply the tenant or authorization scope used to validate a citation?",
+    "options": [
+      "The model in its citation JSON",
+      "The user's free-text prompt",
+      "Trusted server-side authorization and retrieval code",
+      "The document publisher"
+    ],
+    "answer": 2,
+    "explanation": "Security scope must come from trusted application identity, not model-generated fields."
+  },
+  {
+    "question": "A quote appears exactly in a retrieved chunk. What remains unproven?",
+    "options": [
+      "That the quote is present",
+      "That the chunk was retrieved",
+      "That the source is truthful and entails the full answer",
+      "That the chunk has a digest"
+    ],
+    "answer": 2,
+    "explanation": "Text matching confirms provenance, not truthfulness or semantic support."
+  },
+  {
+    "question": "What should the application do with a citation naming an un-retrieved chunk?",
+    "options": [
+      "Trust it if the source name looks familiar",
+      "Reject it as unverified",
+      "Fetch it with elevated permissions",
+      "Use the model's explanation as proof"
+    ],
+    "answer": 1,
+    "explanation": "Only chunks in the authorized retrieval result for this request are eligible."
+  },
+  {
+    "question": "Which citation URL strategy is safer?",
+    "options": [
+      "Render any URL proposed by the model",
+      "Build the display URL from a trusted server mapping for a validated source ID",
+      "Allow javascript: URLs if quoted",
+      "Skip source validation when a URL exists"
+    ],
+    "answer": 1,
+    "explanation": "Trusted server mappings prevent arbitrary model-provided links from becoming verified citations."
+  }
+]

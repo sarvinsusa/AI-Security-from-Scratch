@@ -1,0 +1,68 @@
+[
+  {
+    "question": "When should tenant and ACL filters be applied?",
+    "options": [
+      "After the model has seen all candidates",
+      "Before ranking and top-k",
+      "Only when citations are displayed",
+      "Only for tenants with unique group names"
+    ],
+    "answer": 1,
+    "explanation": "Pre-filtering prevents unauthorized documents from influencing candidate selection and result availability."
+  },
+  {
+    "question": "What is the danger of a caller-controlled namespace parameter?",
+    "options": [
+      "It may make tokenization slower",
+      "The caller may select another tenant's namespace",
+      "It changes document digests",
+      "It prevents vector search"
+    ],
+    "answer": 1,
+    "explanation": "Namespace selection must be derived from a trusted authenticated principal."
+  },
+  {
+    "question": "Two tenants both have a group named `finance`. What must the authorization filter include?",
+    "options": [
+      "Only the group name",
+      "Tenant identity and the caller's authorized groups",
+      "The user's query text",
+      "The vector score"
+    ],
+    "answer": 1,
+    "explanation": "Group names are not globally unique; scope them to the authenticated tenant."
+  },
+  {
+    "question": "Does a separate vector namespace replace user authentication?",
+    "options": [
+      "Yes, namespaces authenticate users",
+      "Yes, if document IDs are unique",
+      "No; trusted server-side identity must select the namespace",
+      "No, so namespaces have no security value"
+    ],
+    "answer": 2,
+    "explanation": "Namespaces can reduce accidental mixing, but the application still must authenticate and authorize the caller."
+  },
+  {
+    "question": "What should happen if a request lacks a trusted tenant identity?",
+    "options": [
+      "Search all tenants and filter the answer",
+      "Use a default tenant",
+      "Fail closed without global fallback",
+      "Ask the model to infer the tenant"
+    ],
+    "answer": 2,
+    "explanation": "An absent identity must not broaden access."
+  },
+  {
+    "question": "Which additional component commonly needs tenant scope?",
+    "options": [
+      "Only the nearest-neighbor index",
+      "Caches, deletion jobs, backups, logs, and administrative paths",
+      "Only the user interface",
+      "Only generated citations"
+    ],
+    "answer": 1,
+    "explanation": "Tenant isolation can fail in derived systems and operational workflows even when the main index is filtered."
+  }
+]

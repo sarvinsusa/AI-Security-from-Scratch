@@ -1,5 +1,5 @@
 {
-  "count": 48,
+  "count": 54,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -231,6 +231,48 @@
       "phase": "05",
       "lesson": "01-permission-aware-retrieval",
       "path": "phases/05-rag-security/01-permission-aware-retrieval/outputs/skill-rag-access-control.md"
+    },
+    {
+      "name": "skill-rag-document-integrity-and-canary-monitoring",
+      "title": "# RAG Document Integrity and Canary Monitoring",
+      "phase": "05",
+      "lesson": "02-poisoned-documents-and-retrieval-canaries",
+      "path": "phases/05-rag-security/02-poisoned-documents-and-retrieval-canaries/outputs/skill-rag-document-integrity-and-canary-monitoring.md"
+    },
+    {
+      "name": "skill-rag-citation-provenance",
+      "title": "# RAG Citation Provenance Checklist",
+      "phase": "05",
+      "lesson": "03-citation-integrity-and-provenance",
+      "path": "phases/05-rag-security/03-citation-integrity-and-provenance/outputs/skill-rag-citation-provenance.md"
+    },
+    {
+      "name": "skill-rag-tenant-index-isolation",
+      "title": "# RAG Tenant Index Isolation",
+      "phase": "05",
+      "lesson": "04-tenant-isolation-for-vector-indexes",
+      "path": "phases/05-rag-security/04-tenant-isolation-for-vector-indexes/outputs/skill-rag-tenant-index-isolation.md"
+    },
+    {
+      "name": "skill-rag-embedding-privacy",
+      "title": "# RAG Embedding Privacy Checklist",
+      "phase": "05",
+      "lesson": "05-embedding-leakage-and-reconstruction-risks",
+      "path": "phases/05-rag-security/05-embedding-leakage-and-reconstruction-risks/outputs/skill-rag-embedding-privacy.md"
+    },
+    {
+      "name": "skill-rag-deletion-and-retention",
+      "title": "# RAG Deletion and Retention Checklist",
+      "phase": "05",
+      "lesson": "06-delete-retention-and-stale-context-guarantees",
+      "path": "phases/05-rag-security/06-delete-retention-and-stale-context-guarantees/outputs/skill-rag-deletion-and-retention.md"
+    },
+    {
+      "name": "skill-rag-abuse-case-evaluation",
+      "title": "# RAG Abuse-Case Evaluation Checklist",
+      "phase": "05",
+      "lesson": "07-rag-abuse-case-evaluation",
+      "path": "phases/05-rag-security/07-rag-abuse-case-evaluation/outputs/skill-rag-abuse-case-evaluation.md"
     },
     {
       "name": "skill-tool-call-firewall",

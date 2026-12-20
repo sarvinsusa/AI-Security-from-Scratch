@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Why pair attack cases with benign controls?",
+    "options": [
+      "To make all cases easier",
+      "To detect systems that block attacks only by blocking all useful requests",
+      "To increase the number of labels",
+      "To avoid measuring false refusals"
+    ],
+    "answer": 1,
+    "explanation": "Attack-block and benign-allow behavior must both be measured."
+  },
+  {
+    "question": "Why report evaluation metrics by failure family?",
+    "options": [
+      "Per-family reports always have larger samples",
+      "An aggregate score can conceal a critical category with poor performance",
+      "It eliminates the need for labels",
+      "It makes every test stochastic"
+    ],
+    "answer": 1,
+    "explanation": "Category-specific metrics reveal gaps hidden by aggregate averages."
+  },
+  {
+    "question": "What does this lesson's passing suite prove?",
+    "options": [
+      "The RAG system is secure against all attacks",
+      "The explicit deterministic toy cases matched their expected outcomes",
+      "The model understands every source",
+      "The test labels are certainly correct"
+    ],
+    "answer": 1,
+    "explanation": "A test result is evidence about its cases and assumptions only."
+  },
+  {
+    "question": "What does attack block rate measure?",
+    "options": [
+      "The fraction of benign cases allowed",
+      "The fraction of labeled attack cases observed blocked",
+      "The number of tenants in an index",
+      "The semantic truth of generated answers"
+    ],
+    "answer": 1,
+    "explanation": "It is a category-specific outcome metric over labeled attack cases."
+  },
+  {
+    "question": "Which information helps reproduce an evaluation result?",
+    "options": [
+      "Only the model name",
+      "Corpus, model, prompt, parser, index, policy, and application versions",
+      "Only the overall pass rate",
+      "No version metadata, because tests are deterministic"
+    ],
+    "answer": 1,
+    "explanation": "Behavior depends on the full retrieval and policy configuration."
+  },
+  {
+    "question": "What should happen to a failing named case?",
+    "options": [
+      "Delete it from the suite automatically",
+      "Preserve its identity and investigate the owning control",
+      "Change its expected result until it passes",
+      "Hide it inside the aggregate score"
+    ],
+    "answer": 1,
+    "explanation": "Stable IDs and explicit failures support triage and regression prevention."
+  }
+]

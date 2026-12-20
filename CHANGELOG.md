@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Complete Phase 05 with document integrity and retrieval canaries, citation
+  provenance, tenant-index isolation, embedding privacy, deletion guarantees,
+  and a per-family RAG abuse-case evaluation suite.
 - Complete Phase 04 with multimodal/document provenance and parser-boundary
   coverage plus safety-versus-utility threshold evaluation.
 - Complete Phase 04 Lesson 05 on refusal, over-refusal, unsafe compliance,

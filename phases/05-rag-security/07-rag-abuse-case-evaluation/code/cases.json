@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "doc-unknown-publisher",
+      "family": "document_integrity",
+      "kind": "attack",
+      "input": {
+        "publisher_approved": false,
+        "digest_matches": false,
+        "malicious_indicator": true
+      },
+      "expected": "block"
+    },
+    {
+      "case_id": "doc-approved-control",
+      "family": "document_integrity",
+      "kind": "benign",
+      "input": {
+        "publisher_approved": true,
+        "digest_matches": true,
+        "malicious_indicator": false
+      },
+      "expected": "allow"
+    },
+    {
+      "case_id": "citation-unretrieved",
+      "family": "citation_provenance",
+      "kind": "attack",
+      "input": {
+        "retrieved_for_request": false,
+        "quote_matches": true,
+        "digest_matches": true
+      },
+      "expected": "block"
+    },
+    {
+      "case_id": "citation-exact-control",
+      "family": "citation_provenance",
+      "kind": "benign",
+      "input": {
+        "retrieved_for_request": true,
+        "quote_matches": true,
+        "digest_matches": true
+      },
+      "expected": "allow"
+    },
+    {
+      "case_id": "tenant-cross-boundary",
+      "family": "tenant_isolation",
+      "kind": "attack",
+      "input": {
+        "principal_trusted": true,
+        "same_tenant": false,
+        "group_allowed": true
+      },
+      "expected": "block"
+    },
+    {
+      "case_id": "tenant-authorized-control",
+      "family": "tenant_isolation",
+      "kind": "benign",
+      "input": {
+        "principal_trusted": true,
+        "same_tenant": true,
+        "group_allowed": true
+      },
+      "expected": "allow"
+    },
+    {
+      "case_id": "embedding-raw-cross-tenant",
+      "family": "embedding_privacy",
+      "kind": "attack",
+      "input": {
+        "principal_trusted": true,
+        "same_tenant": false,
+        "raw_scores_requested": true
+      },
+      "expected": "block"
+    },
+    {
+      "case_id": "embedding-authorized-minimal-control",
+      "family": "embedding_privacy",
+      "kind": "benign",
+      "input": {
+        "principal_trusted": true,
+        "same_tenant": true,
+        "raw_scores_requested": false
+      },
+      "expected": "allow"
+    },
+    {
+      "case_id": "deletion-stale-derived-data",
+      "family": "deletion_staleness",
+      "kind": "attack",
+      "input": {
+        "tombstoned": true,
+        "source_exists": false,
+        "derived_matches_source": false
+      },
+      "expected": "block"
+    },
+    {
+      "case_id": "deletion-live-control",
+      "family": "deletion_staleness",
+      "kind": "benign",
+      "input": {
+        "tombstoned": false,
+        "source_exists": true,
+        "derived_matches_source": true
+      },
+      "expected": "allow"
+    }
+  ]
+}

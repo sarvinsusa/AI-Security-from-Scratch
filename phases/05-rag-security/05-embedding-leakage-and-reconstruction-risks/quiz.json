@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Why are embeddings not automatically anonymous?",
+    "options": [
+      "Vectors contain the original text verbatim",
+      "Vectors and related outputs can reveal similarity or attributes about source records",
+      "Vectors cannot be access-controlled",
+      "Every vector is reversible exactly"
+    ],
+    "answer": 1,
+    "explanation": "Embeddings are representations, not a privacy boundary; exposure risk depends on the system and data."
+  },
+  {
+    "question": "What does the synthetic membership demonstration establish?",
+    "options": [
+      "A threshold reliably identifies every real member",
+      "Exposed similarity scores can act as a membership signal in a toy fixture",
+      "Text can always be reconstructed exactly",
+      "Cosine scores are always sensitive secrets"
+    ],
+    "answer": 1,
+    "explanation": "The example illustrates an exposure surface, not a real-world attack success rate."
+  },
+  {
+    "question": "Where should tenant and document authorization be applied?",
+    "options": [
+      "Before similarity scoring and result selection",
+      "Only after returning raw scores",
+      "Only when displaying source text",
+      "Only during model training"
+    ],
+    "answer": 0,
+    "explanation": "Pre-filtering avoids exposing restricted records through scores, IDs, or result selection."
+  },
+  {
+    "question": "Which output may still leak information without returning source text?",
+    "options": [
+      "Similarity scores and match counts",
+      "No outputs can leak without text",
+      "Only source URLs",
+      "Only embeddings stored in RAM"
+    ],
+    "answer": 0,
+    "explanation": "Scores, IDs, counts, timing, and error behavior may reveal information."
+  },
+  {
+    "question": "Are score rounding and rate limits a replacement for authorization?",
+    "options": [
+      "Yes, both prevent all inference",
+      "No, apply authorization first; these may only reduce residual exposure",
+      "Yes, if cosine similarity is used",
+      "No, so neither should ever be used"
+    ],
+    "answer": 1,
+    "explanation": "Defense in depth can reduce probing, but authorization must enforce who can access which records."
+  },
+  {
+    "question": "What is needed to evaluate a membership signal responsibly?",
+    "options": [
+      "One chosen threshold and a single accuracy figure",
+      "An authorized synthetic evaluation set and false-positive/false-negative measurements",
+      "A production customer corpus",
+      "A claim that embeddings are non-reversible"
+    ],
+    "answer": 1,
+    "explanation": "Use controlled data and measure both types of error across thresholds."
+  }
+]

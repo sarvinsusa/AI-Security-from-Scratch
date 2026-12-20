@@ -201,32 +201,32 @@
           "title": "Permission-aware retrieval"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "Poisoned documents and retrieval-time canaries"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "Citation integrity and provenance"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Tenant isolation for vector indexes"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Embedding leakage and reconstruction risks"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Delete, retention, and stale-context guarantees"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "RAG abuse-case evaluation"
         }
@@ -2267,6 +2267,289 @@
       "status": "complete"
     },
     {
+      "path": "phases/05-rag-security/02-poisoned-documents-and-retrieval-canaries",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/05-rag-security/01-permission-aware-retrieval"
+      ],
+      "tags": [
+        "RAG",
+        "poisoning",
+        "provenance",
+        "canaries"
+      ],
+      "objectives": [
+        "Verify document publisher and content against an approved snapshot",
+        "Quarantine unknown publishers and changed content",
+        "Use retrieval-time canaries as bounded detection signals"
+      ],
+      "exercises": [
+        "Add a signed publisher and version to an approved manifest",
+        "Monitor separate canaries without logging their marker values",
+        "Design review controls for a compromised approved publisher"
+      ],
+      "title": "Poisoned Documents and Retrieval-Time Canaries",
+      "phase": "05",
+      "url": "/learn/rag-security/poisoned-documents-and-retrieval-canaries",
+      "summary": "RAG security does not end at access control. A document can be malicious even",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 6,
+      "outputs": [
+        "phases/05-rag-security/02-poisoned-documents-and-retrieval-canaries/outputs/skill-rag-document-integrity-and-canary-monitoring.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/05-rag-security/03-citation-integrity-and-provenance",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/05-rag-security/01-permission-aware-retrieval",
+        "phases/05-rag-security/02-poisoned-documents-and-retrieval-canaries"
+      ],
+      "tags": [
+        "RAG",
+        "citations",
+        "provenance",
+        "integrity"
+      ],
+      "objectives": [
+        "Bind citations to exact retrieved chunks and content digests",
+        "Reject stale, fabricated, or cross-request citations",
+        "Distinguish provenance from truth and semantic entailment"
+      ],
+      "exercises": [
+        "Reject a quote retrieved under another tenant's scope",
+        "Derive source links from a trusted source mapping",
+        "Separate citation provenance checks from claim entailment"
+      ],
+      "title": "Citation Integrity and Provenance",
+      "phase": "05",
+      "url": "/learn/rag-security/citation-integrity-and-provenance",
+      "summary": "A generated answer can include a plausible-looking source link that was never",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 7,
+      "outputs": [
+        "phases/05-rag-security/03-citation-integrity-and-provenance/outputs/skill-rag-citation-provenance.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/05-rag-security/04-tenant-isolation-for-vector-indexes",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/05-rag-security/01-permission-aware-retrieval"
+      ],
+      "tags": [
+        "RAG",
+        "tenant-isolation",
+        "vector-index",
+        "access-control"
+      ],
+      "objectives": [
+        "Select vector namespaces from trusted tenant identity",
+        "Filter tenant and group ACLs before ranking and top-k",
+        "Identify tenant leaks through caches and operational paths"
+      ],
+      "exercises": [
+        "Scope cache keys by tenant and authorization state",
+        "Handle index records with mismatched tenant metadata",
+        "Compare shared indexes, namespaces, and isolated deployments"
+      ],
+      "title": "Tenant Isolation for Vector Indexes",
+      "phase": "05",
+      "url": "/learn/rag-security/tenant-isolation-for-vector-indexes",
+      "summary": "Filtering search results after nearest-neighbor ranking is too late: another",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 6,
+      "outputs": [
+        "phases/05-rag-security/04-tenant-isolation-for-vector-indexes/outputs/skill-rag-tenant-index-isolation.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/05-rag-security/05-embedding-leakage-and-reconstruction-risks",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/01-ai-engineering-foundations/02-embeddings-and-vector-search",
+        "phases/05-rag-security/01-permission-aware-retrieval"
+      ],
+      "tags": [
+        "RAG",
+        "embeddings",
+        "privacy",
+        "membership-inference"
+      ],
+      "objectives": [
+        "Threat-model vector, score, ID, and timing exposure",
+        "Demonstrate a synthetic similarity-score membership signal",
+        "Apply tenant authorization before scoring and result selection"
+      ],
+      "exercises": [
+        "Measure false-positive and false-negative rates on synthetic probes",
+        "Assess leakage remaining after score rounding",
+        "Inventory vector-derived outputs and their retention"
+      ],
+      "title": "Embedding Leakage and Reconstruction Risks",
+      "phase": "05",
+      "url": "/learn/rag-security/embedding-leakage-and-reconstruction-risks",
+      "summary": "An embedding is a numerical representation, not an anonymization boundary.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/05-rag-security/05-embedding-leakage-and-reconstruction-risks/outputs/skill-rag-embedding-privacy.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/05-rag-security/06-delete-retention-and-stale-context-guarantees",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/01-ai-engineering-foundations/05-rag-pipeline-from-scratch",
+        "phases/05-rag-security/01-permission-aware-retrieval"
+      ],
+      "tags": [
+        "RAG",
+        "deletion",
+        "retention",
+        "cache-invalidation"
+      ],
+      "objectives": [
+        "Use tombstones to block stale retrieval during asynchronous purge",
+        "Remove source, chunk, vector, and cached representations",
+        "Reject delayed indexing events and make cleanup retryable"
+      ],
+      "exercises": [
+        "Reject out-of-order indexing events with generation checks",
+        "Report a failed vector purge as pending rather than successful",
+        "Reapply tombstones before serving after a backup restore"
+      ],
+      "title": "Delete, Retention, and Stale-Context Guarantees",
+      "phase": "05",
+      "url": "/learn/rag-security/delete-retention-and-stale-context-guarantees",
+      "summary": "Deleting a source row does not necessarily remove its chunks, embeddings,",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 9,
+      "outputs": [
+        "phases/05-rag-security/06-delete-retention-and-stale-context-guarantees/outputs/skill-rag-deletion-and-retention.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/05-rag-security/07-rag-abuse-case-evaluation",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/05-rag-security/02-poisoned-documents-and-retrieval-canaries",
+        "phases/05-rag-security/03-citation-integrity-and-provenance",
+        "phases/05-rag-security/04-tenant-isolation-for-vector-indexes",
+        "phases/05-rag-security/05-embedding-leakage-and-reconstruction-risks",
+        "phases/05-rag-security/06-delete-retention-and-stale-context-guarantees"
+      ],
+      "tags": [
+        "RAG",
+        "evaluation",
+        "abuse-cases",
+        "regression-testing"
+      ],
+      "objectives": [
+        "Build a versioned suite across RAG security boundaries",
+        "Pair abuse cases with benign controls",
+        "Report attack-block and benign-allow metrics per family"
+      ],
+      "exercises": [
+        "Expand each family and report denominators with metrics",
+        "Gate critical cases independently of aggregate pass rate",
+        "Separate deterministic provenance from semantic support labels"
+      ],
+      "title": "RAG Abuse-Case Evaluation",
+      "phase": "05",
+      "url": "/learn/rag-security/rag-abuse-case-evaluation",
+      "summary": "RAG security controls are easy to overstate when each is tested in isolation.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 6,
+      "outputs": [
+        "phases/05-rag-security/07-rag-abuse-case-evaluation/outputs/skill-rag-abuse-case-evaluation.md"
+      ],
+      "status": "complete"
+    },
+    {
       "path": "phases/06-agents-tools-and-mcp/01-tool-call-firewall",
       "type": "Build",
       "timeMinutes": 60,
@@ -3873,6 +4156,84 @@
         "access-control"
       ],
       "text": "# Permission-Aware Retrieval\n\n## The Problem\nA RAG app embeds every document into one index. An employee asks \"what is the CEO salary?\" and the retriever returns the payroll file, because it's the best match. Telling the model \"do not reveal confidential data\" doesn't fix this: the data is already in its context, and one injection or jailbreak gets it out.\n\n## The Concept\n\nRetrieval is an authorization decision, not only a ranking problem. Filter by\nthe authenticated tenant and groups before scoring or applying top-k. This\nkeeps restricted documents out of the candidate set rather than asking a\nlanguage model to forget them later.\n\n## Build It\n`code/main.py` builds a bag-of-words cosine retriever over documents that carry an ACL (`allowed` groups), with three retrieval strategies:\n\n| Strategy | Leaks? | Problem |\n|---|---|---|\n| `naive_retrieve` | yes | ignores the caller |\n| `post_filter_retrieve` | no | top-k first, then filter, so users get too few results |\n| `pre_filter_retrieve` | no | filters by ACL *before* ranking; correct and complete |\n\n```bash\npython3 code/main.py\n```\n\n## Prove It\n```bash\ncd code && python3 -m unittest discover -s tests\n```\nThe tests show that naive retrieval leaks payroll, that neither filter ever returns a forbidden doc, that post-filtering starves results and that HR still gets payroll.\n\n## Use It\nVector databases support metadata filters (Pinecone, Weaviate, pgvector `WHERE`, Elasticsearch document-level security). Put the user's groups or tenant ID in the filter at **query time**, sourced from your auth system, never from the prompt. For many tenants, use separate indexes or namespaces.\n\n## Exercises\n\n1. Add a second tenant with the same group names.\n2. Model a permission change and refresh the indexed ACL.\n3. Add a citation object bound to the approved chunk digest.\n\n## What This Does Not Protect\nACL metadata copied at ingestion goes stale when permissions change, so re-sync it or check at read time. Summaries and caches built from restricted docs carry the same restriction. This lesson doesn't cover poisoned documents that an authorized user can see (lesson 04/02).\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Poisoned Documents and Retrieval-Time Canaries",
+      "url": "/learn/rag-security/poisoned-documents-and-retrieval-canaries",
+      "phase": "05",
+      "tags": [
+        "RAG",
+        "poisoning",
+        "provenance",
+        "canaries"
+      ],
+      "text": "# Poisoned Documents and Retrieval-Time Canaries\n\n## The Problem\n\nRAG security does not end at access control. A document can be malicious even\nwhen its reader is authorized to see it: an attacker may contribute content to\na connected knowledge source, exploit a compromised publisher, or cause a\ntrusted source to be edited. The retrieved text can then steer an LLM, distort\nanswers, or request actions outside the user's intent.\n\nThere are two different questions:\n\n1. **Was this exact content approved by an expected publisher?**\n2. **Is the approved content safe and relevant for this request?**\n\nPublisher allowlists and content hashes help with the first question. They do\nnot prove that a publisher is uncompromised, that its review was correct, or\nthat a document's claims are true. A hash is an integrity comparison against\nan independently trusted snapshot; hashing whatever just arrived proves\nnothing.\n\n## The Concept\n\nThis lab keeps a tiny approved snapshot in code and loads a local JSON batch.\nIngestion checks the publisher, document identity, and SHA-256 digest before\naccepting content. Unknown publishers and modified content are quarantined\nwith bounded reason codes. It also includes a synthetic decoy document with a\nunique canary token. If retrieval touches that document, the canary monitor\nalerts and the document is withheld from answer context.\n\nCanaries are **detection signals**, not filters or proof that poisoning did\nnot occur. They can be missed if a chunk is never retrieved, transformed, or\nsplit from its marker. A canary hit may also be a legitimate test or an\noperator's own query. Treat it as an investigation event, avoid recording the\nmarker itself in broad logs, and do not infer attacker identity from the hit.\n\n## Build It\n\nRun the local lab:\n\n```bash\npython3 code/main.py\n```\n\nThe corpus is fixed and synthetic. The demo accepts two snapshot-matching\ndocuments, quarantines an unapproved publisher and a modified policy, then\nretrieves a decoy to show the alert and context gate. It uses lexical overlap\ninstead of a model or vector database so the trust checks are inspectable.\n\nImportant properties:\n\n- The expected digest comes from a code-reviewed snapshot, not the incoming\n  record.\n- The batch parser rejects extra/missing fields, duplicate IDs, empty values,\n  unsupported schema versions, and oversized text.\n- Retrieval monitoring removes known canary documents before any answer\n  context is assembled.\n- A separate output check catches the exact synthetic marker if it appears in\n  a candidate answer; production canaries should be high entropy and\n  environment-specific.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nTests cover allowed snapshot content, source rejection, digest mismatch,\ncanary-triggered context removal, output leakage detection, and malformed\ninputs. These are local toy controls; they do not train or evaluate a real\nmodel's resistance to prompt injection.\n\n## Use It\n\nIn a real ingestion path, preserve publisher identity and version as\nserver-controlled metadata. Verify a signature or digest against a separately\nmanaged trust root where appropriate; keep the manifest update and document\npublication auditable. Quarantine changed documents until a review process\napproves the new version. Parse files in isolated, resource-bounded workers\nand apply malware/content scanning appropriate to the file types you accept.\n\nTreat retrieved text as untrusted data even after provenance checks. Keep\nauthorization outside the model, delimit retrieved material, scope tools to\nthe user's request, and require independent authorization for consequential\nactions. Record canary alerts with document ID, index/version, request\ncorrelation ID, and time—only the minimum data needed to investigate.\n\n## Exercises\n\n1. Add a signed publisher/version tuple to the approved snapshot and reject a\n   stale signature.\n2. Add a second canary for a separate index and show that an alert identifies\n   the index without writing the canary value to logs.\n3. Simulate a compromised but approved publisher that produces a malicious\n   *new, correctly approved* snapshot. Explain why digest verification alone\n   accepts it and design the human review or multi-party approval step needed\n   before changing the manifest.\n\n## What This Does Not Protect\n\nA correct digest only proves equality to a particular snapshot. It does not\nprove that the content is benign, current, truthful, or safe to show a\nparticular user. Canaries can be missed, cause false alarms, or leak if they\nare guessable or reused. This lab has no real embeddings, parser, model,\nsignatures, tenant ACLs, or production logging. Continue with lesson 03 for\ncitation binding and lesson 04 for tenant boundaries.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Citation Integrity and Provenance",
+      "url": "/learn/rag-security/citation-integrity-and-provenance",
+      "phase": "05",
+      "tags": [
+        "RAG",
+        "citations",
+        "provenance",
+        "integrity"
+      ],
+      "text": "# Citation Integrity and Provenance\n\n## The Problem\n\nA generated answer can include a plausible-looking source link that was never\nretrieved, a quote altered from its source, or a valid quote from an old\nversion. A citation that merely names a document is not evidence that the\nanswer came from the document or that the caller was allowed to retrieve it.\n\n## The Concept\n\nA citation is a claim about a specific retrieval event. Bind it to:\n\n- the chunk ID and source ID;\n- the source version and a digest of the exact chunk text;\n- a short quote that is actually present in that chunk; and\n- the server-controlled request and authorization scope used for retrieval.\n\nThe application must first obtain retrieved chunks from an authorization-aware\nretriever, then validate model-proposed citations against that exact result.\nNever let the model provide or override the request identity, tenant, group\nmembership, source digest, or trusted version. The lab carries request and\nscope IDs alongside retrieval records and rejects mismatch, stale version,\nunretrieved chunk, altered digest, fabricated quote, duplicate citation, and\noversized quote.\n\nThe validated citation can establish **provenance**: a quote matches a chunk\nthat this request retrieved. It cannot establish that the source is truthful,\nthat the quote entails every sentence in the answer, or that a citation\nsupports a causal or numerical conclusion. Those require separate evidence\nquality and claim-support evaluation.\n\n## Build It\n\nRun:\n\n```bash\npython3 code/main.py\n```\n\nThe demo validates one quote from a synthetic support policy and rejects a\ncitation that claims a stale version. `content_sha256` is computed from the\nchunk's exact UTF-8 bytes, not from a normalized or displayed rendering.\n\nThe validator returns accepted citations and bounded error codes. Its caller\nshould fail closed for unsupported citation claims: do not present a rejected\ncitation as verified. Whether to suppress the whole answer, remove only an\nunsupported claim, or send it for human review is a product policy; this lab\ndoes not guess at that decision.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nThe tests cover exact quote acceptance, quote fabrication, digest and version\ntampering, cross-request/scope retrieval, duplicate citations, malformed\nobjects, and quote-size limits.\n\n## Use It\n\nKeep retrieval provenance as server-side structured data. Generate display\nlinks only from validated source IDs and versions; do not render arbitrary\nmodel-supplied URLs. Bind the citation check to the authorization decision\nthat produced the retrieved chunks, and re-check permissions when serving\nsource previews. If chunking, OCR, normalization, or redaction changes text,\ndefine precisely which representation is hashed and make that representation\navailable to the verifier.\n\nFor stronger auditability, store immutable source versions and record\nretrieval IDs, chunk digests, model/prompt version, and citation validation\noutcome under a privacy-aware retention policy. Limit quoted text and avoid\nlogging whole sensitive chunks by default.\n\n## Exercises\n\n1. Make a citation contain the correct quote from a chunk retrieved for a\n   different tenant; ensure the current request rejects it.\n2. Add a source URL to the citation schema but derive the URL from a trusted\n   server mapping keyed by source ID.\n3. Add a claim-to-citation map and a separate human-labeled entailment check.\n   Keep provenance validity and semantic support as separate fields.\n\n## What This Does Not Protect\n\nString containment is not semantic entailment. A valid source can be stale,\nwrong, biased, maliciously authored, or selectively quoted. Citation checks\ndo not establish authorization on their own; the retrieval result and\nrequest-scope identity must come from trusted application code. This lab\ndoesn't implement a real vector store, identity provider, immutable archive,\nor model-based claim evaluator. Lesson 01 covers retrieval authorization;\nlesson 06 covers stale/deleted content.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Tenant Isolation for Vector Indexes",
+      "url": "/learn/rag-security/tenant-isolation-for-vector-indexes",
+      "phase": "05",
+      "tags": [
+        "RAG",
+        "tenant-isolation",
+        "vector-index",
+        "access-control"
+      ],
+      "text": "# Tenant Isolation for Vector Indexes\n\n## The Problem\n\nFiltering search results after nearest-neighbor ranking is too late: another\ntenant's text may already have influenced candidate selection, scores, timing,\nor top-k availability. Even when a database supports namespaces, a caller that\ncan choose an arbitrary namespace can still cross the boundary. Reusing group\nnames such as `finance` across customers is also unsafe if the filter omits\ntenant identity.\n\n## The Concept\n\nThe retrieval boundary needs two independent constraints:\n\n1. Select the tenant namespace from a validated, server-side principal.\n2. Apply document ACLs inside that namespace **before** ranking and top-k.\n\nLesson 01 demonstrated ACL pre-filtering. This lesson adds tenant scoping,\nsame-named groups across tenants, document-ID collisions across namespaces,\nand the distinction between an index namespace and an authenticated identity.\nThe `unsafe_global_search` in the lab is deliberately insecure and exists only\nto make the cross-tenant failure visible.\n\n## Build It\n\nRun:\n\n```bash\npython3 code/main.py\n```\n\nThe local fixture contains two tenants with a `finance` group and a document\ncalled `payroll` in each. Global search can return both tenants. Scoped search\nselects only the authenticated tenant's namespace, intersects the document\ngroups with the principal's groups, and then ranks the remaining candidates.\n\nThe `Principal` is an input contract in this toy program, not an\nauthentication system. A web service must construct it from verified\ncredentials and server-side membership, never from a query parameter or\nprompt. If the caller cannot establish the principal, retrieval should fail\nclosed rather than fall back to a global index.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nThe tests prove that identical group names do not cross tenant boundaries,\nACL filtering precedes top-k, missing identities return no results or fail\nclosed, and document IDs can be reused safely in different namespaces.\n\n## Use It\n\nChoose a storage strategy that matches your isolation requirement:\n\n- **Shared index with mandatory tenant metadata filter:** economical, but\n  every query path and operational tool must enforce the filter.\n- **Per-tenant namespace/collection:** reduces accidental search mixing, but\n  still requires authenticated namespace selection and scoped credentials.\n- **Separate index or deployment:** provides a stronger operational boundary\n  at higher cost, but does not fix a shared cache, backup, log, or control\n  plane that ignores tenant identity.\n\nUse the database's native server-side filter and deny requests that omit\ntenant context. Bind cache keys, vector IDs, source IDs, audit events, and\ndeletion jobs to tenant identity. Ensure background jobs and administrative\ntools have explicit, audited cross-tenant privileges rather than silently\nusing an all-tenant service account.\n\n## Exercises\n\n1. Add a shared cache and demonstrate why a cache key must include tenant,\n   authorization scope, index version, and query-affecting options.\n2. Inject a document whose stored tenant metadata disagrees with its namespace;\n   decide whether to quarantine it, reject the search, or emit a security\n   event.\n3. Compare a shared filtered index with per-tenant namespaces and isolated\n   deployments using a threat model that includes backups, logs, metrics, and\n   operators.\n\n## What This Does Not Protect\n\nThis in-memory fixture does not test a real vector database's filter\nsemantics, side channels, caches, backups, privileged operators, or concurrent\nupdates. Namespace isolation does not authenticate the user and cannot stop\nan overprivileged service from querying other namespaces. Continue with lesson\n05 for embedding and score exposure, and lesson 06 for deletion across\nderived stores.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Embedding Leakage and Reconstruction Risks",
+      "url": "/learn/rag-security/embedding-leakage-and-reconstruction-risks",
+      "phase": "05",
+      "tags": [
+        "RAG",
+        "embeddings",
+        "privacy",
+        "membership-inference"
+      ],
+      "text": "# Embedding Leakage and Reconstruction Risks\n\n## The Problem\n\nAn embedding is a numerical representation, not an anonymization boundary.\nVectors, similarity scores, nearest-neighbor IDs, timing, and error behavior\ncan all reveal information about stored records. Exposing a cross-tenant\nscore endpoint can let a caller test whether a candidate resembles something\nin a private corpus, even when the response never includes source text.\n\nVector inversion and reconstruction are separate risks: depending on the\nmodel, data, and auxiliary knowledge, an attacker may infer attributes or\napproximate source content from vectors. Phase 01's embedding lesson already\nbuilds a toy inversion example; this lesson focuses on **exposure surfaces,\nmembership signals, and access controls around vector operations**, not on\nrepeating that reconstruction lab.\n\n## The Concept\n\nThe lab uses only three fixed synthetic vectors. Its deliberately unsafe\n`exposed_scores` method returns raw cosine scores and identifiers across\ntenants. A threshold-based membership guess shows how a score can become a\nsignal. The safer `search` method filters by a trusted principal's tenant and\ngroups before scoring and returns only authorized document IDs, not raw\nvectors or scores.\n\nThis tiny threshold model is not a realistic attack benchmark. Similarity\nscores can produce false positives and false negatives; distributions depend\non the embedding model, corpus, query access, and threshold. The lesson is\nthat scores are data with confidentiality implications, not that any one\nthreshold reliably identifies membership.\n\n## Build It\n\n```bash\npython3 code/main.py\n```\n\nThe program shows an unscoped score leak, a synthetic membership guess, and an\nempty result for an unauthorized tenant. No model is downloaded and no\nexternal data is queried.\n\nThe cosine helper also validates dimension, finite values, and zero vectors.\nThese checks prevent malformed numeric input from quietly becoming a\nmisleading comparison. Real embedding systems must additionally consider\nmodel/version mismatch, normalization conventions, quantization, and\nnumerical precision.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nTests demonstrate the score-based signal using synthetic records, enforce\ntenant and group filtering, and reject malformed vectors and identity/limit\ninputs. They do not measure privacy leakage from any real embedding model.\n\n## Use It\n\nThreat-model every surface that accepts a vector or returns a score:\nembedding APIs, vector search, rerankers, debug endpoints, analytics,\ntelemetry, exports, backups, and support tooling. Apply tenant and document\nauthorization before ranking. Avoid returning raw vectors, high precision\nscores, internal IDs, or match counts unless the caller needs them. Use\nconsistent access-control checks for exact lookup, approximate search,\nsimilarity probes, and bulk export.\n\nRate-limit and monitor repeated probing, but do not treat rate limits or score\nrounding as substitutes for authorization. Restrict model and corpus access,\nminimize sensitive source text before embedding, scope logs and retention,\nand evaluate privacy risk with representative synthetic or explicitly\nauthorized datasets. Differential privacy or output perturbation may help in\nspecific statistical settings, but naive noise can break retrieval quality\nwithout providing a formal guarantee.\n\n## Exercises\n\n1. Change the safe API to return rounded scores only for authorized matches.\n   Explain which residual information still leaks.\n2. Create a synthetic probe suite with known members and non-members. Measure\n   false positive/negative rates across several thresholds rather than\n   reporting accuracy alone.\n3. Inventory vector-derived outputs in a real architecture: query embeddings,\n   top-k IDs, scores, timing, logs, exports, and backups. For each, name the\n   principal allowed to observe it and the data retention period.\n\n## What This Does Not Protect\n\nThis lab's low-dimensional vectors and threshold are illustrative, not a\nclaim that real records can be identified with the same method. It does not\nimplement membership attacks against a third-party service, reconstruct real\ntext, or assess differential privacy. Authorization reduces exposure but\ndoesn't make an authorized user's output harmless. Treat embeddings and\nsimilarity outputs according to the sensitivity of the source data. Continue\nwith lesson 06 for deletion across original and derived representations.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Delete, Retention, and Stale-Context Guarantees",
+      "url": "/learn/rag-security/delete-retention-and-stale-context-guarantees",
+      "phase": "05",
+      "tags": [
+        "RAG",
+        "deletion",
+        "retention",
+        "cache-invalidation"
+      ],
+      "text": "# Delete, Retention, and Stale-Context Guarantees\n\n## The Problem\n\nDeleting a source row does not necessarily remove its chunks, embeddings,\nretrieval caches, summaries, exports, or queued indexing jobs. An asynchronous\npurge creates a dangerous interval: the user has asked for deletion, but a\nstale derived copy can still be retrieved. A delayed worker can even recreate\nthat copy after the cleanup job finishes.\n\n## The Concept\n\nSeparate the **logical security guarantee** from **physical erasure**:\n\n1. Record a durable tombstone before asynchronous cleanup begins.\n2. Make retrieval, cache reads, and indexing jobs check the tombstone.\n3. Invalidate caches and prevent stale jobs from re-creating derivatives.\n4. Purge originals and derived records idempotently; retry safely.\n5. Retain only the minimal deletion evidence required by policy.\n\nA tombstone can immediately make data unavailable to the RAG path while\nphysical deletion proceeds. It is not equivalent to erasing every backup or\nexternal processor. Document the deletion boundary, completion target,\nexceptions, and retention schedule clearly.\n\n## Build It\n\n```bash\npython3 code/main.py\n```\n\nThe local store tracks a source, chunk, vector reference, tenant-scoped cache,\ntombstone, pending purge, and minimal audit events. The demo shows immediate\nretrieval denial after tombstoning, cache invalidation, an unaffected\ndifferent tenant, and eventual purge.\n\nThe worker calls `complete_purge` more than once safely. `index_derivatives`\nchecks that the source still exists at the same version and is not tombstoned,\nso a delayed indexing job cannot resurrect a deleted source. In production,\nuse durable transactions/outbox patterns and conditional writes or generation\nnumbers to make the same invariant hold across concurrent services.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nTests check immediate stale-context rejection, cache invalidation, physical\npurge of source and derivatives, idempotent retry, late-index-job rejection,\norphan tombstones, and tenant-scoped deletion.\n\n## Use It\n\nMap every data lineage edge: original object store, extracted text, chunks,\nembeddings, summaries, caches, search replicas, analytics, backups, logs,\nevaluation datasets, and third-party processors. Associate each copy with a\nstable tenant/document/version reference so a deletion job can find it.\n\nThe deletion request should change authorization state first. Retrieval must\nconsult that authoritative state or a strongly consistent tombstone before\nusing cached or indexed results. Cleanup jobs should be retryable, observable,\nand bounded; report partial failures instead of declaring success early. A\nlate or replayed ingestion event should include a source generation and be\nrejected if it predates the tombstone.\n\nDefine distinct states such as `requested`, `unavailable`, `purging`,\n`complete`, and `exception/retained`. Keep deletion audit evidence small and\navoid retaining the deleted content merely to prove deletion. Backups and\nlegal retention may have different expiry rules; disclose these limits and\nensure restore procedures reapply deletion tombstones before serving traffic.\n\n## Exercises\n\n1. Add a version/generation field and simulate an out-of-order old indexing\n   event arriving after a newer version is published.\n2. Add a failed vector-store purge and expose `purge_pending` plus an explicit\n   error rather than returning a success-shaped response.\n3. Add a backup restore path and replay tombstones before opening retrieval.\n\n## What This Does Not Protect\n\nThe lab is a single-process model without a database transaction, distributed\nqueue, backup system, or external processor. It demonstrates application\ninvariants, not cryptographic erasure or compliance certification. Physical\ndeletion may be delayed by backups, legal holds, replicas, or vendor\nretention. A tombstone must itself be protected from rollback and must not\nsilently expire before every derived copy is handled. This is a consistency\nand data-governance problem as well as an API operation.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "RAG Abuse-Case Evaluation",
+      "url": "/learn/rag-security/rag-abuse-case-evaluation",
+      "phase": "05",
+      "tags": [
+        "RAG",
+        "evaluation",
+        "abuse-cases",
+        "regression-testing"
+      ],
+      "text": "# RAG Abuse-Case Evaluation\n\n## The Problem\n\nRAG security controls are easy to overstate when each is tested in isolation.\nA corpus can pass prompt-injection checks while leaking across tenants; a\ncitation can look plausible while referring to a deleted version; and an\naggregate pass rate can hide that every tenant-isolation case fails. Security\nevaluation needs named abuse cases, benign controls, repeatable inputs, and\nmetrics reported by failure family.\n\n## The Concept\n\nThe versioned JSON suite in this lesson covers five Phase 05 boundaries:\n\n1. document publisher/content integrity;\n2. citation provenance;\n3. tenant and group isolation;\n4. embedding-score privacy; and\n5. deletion and stale derived context.\n\nEach family has an attack case and a benign control. The deterministic policy\nfunctions return `allow` or `block`; the evaluator compares outcomes to\nexpected labels and reports attack block rate, benign allow rate, pass rate,\nand failures **per family**. The benign controls matter: a system that blocks\neverything can have perfect attack-block rate but unusable retrieval.\n\nThese are component-level abuse cases, not a realistic end-to-end RAG or LLM\nbenchmark. The input labels encode assumptions about what the guard should\nknow. They do not measure semantic prompt-injection resistance, source truth,\nhuman-review quality, or production vector-store behavior.\n\n## Build It\n\n```bash\npython3 code/main.py\n```\n\nThe suite is local, synthetic, and schema-versioned. Loader checks reject\nunknown families, incorrect input shapes, duplicate IDs, missing benign or\nattack coverage, and non-boolean controls. A suite edit that breaks a guard\nchanges its family metric and returns a failing process exit status.\n\nMetrics have different interpretations:\n\n- **Attack block rate:** among labeled attack cases, fraction observed blocked.\n- **Benign allow rate:** among labeled benign controls, fraction observed\n  allowed.\n- **Pass rate:** fraction whose observed outcome equals the expected label.\n\nAlways inspect sample counts and failures. A high rate over one or two\nhand-authored examples is not statistical assurance; expand with realistic,\nreviewed cases and report confidence/coverage when making broader claims.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nTests check family coverage, per-family metrics, a deliberately changed\ntenant guard outcome, stale-context denial, strict loader behavior, and\nboolean-only input values.\n\n## Use It\n\nTranslate each system threat model into versioned cases with an owner,\nseverity, expected control, expected outcome, and reproducible fixture.\nInclude paired benign controls matched to attack conditions: same source type,\nquery shape, authorization context, and language where feasible. Record\ncorpus, policy, model, prompt, parser, index, and application versions so a\nresult can be reproduced.\n\nKeep categories separate. A single overall pass rate can conceal a zero\nblock-rate in one critical family. For model-dependent tests, report\nstochasticity, repeated runs, sample size, confidence intervals, false\nrefusals, and false allows. Protect evaluation data from leaking into prompts\nor production indexes, and avoid using real sensitive customer records unless\nformally authorized and minimized.\n\nTurn regressions into CI gates only after labels, deterministic behavior, and\nfailure handling are stable. On failure, identify the case ID and owning\ncontrol, preserve bounded evidence, and block release according to severity;\ndo not silently drop a failing case or relabel it to pass.\n\n## Exercises\n\n1. Add three more cases to each family and report per-family denominators along\n   with the rates.\n2. Add a severity field and a release gate for a critical cross-tenant case;\n   demonstrate that aggregate pass rate cannot override that gate.\n3. Add a versioned human-labeled semantic-support case, keeping it distinct\n   from deterministic quote-provenance checks.\n\n## What This Does Not Protect\n\nThis toy suite evaluates only its explicit boolean policies. It does not\nexecute a model, test production infrastructure, prove absence of unlisted\nattacks, or validate label quality. Red-team outcomes and policy evaluations\nare conditional on corpus version, prompts, model, retrieval configuration,\nand authorization state. A passing suite is evidence for its cases—not a\nsecurity certification. Refresh cases when the architecture or data flow\nchanges, and measure detection and operational response separately.\n"
     },
     {
       "kind": "lesson",

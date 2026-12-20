@@ -1,0 +1,68 @@
+[
+  {
+    "question": "What does comparing a document digest to a separately trusted manifest establish?",
+    "options": [
+      "The content is true and harmless",
+      "The content matches the approved snapshot",
+      "The publisher cannot be compromised",
+      "The document is authorized for every user"
+    ],
+    "answer": 1,
+    "explanation": "A digest detects changes relative to a trusted expected value; it does not establish truth or authorization."
+  },
+  {
+    "question": "Why is hashing an incoming document and immediately trusting that hash insufficient?",
+    "options": [
+      "SHA-256 cannot process text",
+      "The incoming content itself supplied the reference value",
+      "Hashes always change between machines",
+      "Hashes reveal the source publisher"
+    ],
+    "answer": 1,
+    "explanation": "Integrity checks require an independent expected digest or authenticated signature."
+  },
+  {
+    "question": "What is the safest immediate response to a retrieval-time canary hit in this lab?",
+    "options": [
+      "Pass the canary document to the model for explanation",
+      "Withhold the canary document from answer context and emit a bounded alert",
+      "Delete the whole index automatically",
+      "Assume the user is malicious"
+    ],
+    "answer": 1,
+    "explanation": "The hit is a detection signal; contain the synthetic decoy and investigate without overclaiming."
+  },
+  {
+    "question": "Which statement about a canary is correct?",
+    "options": [
+      "No canary hit proves the index is unpoisoned",
+      "A hit identifies the attacker with certainty",
+      "A canary is a useful signal but can be missed or produce expected hits",
+      "A canary replaces authorization checks"
+    ],
+    "answer": 2,
+    "explanation": "Canaries support detection, not complete prevention, attribution, or authorization."
+  },
+  {
+    "question": "An approved publisher uploads malicious content and an operator approves its new digest. What can digest checking do?",
+    "options": [
+      "Reject it because every new digest is inherently malicious",
+      "Detect that it differs from the old snapshot, but not judge whether the new content is safe",
+      "Prove the content is safe once the digest is stored",
+      "Prevent retrieval from returning it"
+    ],
+    "answer": 1,
+    "explanation": "Approval workflow and semantic review must decide whether to update the trusted snapshot."
+  },
+  {
+    "question": "What should a canary alert generally record?",
+    "options": [
+      "The canary's secret value in every application log",
+      "Minimal investigation metadata such as document ID, index version, request ID, and time",
+      "The user's full prompt and all retrieved text indefinitely",
+      "Nothing, because alerts are not useful"
+    ],
+    "answer": 1,
+    "explanation": "Collect enough bounded metadata to investigate while avoiding unnecessary sensitive content."
+  }
+]

@@ -74,6 +74,18 @@ class CourseSiteTest(unittest.TestCase):
              "Safety-versus-Utility Tradeoffs"),
             ("/learn/agents-tools-and-mcp/audit-evidence-for-tool-actions",
              "Audit Evidence for Agent Tool Actions"),
+            ("/learn/rag-security/poisoned-documents-and-retrieval-canaries",
+             "Poisoned Documents and Retrieval-Time Canaries"),
+            ("/learn/rag-security/citation-integrity-and-provenance",
+             "Citation Integrity and Provenance"),
+            ("/learn/rag-security/tenant-isolation-for-vector-indexes",
+             "Tenant Isolation for Vector Indexes"),
+            ("/learn/rag-security/embedding-leakage-and-reconstruction-risks",
+             "Embedding Leakage and Reconstruction Risks"),
+            ("/learn/rag-security/delete-retention-and-stale-context-guarantees",
+             "Delete, Retention, and Stale-Context Guarantees"),
+            ("/learn/rag-security/rag-abuse-case-evaluation",
+             "RAG Abuse-Case Evaluation"),
         ):
             with self.subTest(path=path):
                 status, lesson = self.request(path)

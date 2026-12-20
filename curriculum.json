@@ -803,6 +803,175 @@
       ]
     },
     {
+      "path": "phases/05-rag-security/02-poisoned-documents-and-retrieval-canaries",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/05-rag-security/01-permission-aware-retrieval"
+      ],
+      "tags": [
+        "RAG",
+        "poisoning",
+        "provenance",
+        "canaries"
+      ],
+      "objectives": [
+        "Verify document publisher and content against an approved snapshot",
+        "Quarantine unknown publishers and changed content",
+        "Use retrieval-time canaries as bounded detection signals"
+      ],
+      "exercises": [
+        "Add a signed publisher and version to an approved manifest",
+        "Monitor separate canaries without logging their marker values",
+        "Design review controls for a compromised approved publisher"
+      ]
+    },
+    {
+      "path": "phases/05-rag-security/03-citation-integrity-and-provenance",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/05-rag-security/01-permission-aware-retrieval",
+        "phases/05-rag-security/02-poisoned-documents-and-retrieval-canaries"
+      ],
+      "tags": [
+        "RAG",
+        "citations",
+        "provenance",
+        "integrity"
+      ],
+      "objectives": [
+        "Bind citations to exact retrieved chunks and content digests",
+        "Reject stale, fabricated, or cross-request citations",
+        "Distinguish provenance from truth and semantic entailment"
+      ],
+      "exercises": [
+        "Reject a quote retrieved under another tenant's scope",
+        "Derive source links from a trusted source mapping",
+        "Separate citation provenance checks from claim entailment"
+      ]
+    },
+    {
+      "path": "phases/05-rag-security/04-tenant-isolation-for-vector-indexes",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/05-rag-security/01-permission-aware-retrieval"
+      ],
+      "tags": [
+        "RAG",
+        "tenant-isolation",
+        "vector-index",
+        "access-control"
+      ],
+      "objectives": [
+        "Select vector namespaces from trusted tenant identity",
+        "Filter tenant and group ACLs before ranking and top-k",
+        "Identify tenant leaks through caches and operational paths"
+      ],
+      "exercises": [
+        "Scope cache keys by tenant and authorization state",
+        "Handle index records with mismatched tenant metadata",
+        "Compare shared indexes, namespaces, and isolated deployments"
+      ]
+    },
+    {
+      "path": "phases/05-rag-security/05-embedding-leakage-and-reconstruction-risks",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/01-ai-engineering-foundations/02-embeddings-and-vector-search",
+        "phases/05-rag-security/01-permission-aware-retrieval"
+      ],
+      "tags": [
+        "RAG",
+        "embeddings",
+        "privacy",
+        "membership-inference"
+      ],
+      "objectives": [
+        "Threat-model vector, score, ID, and timing exposure",
+        "Demonstrate a synthetic similarity-score membership signal",
+        "Apply tenant authorization before scoring and result selection"
+      ],
+      "exercises": [
+        "Measure false-positive and false-negative rates on synthetic probes",
+        "Assess leakage remaining after score rounding",
+        "Inventory vector-derived outputs and their retention"
+      ]
+    },
+    {
+      "path": "phases/05-rag-security/06-delete-retention-and-stale-context-guarantees",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/01-ai-engineering-foundations/05-rag-pipeline-from-scratch",
+        "phases/05-rag-security/01-permission-aware-retrieval"
+      ],
+      "tags": [
+        "RAG",
+        "deletion",
+        "retention",
+        "cache-invalidation"
+      ],
+      "objectives": [
+        "Use tombstones to block stale retrieval during asynchronous purge",
+        "Remove source, chunk, vector, and cached representations",
+        "Reject delayed indexing events and make cleanup retryable"
+      ],
+      "exercises": [
+        "Reject out-of-order indexing events with generation checks",
+        "Report a failed vector purge as pending rather than successful",
+        "Reapply tombstones before serving after a backup restore"
+      ]
+    },
+    {
+      "path": "phases/05-rag-security/07-rag-abuse-case-evaluation",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/05-rag-security/02-poisoned-documents-and-retrieval-canaries",
+        "phases/05-rag-security/03-citation-integrity-and-provenance",
+        "phases/05-rag-security/04-tenant-isolation-for-vector-indexes",
+        "phases/05-rag-security/05-embedding-leakage-and-reconstruction-risks",
+        "phases/05-rag-security/06-delete-retention-and-stale-context-guarantees"
+      ],
+      "tags": [
+        "RAG",
+        "evaluation",
+        "abuse-cases",
+        "regression-testing"
+      ],
+      "objectives": [
+        "Build a versioned suite across RAG security boundaries",
+        "Pair abuse cases with benign controls",
+        "Report attack-block and benign-allow metrics per family"
+      ],
+      "exercises": [
+        "Expand each family and report denominators with metrics",
+        "Gate critical cases independently of aggregate pass rate",
+        "Separate deterministic provenance from semantic support labels"
+      ]
+    },
+    {
       "path": "phases/06-agents-tools-and-mcp/01-tool-call-firewall",
       "type": "Build",
       "timeMinutes": 60,

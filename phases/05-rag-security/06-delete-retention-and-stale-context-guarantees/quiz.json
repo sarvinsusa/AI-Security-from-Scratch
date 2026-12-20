@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Why write a tombstone before asynchronous physical cleanup?",
+    "options": [
+      "To make the data easier to retrieve",
+      "To make retrieval and derived-data paths deny stale content immediately",
+      "To replace all backups automatically",
+      "To store a copy of the deleted document"
+    ],
+    "answer": 1,
+    "explanation": "The tombstone enforces logical unavailability while physical deletion is pending."
+  },
+  {
+    "question": "Which items may retain data after deleting the original source?",
+    "options": [
+      "Chunks, embeddings, caches, summaries, and backups",
+      "Only the original row",
+      "Nothing, by definition",
+      "Only user-visible citations"
+    ],
+    "answer": 0,
+    "explanation": "Derived and replicated data must be included in the deletion lineage."
+  },
+  {
+    "question": "How can a delayed indexing job be prevented from resurrecting deleted content?",
+    "options": [
+      "Trust every queued job",
+      "Check the authoritative tombstone and source generation before writing",
+      "Rename the document",
+      "Clear the user interface cache only"
+    ],
+    "answer": 1,
+    "explanation": "Conditional writes and tombstone/generation checks reject stale events."
+  },
+  {
+    "question": "What does idempotent purge mean?",
+    "options": [
+      "The job can be retried without corrupting state or restoring deleted data",
+      "The job never reports errors",
+      "The job runs only once",
+      "The job can delete unrelated tenants"
+    ],
+    "answer": 0,
+    "explanation": "Safe retries are essential for eventual cleanup."
+  },
+  {
+    "question": "Does a tombstone prove physical deletion from backups and external processors?",
+    "options": [
+      "Yes, every copy disappears instantly",
+      "No; it blocks application access while separate retention/deletion processes complete",
+      "Yes, if a cache was invalidated",
+      "No, so tombstones should not be used"
+    ],
+    "answer": 1,
+    "explanation": "Tombstones provide logical denial, not immediate erasure of every copy."
+  },
+  {
+    "question": "What should a service report when some purge targets fail?",
+    "options": [
+      "Success anyway, to hide implementation detail",
+      "An explicit partial/pending failure state with observable retry work",
+      "Nothing",
+      "The original content in the error message"
+    ],
+    "answer": 1,
+    "explanation": "Deletion completion must not be overstated; failures need visible, bounded handling."
+  }
+]

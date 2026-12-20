@@ -49,12 +49,12 @@ code, passing tests, a quiz, and a reusable output artifact.
 
 ## Phase 05 · RAG Security
 - ✅ 01 Permission-aware retrieval
-- ⬜ 02 Poisoned documents and retrieval-time canaries
-- ⬜ 03 Citation integrity and provenance
-- ⬜ 04 Tenant isolation for vector indexes
-- ⬜ 05 Embedding leakage and reconstruction risks
-- ⬜ 06 Delete, retention, and stale-context guarantees
-- ⬜ 07 RAG abuse-case evaluation
+- ✅ 02 Poisoned documents and retrieval-time canaries
+- ✅ 03 Citation integrity and provenance
+- ✅ 04 Tenant isolation for vector indexes
+- ✅ 05 Embedding leakage and reconstruction risks
+- ✅ 06 Delete, retention, and stale-context guarantees
+- ✅ 07 RAG abuse-case evaluation
 
 ## Phase 06 · Agentic AI Security: Agents, Tools & MCP
 - ✅ 01 Tool call firewall
