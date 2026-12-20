@@ -62,6 +62,10 @@ class CourseSiteTest(unittest.TestCase):
              "Quarantine the LLM and Separate Capabilities"),
             ("/learn/prompt-injection/prompt-injection-red-team-corpus",
              "Build a Prompt-Injection Red-Team Corpus"),
+            ("/learn/jailbreaks-and-output-safety/system-prompt-and-configuration-leakage",
+             "System-Prompt and Configuration Leakage"),
+            ("/learn/jailbreaks-and-output-safety/schema-constrained-output",
+             "Schema-Constrained Output"),
             ("/learn/agents-tools-and-mcp/audit-evidence-for-tool-actions",
              "Audit Evidence for Agent Tool Actions"),
         ):

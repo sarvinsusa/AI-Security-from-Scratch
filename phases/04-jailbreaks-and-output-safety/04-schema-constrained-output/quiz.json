@@ -1,0 +1,56 @@
+[
+  {
+    "question": "What is the security role of provider-side constrained decoding?",
+    "options": [
+      "It can reduce formatting errors, but local validation and authorization are still required.",
+      "It proves that the proposed action is authorized.",
+      "It makes model output trusted application state."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Why reject duplicate JSON object keys in security-sensitive output?",
+    "options": [
+      "Different parsers or components can disagree about which value wins.",
+      "JSON objects cannot contain strings.",
+      "Duplicate keys automatically encrypt the response."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "A proposal passes the schema but requests an action not allowed for the caller. What should happen?",
+    "options": [
+      "Execute it because the JSON is valid.",
+      "Deny it in a separate authorization check using trusted caller context.",
+      "Trust the model's reason field."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why enforce a byte limit before parsing?",
+    "options": [
+      "To bound resource use; UTF-8 bytes and character count are not identical.",
+      "To make JSON schema optional.",
+      "To convert the response into an authorized action."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What should the application do with malformed model output?",
+    "options": [
+      "Guess missing fields and continue.",
+      "Drop unexpected fields silently.",
+      "Fail closed or use a bounded, observable retry, then validate from scratch."
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Does a valid JSON schema prove that a string is safe to place in HTML?",
+    "options": [
+      "Yes, valid JSON strings cannot contain markup.",
+      "No; encode for the exact downstream sink.",
+      "Yes, if the model was asked politely."
+    ],
+    "answer": 1
+  }
+]

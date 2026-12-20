@@ -655,6 +655,55 @@
       ]
     },
     {
+      "path": "phases/04-jailbreaks-and-output-safety/03-system-prompt-and-configuration-leakage",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": [
+        "phases/02-security-foundations/02-secrets-handling-for-model-and-tool-credentials",
+        "phases/03-prompt-injection/07-prompt-injection-red-team-corpus",
+        "phases/04-jailbreaks-and-output-safety/02-jailbreak-taxonomy-and-policy-bypass-patterns"
+      ],
+      "tags": ["system-prompt", "configuration", "secret-management", "data-leakage", "canary", "output-safety"],
+      "objectives": [
+        "Distinguish behavioral instructions, internal configuration, and credentials by confidentiality and model visibility",
+        "Keep server-side secrets out of model context using explicit context construction",
+        "Use a synthetic canary and an output gate as detection backstops without treating them as primary protection",
+        "Record bounded leakage evidence without retaining raw sensitive completions"
+      ],
+      "exercises": [
+        "Classify each field in a fictional assistant configuration and justify model visibility",
+        "Add an internal configuration field and prove it stays out of context, output, and audit evidence",
+        "Replace the toy fingerprint with a keyed HMAC using a separately managed test key",
+        "Write an incident response checklist for suspected credential exposure"
+      ]
+    },
+    {
+      "path": "phases/04-jailbreaks-and-output-safety/04-schema-constrained-output",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python", "JSON"],
+      "prerequisites": [
+        "phases/02-security-foundations/04-authorization-models-for-ai-workflows",
+        "phases/03-prompt-injection/07-prompt-injection-red-team-corpus",
+        "phases/04-jailbreaks-and-output-safety/01-output-encoding-across-sinks"
+      ],
+      "tags": ["structured-output", "schema-validation", "JSON", "authorization", "input-validation", "tool-calling"],
+      "objectives": [
+        "Define a narrow output contract with exact fields, types, enums, and resource limits",
+        "Parse model-produced JSON defensively, rejecting duplicate keys and non-standard values",
+        "Separate syntax and schema validation from semantic checks and caller authorization",
+        "Fail closed on invalid proposals without executing tools or silently coercing output"
+      ],
+      "exercises": [
+        "Add a versioned optional field while preserving explicit compatibility rules",
+        "Test character and UTF-8 byte limits with multibyte text",
+        "Add a refusal result and keep policy decisions in trusted application logic",
+        "Validate citations against the request's authorized retrieval set",
+        "Design a bounded retry policy that preserves validation outcomes"
+      ]
+    },
+    {
       "path": "phases/05-rag-security/01-permission-aware-retrieval",
       "type": "Build",
       "timeMinutes": 60,

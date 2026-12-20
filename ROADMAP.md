@@ -41,8 +41,8 @@ code, passing tests, a quiz, and a reusable output artifact.
 ## Phase 04 · Jailbreaks & Output Safety
 - ✅ 01 Output encoding for HTML, SQL, shell, and JSON
 - ✅ 02 Jailbreak taxonomy and policy bypass patterns
-- ⬜ 03 System-prompt and configuration leakage
-- ⬜ 04 Schema-constrained output
+- ✅ 03 System-prompt and configuration leakage
+- ✅ 04 Schema-constrained output
 - ⬜ 05 Refusal behavior and policy evaluation
 - ⬜ 06 Multimodal and document-based bypasses
 - ⬜ 07 Safety-versus-utility tradeoffs

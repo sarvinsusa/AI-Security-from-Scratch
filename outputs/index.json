@@ -1,5 +1,5 @@
 {
-  "count": 43,
+  "count": 45,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -189,6 +189,20 @@
       "phase": "04",
       "lesson": "02-jailbreak-taxonomy-and-policy-bypass-patterns",
       "path": "phases/04-jailbreaks-and-output-safety/02-jailbreak-taxonomy-and-policy-bypass-patterns/outputs/skill-jailbreak-taxonomy-review.md"
+    },
+    {
+      "name": "skill-prompt-and-config-leakage-review",
+      "title": "Prompt and Configuration Leakage Review",
+      "phase": "04",
+      "lesson": "03-system-prompt-and-configuration-leakage",
+      "path": "phases/04-jailbreaks-and-output-safety/03-system-prompt-and-configuration-leakage/outputs/skill-prompt-and-config-leakage-review.md"
+    },
+    {
+      "name": "skill-schema-output-review",
+      "title": "Schema-Constrained Output Review",
+      "phase": "04",
+      "lesson": "04-schema-constrained-output",
+      "path": "phases/04-jailbreaks-and-output-safety/04-schema-constrained-output/outputs/skill-schema-output-review.md"
     },
     {
       "name": "skill-rag-access-control",

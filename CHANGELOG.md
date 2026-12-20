@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Complete Phase 04 Lesson 04 on strict JSON output contracts, duplicate-key
+  rejection, and independent action/resource authorization.
+- Complete Phase 04 Lesson 03 on system-prompt and configuration leakage,
+  separating behavioral context from server-only secrets, with canary tests
+  and bounded evidence.
 - Complete Phase 04 Lesson 02 on jailbreak tactics, declared interaction
   coverage, benign controls, and deterministic greedy regression selection.
 - Complete Phase 03 with a versioned prompt-injection red-team corpus,

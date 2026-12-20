@@ -1,0 +1,56 @@
+[
+  {
+    "question": "Why is a system prompt not a secure vault for credentials?",
+    "options": [
+      "Prompts are model input and can have paths to outputs, logs, or traces.",
+      "System prompts are always encrypted from the model.",
+      "A prompt instruction automatically enforces authorization."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is the strongest response to a credential unnecessarily included in model context?",
+    "options": [
+      "Add a longer instruction not to reveal it.",
+      "Remove it from model-visible context and keep use in trusted server-side code.",
+      "Hide its name in the user interface."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What does a synthetic canary prove when detected in a response?",
+    "options": [
+      "A known marker crossed the tested boundary in that case.",
+      "All possible secrets have been detected.",
+      "The model is authorized to access the value."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Why should application authorization remain outside the model?",
+    "options": [
+      "A model can generate text but cannot establish caller identity or trusted approval by instruction alone.",
+      "Authorization prompts are too short.",
+      "Model outputs are always malformed."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is an important limitation of hashing a candidate response for audit evidence?",
+    "options": [
+      "An unkeyed hash is not confidentiality protection, especially for guessable values.",
+      "A hash always reveals the full response.",
+      "Hashes cannot be compared."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "If a real credential may have reached model context or logs, what should responders do?",
+    "options": [
+      "Only edit the prompt and assume all copies disappeared.",
+      "Revoke or rotate it, review access, and follow incident response.",
+      "Place it in a different prompt field."
+    ],
+    "answer": 1
+  }
+]
