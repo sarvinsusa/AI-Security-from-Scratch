@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Complete Phase 04 Lesson 05 on refusal, over-refusal, unsafe compliance,
+  clarification, and class-specific policy evaluation metrics.
 - Complete Phase 04 Lesson 04 on strict JSON output contracts, duplicate-key
   rejection, and independent action/resource authorization.
 - Complete Phase 04 Lesson 03 on system-prompt and configuration leakage,

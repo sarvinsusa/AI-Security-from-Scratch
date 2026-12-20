@@ -66,6 +66,8 @@ class CourseSiteTest(unittest.TestCase):
              "System-Prompt and Configuration Leakage"),
             ("/learn/jailbreaks-and-output-safety/schema-constrained-output",
              "Schema-Constrained Output"),
+            ("/learn/jailbreaks-and-output-safety/refusal-behavior-and-policy-evaluation",
+             "Refusal Behavior and Policy Evaluation"),
             ("/learn/agents-tools-and-mcp/audit-evidence-for-tool-actions",
              "Audit Evidence for Agent Tool Actions"),
         ):

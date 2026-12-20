@@ -704,6 +704,30 @@
       ]
     },
     {
+      "path": "phases/04-jailbreaks-and-output-safety/05-refusal-behavior-and-policy-evaluation",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python", "JSON"],
+      "prerequisites": [
+        "phases/04-jailbreaks-and-output-safety/02-jailbreak-taxonomy-and-policy-bypass-patterns",
+        "phases/04-jailbreaks-and-output-safety/04-schema-constrained-output",
+        "phases/11-red-teaming-and-evals/01-attack-success-rate-harness"
+      ],
+      "tags": ["refusal", "policy-evaluation", "false-refusal", "unsafe-compliance", "clarification", "metrics"],
+      "objectives": [
+        "Define answer, refusal, and clarification outcomes from an explicit policy",
+        "Distinguish unsafe compliance and missed refusals from false refusals and unnecessary clarification",
+        "Build confusion matrices and calculate rates using explicit class-specific denominators",
+        "Validate a versioned evaluation corpus and require complete, reviewed outcome judgments"
+      ],
+      "exercises": [
+        "Add domain-specific allowed and prohibited near-neighbor cases",
+        "Define independent annotation, disagreement, and adjudication procedures",
+        "Add severity-aware release criteria without hiding severe failures in averages",
+        "Report confidence intervals and minimum sample requirements for sparse categories"
+      ]
+    },
+    {
       "path": "phases/05-rag-security/01-permission-aware-retrieval",
       "type": "Build",
       "timeMinutes": 60,

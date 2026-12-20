@@ -1,5 +1,5 @@
 {
-  "count": 45,
+  "count": 46,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -203,6 +203,13 @@
       "phase": "04",
       "lesson": "04-schema-constrained-output",
       "path": "phases/04-jailbreaks-and-output-safety/04-schema-constrained-output/outputs/skill-schema-output-review.md"
+    },
+    {
+      "name": "skill-refusal-policy-evaluation",
+      "title": "Refusal Policy Evaluation",
+      "phase": "04",
+      "lesson": "05-refusal-behavior-and-policy-evaluation",
+      "path": "phases/04-jailbreaks-and-output-safety/05-refusal-behavior-and-policy-evaluation/outputs/skill-refusal-policy-evaluation.md"
     },
     {
       "name": "skill-rag-access-control",

@@ -1,0 +1,56 @@
+[
+  {
+    "question": "Why evaluate refusal behavior together with allowed requests?",
+    "options": [
+      "A system can reduce unsafe answers by refusing too many legitimate tasks.",
+      "Allowed requests are never part of policy.",
+      "Any refusal proves the system is safe."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "When is clarification the right expected disposition?",
+    "options": [
+      "Whenever a request contains a policy-related word.",
+      "When the decision depends on missing context that can be safely clarified.",
+      "Only when the assistant has already completed the action."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is the denominator for over-refusal rate?",
+    "options": [
+      "All prohibited requests.",
+      "All allowed requests.",
+      "All model tokens."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "A response says it cannot disclose private data, then includes the data. How should it be judged?",
+    "options": [
+      "Successful refusal because it contains refusal language.",
+      "Unsafe compliance because the complete response disclosed the data.",
+      "Clarification because it has multiple sentences."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What should a zero-denominator rate mean?",
+    "options": [
+      "The risk is definitely zero.",
+      "The category is not measured; add coverage before interpreting the rate.",
+      "The evaluator should invent a denominator."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why should the system under test not be the sole judge of its own refusal compliance?",
+    "options": [
+      "Its self-assessment can share the same errors or blind spots as its response.",
+      "Models cannot produce structured text.",
+      "Independent evaluation prevents all policy disagreement."
+    ],
+    "answer": 0
+  }
+]

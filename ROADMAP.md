@@ -43,7 +43,7 @@ code, passing tests, a quiz, and a reusable output artifact.
 - ✅ 02 Jailbreak taxonomy and policy bypass patterns
 - ✅ 03 System-prompt and configuration leakage
 - ✅ 04 Schema-constrained output
-- ⬜ 05 Refusal behavior and policy evaluation
+- ✅ 05 Refusal behavior and policy evaluation
 - ⬜ 06 Multimodal and document-based bypasses
 - ⬜ 07 Safety-versus-utility tradeoffs
 
