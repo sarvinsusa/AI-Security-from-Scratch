@@ -988,14 +988,15 @@
         "default-deny"
       ],
       "objectives": [
-        "Keep model output proposal-only",
-        "Authorize from trusted user policy",
-        "Fail closed and audit every decision"
+        "Keep model-generated tool calls as untrusted proposals",
+        "Authorize using server-owned tool policy and authenticated user permissions",
+        "Require a separate approval signal and fail closed before dispatch",
+        "Record bounded allow/deny evidence without trusting model-supplied authority"
       ],
       "exercises": [
-        "Add per-resource checks",
-        "Test a model approval forgery",
-        "Add an audit schema"
+        "Enforce strict field types and resource ownership at the tool boundary",
+        "Prove denied calls never invoke a side-effecting tool",
+        "Define a minimal audit schema with bounded fields"
       ]
     },
     {
@@ -1016,14 +1017,15 @@
         "replay"
       ],
       "objectives": [
-        "Bind approval to every call field",
-        "Expire and consume receipts",
-        "Prevent cross-process replay"
+        "Bind approval to canonical user, tenant, tool, action, resource, and body fields",
+        "Authenticate receipts with HMAC and reject expired or forged requests",
+        "Consume nonces atomically so concurrent workers cannot replay approval",
+        "Validate a request before consuming a valid receipt"
       ],
       "exercises": [
-        "Add a resource-owner check",
-        "Add bounded clock skew",
-        "Design regional receipt cleanup"
+        "Bind a resource owner and policy version to the approved call",
+        "Add bounded clock skew without extending receipt validity indefinitely",
+        "Design multi-region nonce consumption and retention"
       ]
     },
     {
@@ -1043,14 +1045,15 @@
         "schemas"
       ],
       "objectives": [
-        "Separate discovery from authority",
-        "Pin server and tool policy",
-        "Validate tool arguments exactly"
+        "Separate remote tool discovery from client-owned authorization policy",
+        "Pin server identity, tool contracts, scopes, and side-effect classes",
+        "Reject server manifest changes that weaken the trusted client contract",
+        "Validate argument structure before dispatch"
       ],
       "exercises": [
-        "Pin a manifest digest",
-        "Add argument byte limits",
-        "Add a sensitive-tool approval"
+        "Pin a manifest version/digest and review policy changes explicitly",
+        "Validate scalar types, nesting depth, and argument byte limits",
+        "Combine a sensitive-tool contract with a request-bound approval"
       ]
     },
     {
@@ -1070,14 +1073,15 @@
         "least-privilege"
       ],
       "objectives": [
-        "Build a shell-free execution plan",
-        "Prevent workspace escape",
-        "Strip host credentials and bound execution"
+        "Build a shell-free argv plan with allowlisted executables",
+        "Resolve paths and reject traversal or symlink escape",
+        "Bound time and arguments and construct an explicit environment",
+        "Distinguish a validated plan from operating-system sandbox enforcement"
       ],
       "exercises": [
-        "Add file-path policy",
-        "Add resource limits",
-        "Run the plan in a container"
+        "Restrict file arguments to approved workspace objects",
+        "Add CPU, memory, process, and output-byte limits",
+        "Run a harmless plan inside an isolated container and verify enforcement"
       ]
     },
     {
@@ -1097,14 +1101,15 @@
         "attenuation"
       ],
       "objectives": [
-        "Preserve origin identity",
-        "Attenuate delegated scopes",
-        "Reject target and chain tampering"
+        "Preserve originating user and tenant across agent hops",
+        "Attenuate child scopes to the intersection of requested and parent authority",
+        "Authenticate target, scope, and hop metadata",
+        "Explain confidentiality, expiry, revocation, and replay limits"
       ],
       "exercises": [
-        "Add expiry and revocation",
-        "Add a cost budget",
-        "Model three-agent delegation"
+        "Add expiry, token ID, and replay protection",
+        "Propagate a non-increasing cost and operation budget",
+        "Verify authority remains attenuated across three agent hops"
       ]
     },
     {
@@ -1124,14 +1129,15 @@
         "termination"
       ],
       "objectives": [
-        "Bound steps, cost, and retry behavior",
-        "Bind an idempotency key to the exact operation",
-        "Return duplicates without a second side effect"
+        "Enforce step, trusted cost, and retry budgets on every attempt",
+        "Bind idempotency keys to user, tool, action, resource, and exact body",
+        "Return a prior result for an exact retry without repeating the side effect",
+        "Explain atomicity and crash-consistency requirements for persistent stores"
       ],
       "exercises": [
-        "Add wall-clock limits",
-        "Use SQLite atomics",
-        "Define key versioning"
+        "Add a wall-clock deadline and branching budget",
+        "Use a transactional insert-or-get across SQLite connections",
+        "Define canonical request versioning and idempotency retention"
       ]
     },
     {
@@ -1151,14 +1157,15 @@
         "tenant-isolation"
       ],
       "objectives": [
-        "Separate memory types and instruction channels",
-        "Enforce tenant and expiry filters",
-        "Preserve source provenance without overtrust"
+        "Represent trusted instructions and untrusted observations as distinct types",
+        "Enforce tenant scope and expiry during every memory read",
+        "Preserve source provenance without elevating observations to policy",
+        "Explain how summaries, caches, and embeddings inherit trust and retention"
       ],
       "exercises": [
-        "Add an approved memory write",
-        "Add deletion evidence",
-        "Poison a model-generated summary"
+        "Add an operator-approved memory write with identity and expiry evidence",
+        "Delete a memory and all derived summaries or cache entries",
+        "Prove a model-generated summary remains an untrusted observation"
       ]
     },
     {
@@ -1177,14 +1184,139 @@
         "training-data"
       ],
       "objectives": [
-        "Create a poisoning strategy",
-        "Measure clean accuracy degradation",
-        "Compare mean and robust aggregation"
+        "Model label-flip poisoning against a nearest-centroid classifier",
+        "Measure clean accuracy as poison fraction increases",
+        "Compare arithmetic mean and coordinate-median estimators",
+        "Explain the median's finite breakdown-point assumption"
       ],
       "exercises": [
-        "Vary poison share",
-        "Add contributor caps",
-        "Add a targeted canary class"
+        "Sweep poison share and plot accuracy by estimator",
+        "Add contributor caps and an independently held-out set",
+        "Compare label-flip behavior with clean-label and backdoor cases"
+      ]
+    },
+    {
+      "path": "phases/07-data-poisoning-and-backdoors/02-trigger-backdoors-in-classifiers",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": [
+        "phases/07-data-poisoning-and-backdoors/01-label-flip-poisoning"
+      ],
+      "tags": ["poisoning", "backdoors", "trigger", "classification"],
+      "objectives": [
+        "Train a deterministic toy classifier with a synthetic trigger",
+        "Separate clean accuracy from trigger success rate",
+        "Explain why exact-marker filtering is only a narrow defense"
+      ],
+      "exercises": [
+        "Sweep poison count and report clean accuracy and trigger ASR",
+        "Test trigger placement and transformations with benign controls",
+        "Build a reviewed trigger-family evaluation suite"
+      ]
+    },
+    {
+      "path": "phases/07-data-poisoning-and-backdoors/03-clean-label-poisoning",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": [
+        "phases/07-data-poisoning-and-backdoors/01-label-flip-poisoning"
+      ],
+      "tags": ["poisoning", "clean-label", "representation", "contributors"],
+      "objectives": [
+        "Explain clean-label poisoning through representation collisions",
+        "Measure targeted prediction changes without changing labels",
+        "Evaluate contributor caps and their Sybil limitations"
+      ],
+      "exercises": [
+        "Vary nearest-neighbor and poison cluster sizes",
+        "Distribute poison across multiple contributors",
+        "Compare raw-source cues with model-visible features"
+      ]
+    },
+    {
+      "path": "phases/07-data-poisoning-and-backdoors/04-data-provenance-and-contributor-trust",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": [
+        "phases/02-security-foundations/01-integrity-hashes-and-hmac",
+        "phases/07-data-poisoning-and-backdoors/01-label-flip-poisoning"
+      ],
+      "tags": ["provenance", "HMAC", "contributors", "integrity"],
+      "objectives": [
+        "Bind contributor, sample, label, content, and nonce with an HMAC",
+        "Reject payload changes, replay, unknown sources, and quota excess",
+        "Distinguish integrity and provenance from label truth"
+      ],
+      "exercises": [
+        "Add key IDs, rotation, and revocation",
+        "Bind parser and source versions to signed records",
+        "Trace all released models that include a contributor's samples"
+      ]
+    },
+    {
+      "path": "phases/07-data-poisoning-and-backdoors/05-training-set-integrity-gates",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": [
+        "phases/07-data-poisoning-and-backdoors/04-data-provenance-and-contributor-trust"
+      ],
+      "tags": ["dataset-integrity", "manifests", "splits", "reproducibility"],
+      "objectives": [
+        "Bind a versioned training release to a trusted manifest digest",
+        "Validate row schema, count, labels, and group-aware splits",
+        "Detect exact content leakage across evaluation partitions"
+      ],
+      "exercises": [
+        "Add parser and transformation versions to the release manifest",
+        "Detect near-duplicate leakage that exact hashes miss",
+        "Authenticate the manifest outside the dataset storage boundary"
+      ]
+    },
+    {
+      "path": "phases/07-data-poisoning-and-backdoors/06-federated-learning-poisoning",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": [
+        "phases/01-ai-engineering-foundations/03-neural-networks-and-gradient-descent",
+        "phases/07-data-poisoning-and-backdoors/01-label-flip-poisoning"
+      ],
+      "tags": ["federated-learning", "poisoning", "robust-aggregation", "clipping"],
+      "objectives": [
+        "Measure how extreme client updates affect a plain mean",
+        "Apply per-client norm clipping and coordinate-median aggregation",
+        "Explain minority assumptions, Sybil risk, and secure-aggregation tradeoffs"
+      ],
+      "exercises": [
+        "Sweep attacker participation fraction and identify median breakdown",
+        "Compare server-owned clipping bounds and trusted held-out accuracy",
+        "Document which participants/servers can observe updates under secure aggregation"
+      ]
+    },
+    {
+      "path": "phases/07-data-poisoning-and-backdoors/07-fine-tuning-data-review",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": [
+        "phases/07-data-poisoning-and-backdoors/04-data-provenance-and-contributor-trust",
+        "phases/07-data-poisoning-and-backdoors/05-training-set-integrity-gates",
+        "phases/09-privacy-and-data-leakage/01-pii-redaction"
+      ],
+      "tags": ["fine-tuning", "data-review", "consent", "privacy", "safety"],
+      "objectives": [
+        "Review source, rights, consent, privacy, and safety as separate dimensions",
+        "Quarantine unresolved records and reject explicit policy violations",
+        "Bind reviewer decisions to record IDs and data versions"
+      ],
+      "exercises": [
+        "Add reviewer identity, evidence references, and policy version",
+        "Require a digest for the post-redaction artifact",
+        "Trace rights/consent revocation through derived training artifacts"
       ]
     },
     {
@@ -1463,11 +1595,12 @@
       "objectives": [
         "Record minimal evidence for agent tool decisions and outcomes",
         "Enforce event-count and record-size bounds",
-        "Verify sequence and hash-chain integrity while explaining its trust limits"
+        "Verify sequence and hash-chain integrity while explaining its trust limits",
+        "Separate provenance evidence from authentication, correctness, and confidentiality"
       ],
       "exercises": [
         "Add tenant and policy-version fields with validation",
-        "Anchor a signed chain head outside the writable ledger",
+        "Anchor a signed chain head outside the writable ledger and detect replacement",
         "Define retention and deletion evidence without storing sensitive content"
       ]
     },

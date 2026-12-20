@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Complete Phase 07 with trigger-backdoor and clean-label poisoning labs,
+  contributor provenance, training-set integrity gates, federated update
+  defenses, and a fine-tuning data review workflow.
+- Deepen all eight Phase 06 lessons with hands-on walkthroughs, observed lab
+  output, threat-boundary explanations, and production limitations. Pin MCP
+  tool contracts in client policy, validate trusted loop budgets separately
+  from model payloads, require explicit delegation keys, and correct the
+  approval replay demonstration.
 - Complete Phase 05 with document integrity and retrieval canaries, citation
   provenance, tenant-index isolation, embedding privacy, deletion guarantees,
   and a per-family RAG abuse-case evaluation suite.

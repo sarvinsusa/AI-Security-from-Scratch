@@ -68,12 +68,12 @@ code, passing tests, a quiz, and a reusable output artifact.
 
 ## Phase 07 · Data Poisoning & Backdoors
 - ✅ 01 Label-flip poisoning
-- ⬜ 02 Trigger backdoors in classifiers
-- ⬜ 03 Clean-label poisoning
-- ⬜ 04 Data provenance and contributor trust
-- ⬜ 05 Training-set integrity gates
-- ⬜ 06 Federated-learning poisoning
-- ⬜ 07 Fine-tuning data review
+- ✅ 02 Trigger backdoors in classifiers
+- ✅ 03 Clean-label poisoning
+- ✅ 04 Data provenance and contributor trust
+- ✅ 05 Training-set integrity gates
+- ✅ 06 Federated-learning poisoning
+- ✅ 07 Fine-tuning data review
 
 ## Phase 08 · Adversarial ML
 - ✅ 01 FGSM from scratch

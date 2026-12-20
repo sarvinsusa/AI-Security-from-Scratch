@@ -1,0 +1,68 @@
+[
+  {
+    "question": "What makes the poisoning example clean-label?",
+    "options": [
+      "All poisoned examples are removed",
+      "Poisoned samples keep their source-reviewed class labels",
+      "The classifier has no labels",
+      "The target is excluded from testing"
+    ],
+    "answer": 1,
+    "explanation": "The sample labels are marked verified; the poisoning comes from selected features and generalization."
+  },
+  {
+    "question": "Why can correct source labels still cause a model error?",
+    "options": [
+      "The model may see a lossy representation that omits class-defining source cues",
+      "Correct labels always make models less accurate",
+      "Feature vectors cannot encode labels",
+      "The test data is necessarily poisoned"
+    ],
+    "answer": 0,
+    "explanation": "A feature map can make distinct source examples collide or become neighbors."
+  },
+  {
+    "question": "What changes the target prediction in the lab?",
+    "options": [
+      "Changing the target label",
+      "Adding a cluster of class-1 training points near its model-visible features",
+      "Changing the tie-break rule",
+      "Removing all class-0 examples"
+    ],
+    "answer": 1,
+    "explanation": "The nearest-neighbor vote is dominated by the inserted class-1 points."
+  },
+  {
+    "question": "What does a per-contributor cap help with here?",
+    "options": [
+      "It proves all contributors are honest",
+      "It limits the influence of one source's burst of submissions",
+      "It prevents Sybil identities",
+      "It guarantees clean labels"
+    ],
+    "answer": 1,
+    "explanation": "A cap constrains one contributor but can be bypassed with collusion or multiple identities."
+  },
+  {
+    "question": "Which evaluation is needed in addition to aggregate accuracy?",
+    "options": [
+      "Targeted behavior on held-out examples selected before training",
+      "Only training loss",
+      "Only the number of submitted rows",
+      "Only model size"
+    ],
+    "answer": 0,
+    "explanation": "Targeted metrics can reveal a narrow failure that aggregate accuracy hides."
+  },
+  {
+    "question": "What does the lab's `label_verified` flag establish?",
+    "options": [
+      "Cryptographic proof of correctness",
+      "Only the toy fixture's assertion; production needs a trusted review process",
+      "That the data cannot be poisoned",
+      "That features contain every source cue"
+    ],
+    "answer": 1,
+    "explanation": "A boolean in a toy fixture is not independent evidence about label truth."
+  }
+]

@@ -4,41 +4,50 @@
 
 ## The Problem
 
-When an agent action is questioned, teams need to know which principal requested
-it, what tool and resource were involved, whether policy allowed it, and
-whether an approval was used. Logging only “the model did it” is not enough.
-Logging every prompt, retrieved document, credential, and tool response can
-create a second sensitive-data store with unbounded retention.
+When an agent action is questioned, teams need to know which authenticated
+principal requested it, what tool/action/resource were involved, whether
+policy allowed it, whether approval was referenced, and what outcome occurred.
+“The model did it” is not enough to reconstruct the control path.
+
+The opposite extreme—storing every prompt, retrieved document, credential,
+and tool response—creates a second sensitive-data store. Large free-form
+records increase breach impact, complicate retention, and make audit systems
+an attractive place to search for secrets.
 
 ## The Concept
 
-Build evidence around the **decision and action**, not a transcript. A useful
-event links a timestamp, authenticated principal, tool, action, stable resource
-identifier, policy decision, approval receipt identifier, and outcome code.
-Exclude raw prompts, secrets, and free-form model responses by default.
+Design evidence around the **decision and action**, not a transcript. The lab
+requires exactly eight bounded string fields: event time, principal, tool,
+action, stable resource ID, allow/deny decision, opaque approval ID, and result
+code. Prompt text and arbitrary extra fields are rejected. Each record is
+canonicalized as sorted compact JSON and hashed together with its sequence
+number and prior record hash.
 
-| Evidence field | Why retain it | Avoid |
-|---|---|---|
-| Principal and tenant-scoped resource ID | Attribute the decision and scope | User-supplied identity strings |
-| Tool, action, decision, result code | Reconstruct the control outcome | Full tool arguments or response bodies |
-| Approval receipt ID | Trace a separate approval record | Approval secrets or reusable tokens |
-| Timestamp and sequence | Order events and detect gaps | Treating a client timestamp as trusted time |
+The chain provides order and tamper evidence:
 
-The lab uses a bounded in-memory ledger and a SHA-256 hash chain. The byte and
-event limits prevent unbounded growth; the chain detects edits within this
-local sample. A hash chain is **tamper-evident, not tamper-proof**: an attacker
-who can rewrite the whole ledger can recompute it. Production systems need
-append-only storage or an externally anchored signature, access controls,
-retention/deletion rules, and monitored export.
+`record_hash = SHA256(canonical(sequence, evidence, previous_hash))`
 
-## Learning Objectives
-
-- Select action evidence that supports attribution and decision review.
-- Bound record size and ledger event count.
-- Verify sequence and hash-chain integrity.
-- Explain privacy and trust limits of local audit evidence.
+Verification starts from a known genesis hash, checks consecutive sequence
+numbers and prior-hash links, and recomputes every digest. Any modification
+to a record or link breaks verification. But a hash chain is not a signature:
+an attacker able to rewrite the complete file can recompute every later hash.
+An external anchor or append-only service is needed to detect whole-ledger
+replacement.
 
 ## Build It
+
+`AuditLedger.append` validates the exact schema, field types/lengths, decision
+enum, total encoded record bytes, and event count before storing anything.
+It then appends the next sequence. `verify` recalculates from genesis instead
+of trusting stored hashes. These bounds protect this process from accidental
+unbounded growth; they do not enforce database retention or access controls.
+
+The `approval_id` is only a reference to a separate receipt record, never the
+receipt secret itself. Principal and resource identifiers must be generated
+from trusted application context. Hashing arbitrary prompt text would not
+make it safe to retain.
+
+## Hands-On Lab
 
 From the lesson directory:
 
@@ -46,57 +55,54 @@ From the lesson directory:
 python3 code/main.py
 ```
 
-Each event carries only fixed metadata. An `approval_id` is an opaque reference,
-not an approval credential. No model output, prompt text, secrets, or live tools
-are involved.
+Observed output:
 
-The ledger rejects unexpected fields instead of accidentally retaining them:
-
-```python
-if not isinstance(evidence, dict) or set(evidence) != FIELDS:
-    raise ValueError("evidence must contain only the required metadata fields")
+```text
+2 bounded records; chain valid: True
+Only structured action metadata is retained; prompts and secrets are omitted.
 ```
 
-It also rejects records beyond the configured byte or event limits before
-appending them.
+The demo writes one allowed read and one denied refund decision. It does not
+store prompt or model-response text.
 
 ## Prove It
 
 ```bash
-cd code
-python3 -m unittest discover -s tests -v
+cd code && python3 -m unittest discover -s tests -v
 ```
 
-Tests verify valid chaining, tamper detection, rejection of raw prompt fields,
-record-size limits, event-count limits, and invalid decisions. The chain is
-checked from a known genesis value and recomputed in order.
+Seven tests cover valid chaining, evidence tampering, prompt/extra-field
+rejection, record-byte and event-count limits, invalid decisions, and
+non-positive ledger limits.
 
 ## Use It
 
-- Generate principal, tenant, request, and resource identifiers from trusted
-  application context, not from model text.
-- Record policy version and a stable decision ID in a production schema.
-- Store approval receipts separately; log only a non-secret identifier.
-- Bound fields, event count, retention, and export volume.
-- Restrict who can read, alter, export, and delete records.
-- Anchor chain heads outside the writable log and alert on sequence gaps.
-- Redact by data classification before serialization; never assume hashing
-  arbitrary user text makes it safe to store.
+Generate event time, principal, tenant, request, resource, and policy version
+from trusted server context. Use a stable decision ID to correlate policy
+evaluation, approval consumption, dispatch, and result without logging the
+entire request body. Protect writer credentials; separate append, read,
+export, retention, and deletion roles.
+
+For stronger assurance, store records in a durable append-only system, anchor
+signed chain heads in a separate trust domain, monitor sequence gaps, and
+define retention and legal-hold behavior. Apply redaction before serialization
+and use keyed pseudonyms when stable identifiers are necessary but direct
+identification is not. Minimize who can query audit records and record access
+to the audit system itself.
 
 ## Exercises
 
-1. Include tenant ID and policy version; test that a cross-tenant record is
-   rejected by a verifier.
-2. Export a signed chain head to a separate trust domain and test a broken
-   sequence.
-3. Define a retention policy and show how deletion is recorded without
-   retaining the deleted sensitive content.
+1. Add tenant and policy-version fields and validate them against trusted
+   identity/policy context.
+2. Sign and externally anchor a chain head; test whole-ledger replacement.
+3. Define a retention policy and record deletion evidence without keeping the
+   deleted sensitive content.
 
 ## What This Does Not Protect
 
 The in-memory sample is not durable, authenticated, confidential, or
 distributed. A hash chain alone cannot prove who created an event, prevent
 whole-log replacement, or establish that a recorded decision was correct.
-Timestamps and identifiers are trusted inputs in this exercise. Production
-audit systems need a trust anchor, controlled writers, privacy review, and
-independent authorization tests.
+Timestamps, identities, and outcomes are trusted inputs in this exercise.
+Production audit systems need controlled writers, external trust anchors,
+privacy review, and independent authorization tests.

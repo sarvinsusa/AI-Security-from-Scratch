@@ -2,27 +2,64 @@
 
 ## The Problem
 
-Agents retry, branch, and call tools more than once. Without explicit step,
-cost, and retry budgets, a small model mistake can become a loop. Without
-idempotency, retrying the same side effect can create two refunds or two
-tickets.
+An agent may retry after a timeout even when the first tool call succeeded.
+Without an idempotency mechanism, that retry can create duplicate refunds,
+messages, or tickets. Separately, a planner can continue generating steps
+until a token, time, or money budget is exhausted. A retry limit alone does
+not bound the number of distinct operations.
 
 ## The Concept
 
-Treat the loop as a state machine with finite budgets. Bind an operation key to
-the authenticated user, tool, action, resource, and body. Store the result
-under that key and return it for an exact duplicate before running the tool.
-Budgets are checked on every attempt, including a duplicate.
+Model a run with independent finite budgets:
+
+- **steps** bound total tool/model transitions;
+- **cost** bounds trusted estimated work or spend; and
+- **retries** bound repeated attempts after failure.
+
+Charge the budget before every dispatch, including a duplicate request. Then
+derive a stable idempotency key from the authenticated user, tool, action,
+resource, and canonical request body. For an exact duplicate, return the
+stored result without repeating the side effect. A changed body or resource
+must get a different key.
+
+Budget metadata must come from trusted application accounting, not from a
+model-controlled request body. The lab therefore takes `cost` and `retry` as
+separate function arguments and validates them; they are not extracted from
+the operation payload. Even with this boundary, production systems need
+atomic insert-or-get and a crash-safe transaction connecting the key, result,
+and side effect.
 
 ## Build It
 
-`code/main.py` has a `Budget` that fails when step, cost, or retry limits are
-exceeded. `IdempotencyStore` hashes a full operation and returns a stored
-result for the exact duplicate.
+`Budget.charge` increments counters and then raises if a limit is exceeded.
+Step count still bounds zero-cost operations. `IdempotencyStore.key` hashes a
+canonical JSON list of identity and operation fields. `execute_once` returns
+`(result, duplicate)` and only invokes the operation for a missing key.
+
+The budget check intentionally happens before duplicate lookup. A cached
+result avoids repeating a side effect, but it does not provide a free way to
+bypass run limits. The in-memory store is only suitable for a single
+process with no restart durability or concurrent atomicity.
+
+## Hands-On Lab
+
+From the lesson directory:
 
 ```bash
 python3 code/main.py
 ```
+
+Observed output:
+
+```text
+('refund-created', False)
+('refund-created', True)
+underlying calls: 1
+```
+
+The first tuple is a fresh operation; the second is an exact duplicate, which
+returns the prior result. The side-effect function ran once, while both
+attempts were charged to the budget.
 
 ## Prove It
 
@@ -30,25 +67,38 @@ python3 code/main.py
 cd code && python3 -m unittest discover -s tests
 ```
 
-The tests prove that duplicate side effects execute once, a key binds every
-operation field, budget exhaustion stops a loop, and a duplicate cannot bypass
-the budget check.
+Six tests cover one-time execution, step/cost/retry exhaustion, key binding
+for identity and operation fields, duplicate-budget charging, and rejection
+of invalid trusted cost/retry inputs and invalid budget limits.
 
 ## Use It
 
-Production idempotency stores require an atomic insert-or-get and a retention
-policy. Budgets should exist per run, user, tenant, and daily cost window.
-Return a typed termination reason so operators can distinguish expected
-completion from forced stopping.
+For a payment or other irreversible effect, store the idempotency key and
+operation status in a durable transactional system. The side effect and result
+record need an outbox, transaction, or downstream idempotency protocol so a
+crash between “effect happened” and “result saved” cannot cause a duplicate.
+Define key scope and retention: too short permits late replay; too long may
+prevent legitimate reuse. Version the canonical request format so deployments
+do not reinterpret an old key differently.
+
+Track budgets per run and also across user, tenant, provider, and time window.
+Use trusted estimates and reconcile them with actual cost. Return typed
+termination reasons—completed, step limit, cost limit, retry limit, timeout—
+so operators can distinguish ordinary completion from forced stopping.
 
 ## Exercises
 
-1. Use SQLite to implement atomic insert-or-get across processes.
-2. Add a branching budget and a maximum wall-clock duration.
-3. Define when an idempotency key may be reused after an operation changes.
+1. Replace the in-memory store with SQLite `INSERT ... ON CONFLICT` and test
+   two connections racing on the same key.
+2. Simulate a crash after a downstream effect but before result persistence;
+   design an outbox or downstream idempotency solution.
+3. Add a wall-clock deadline and branching budget, then prove no retry can
+   reset the run's counters.
 
 ## What This Does Not Protect
 
-The memory store is single-process and loses data on restart. Hash collisions
-are negligible but the call's canonical semantics still need a version. A
-stable key does not make two semantically different requests equivalent.
+The in-memory map loses results on process restart and is not safe for
+concurrent workers. A stable key cannot decide whether two different
+requests are semantically equivalent. Budget estimates may be wrong, and a
+bounded run can still perform a harmful allowed operation. Authorization and
+approval remain separate controls.

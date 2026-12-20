@@ -86,6 +86,18 @@ class CourseSiteTest(unittest.TestCase):
              "Delete, Retention, and Stale-Context Guarantees"),
             ("/learn/rag-security/rag-abuse-case-evaluation",
              "RAG Abuse-Case Evaluation"),
+            ("/learn/data-poisoning-and-backdoors/trigger-backdoors-in-classifiers",
+             "Trigger Backdoors in Classifiers"),
+            ("/learn/data-poisoning-and-backdoors/clean-label-poisoning",
+             "Clean-Label Poisoning"),
+            ("/learn/data-poisoning-and-backdoors/data-provenance-and-contributor-trust",
+             "Data Provenance and Contributor Trust"),
+            ("/learn/data-poisoning-and-backdoors/training-set-integrity-gates",
+             "Training-Set Integrity Gates"),
+            ("/learn/data-poisoning-and-backdoors/federated-learning-poisoning",
+             "Federated-Learning Poisoning"),
+            ("/learn/data-poisoning-and-backdoors/fine-tuning-data-review",
+             "Fine-Tuning Data Review"),
         ):
             with self.subTest(path=path):
                 status, lesson = self.request(path)

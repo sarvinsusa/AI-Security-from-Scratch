@@ -98,6 +98,6 @@ if __name__ == "__main__":
     print("exact call:", verify(signing_key, proposed, receipt, now=100, consumed=used))
     changed = Call(**{**proposed.__dict__, "body": '{"amount":500}'})
     try:
-        verify(signing_key, changed, sign(signing_key, changed, "manager-1", 200), 100, used)
+        verify(signing_key, changed, receipt, 100, used)
     except PermissionError as error:
         print("changed approval denied:", error)

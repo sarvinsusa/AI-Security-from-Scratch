@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Why must the expected dataset digest come from a trusted source separate from untrusted rows?",
+    "options": [
+      "Otherwise the sender can change both the rows and their claimed digest",
+      "SHA-256 requires network access",
+      "Manifests cannot include row counts",
+      "Sorting JSON removes all tampering"
+    ],
+    "answer": 0,
+    "explanation": "Integrity comparison needs an independently trusted reference."
+  },
+  {
+    "question": "What does this release digest cover?",
+    "options": [
+      "Only the first row",
+      "Canonical JSON for the ordered row list",
+      "The license review outcome",
+      "Whether a label is true"
+    ],
+    "answer": 1,
+    "explanation": "Canonical serialization binds row content and array order to the approved digest."
+  },
+  {
+    "question": "Why keep samples from the same group in one split?",
+    "options": [
+      "To force every split to have equal file size",
+      "To reduce leakage from the same person/source appearing in train and evaluation",
+      "To eliminate all duplicates",
+      "To guarantee no bias"
+    ],
+    "answer": 1,
+    "explanation": "Group separation prevents related examples from inflating evaluation performance."
+  },
+  {
+    "question": "What does a matching dataset digest prove?",
+    "options": [
+      "The dataset is representative and unbiased",
+      "The rows match the trusted snapshot",
+      "Every label is correct",
+      "The dataset has no backdoor"
+    ],
+    "answer": 1,
+    "explanation": "A digest proves equality to a trusted snapshot, not data quality or safety."
+  },
+  {
+    "question": "Why preserve row order in this lab's canonical digest?",
+    "options": [
+      "Order can affect training algorithms and should be part of the release identity",
+      "JSON arrays cannot be sorted",
+      "It makes SHA-256 reversible",
+      "Order determines contributor identity"
+    ],
+    "answer": 0,
+    "explanation": "Training order can matter, so the manifest binds the exact ordered release."
+  },
+  {
+    "question": "Which checks complement a dataset digest?",
+    "options": [
+      "Provenance, split leakage, label/rights/privacy review, and held-out evaluation",
+      "Only a larger hash",
+      "Only training loss",
+      "No other checks are needed"
+    ],
+    "answer": 0,
+    "explanation": "Integrity is one layer; it does not assess correctness, rights, privacy, or poisoning."
+  }
+]

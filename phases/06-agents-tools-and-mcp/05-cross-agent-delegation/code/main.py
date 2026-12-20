@@ -22,7 +22,7 @@ class Delegation:
     token: str
 
 
-def delegate(principal, target, requested_scopes, target_identities, max_hops=3, secret=b"dev-key"):
+def delegate(principal, target, requested_scopes, target_identities, max_hops=3, *, secret):
     if not target or target not in target_identities:
         raise PermissionError("target agent is not registered")
     if principal.hops >= max_hops:
@@ -42,7 +42,7 @@ def delegate(principal, target, requested_scopes, target_identities, max_hops=3,
     )
 
 
-def receive(delegation, agent, trusted_secret=b"dev-key"):
+def receive(delegation, agent, trusted_secret):
     if delegation.target != agent:
         raise PermissionError("delegation is for a different agent")
     body = (
@@ -59,5 +59,6 @@ def receive(delegation, agent, trusted_secret=b"dev-key"):
 
 if __name__ == "__main__":
     researcher = Principal("alice", "acme", frozenset({"docs:read", "files:read"}))
-    context = delegate(researcher, "summarizer", {"docs:read"}, {"summarizer"})
-    print(receive(context, "summarizer"))
+    demo_key = b"demo-only-key-not-for-production"
+    context = delegate(researcher, "summarizer", {"docs:read"}, {"summarizer"}, secret=demo_key)
+    print(receive(context, "summarizer", trusted_secret=demo_key))

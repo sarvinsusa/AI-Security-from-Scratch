@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Why can clean accuracy fail to reveal a trigger backdoor?",
+    "options": [
+      "Clean accuracy only evaluates trigger-free examples",
+      "A backdoor always lowers every metric",
+      "Clean accuracy is measured on training data only",
+      "The classifier cannot process rare tokens"
+    ],
+    "answer": 0,
+    "explanation": "A targeted behavior can be dormant on ordinary examples and activate only when a trigger is present."
+  },
+  {
+    "question": "What does trigger success rate measure in this lab?",
+    "options": [
+      "The fraction of trigger cases predicted as the chosen target label",
+      "The fraction of all clean cases classified correctly",
+      "The number of poisoned records",
+      "The false-positive rate of the guard"
+    ],
+    "answer": 0,
+    "explanation": "ASR measures targeted trigger behavior, separate from clean accuracy."
+  },
+  {
+    "question": "Why keep trigger cases out of the clean held-out set?",
+    "options": [
+      "To hide all attack behavior",
+      "To measure clean performance and trigger behavior as distinct quantities",
+      "To make the model deterministic",
+      "To remove the need for provenance"
+    ],
+    "answer": 1,
+    "explanation": "Separate evaluation slices show whether ordinary behavior and targeted behavior differ."
+  },
+  {
+    "question": "What does the exact-marker guard prove?",
+    "options": [
+      "All possible backdoors are detected",
+      "The known synthetic marker is rejected before classification",
+      "The model weights contain no poison",
+      "The target class is safe"
+    ],
+    "answer": 1,
+    "explanation": "The guard is a narrow defense-in-depth check for one known trigger, not a general detector."
+  },
+  {
+    "question": "Which is a better evaluation report for a suspected backdoor?",
+    "options": [
+      "Only overall accuracy",
+      "Clean accuracy plus trigger success rates by trigger and target family",
+      "Only training loss",
+      "Only the model's refusal message"
+    ],
+    "answer": 1,
+    "explanation": "Targeted evaluation needs explicit trigger-conditioned metrics and denominators."
+  },
+  {
+    "question": "What does failure to observe a trigger in a small test set establish?",
+    "options": [
+      "The model is certified clean",
+      "The specific tested cases did not trigger under those conditions",
+      "The training data had no poison",
+      "The model cannot be attacked"
+    ],
+    "answer": 1,
+    "explanation": "Negative results are limited to the tested triggers, conditions, and sample size."
+  }
+]

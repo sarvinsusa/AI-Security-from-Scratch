@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from main import Budget, IdempotencyStore, run_idempotent  # noqa: E402
 
-REQUEST = ("alice", "refunds", "create", "order-42", {"amount": 50, "cost": 1})
+REQUEST = ("alice", "refunds", "create", "order-42", {"amount": 50})
 
 
 class BoundedLoopTest(unittest.TestCase):
@@ -46,6 +46,15 @@ class BoundedLoopTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "step budget"):
             request_budget = Budget(0, 1, 0)
             run_idempotent(request_budget, store, REQUEST, lambda: "ok")
+
+    def test_budget_cost_and_retry_metadata_are_trusted_arguments(self):
+        budget, store = Budget(2, 1, 1), IdempotencyStore()
+        with self.assertRaisesRegex(ValueError, "cost must be"):
+            run_idempotent(budget, store, REQUEST, lambda: "ok", cost=-1)
+        with self.assertRaisesRegex(ValueError, "retry must be"):
+            run_idempotent(budget, store, REQUEST, lambda: "ok", retry=1)
+        with self.assertRaisesRegex(ValueError, "budget limits"):
+            Budget(2, -1, 1)
 
 
 if __name__ == "__main__":

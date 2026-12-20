@@ -1,0 +1,68 @@
+[
+  {
+    "question": "What does a valid HMAC over a sample establish?",
+    "options": [
+      "The sample label is true",
+      "The signed fields match data authenticated by a key holder",
+      "The content is safe for training",
+      "The contributor cannot be compromised"
+    ],
+    "answer": 1,
+    "explanation": "An HMAC provides integrity/authentication relative to a key, not truth or safety."
+  },
+  {
+    "question": "Why is a contributor name inside a record insufficient provenance?",
+    "options": [
+      "Names cannot be serialized",
+      "The record can self-assert or alter that name without a trusted binding",
+      "Contributor names are always secret",
+      "Names make hashes unstable"
+    ],
+    "answer": 1,
+    "explanation": "Identity must be bound through trusted credentials or an authenticated signature."
+  },
+  {
+    "question": "When should the gate record a nonce as used?",
+    "options": [
+      "Before checking the signature",
+      "Only after the record passes validation and is accepted",
+      "Whenever a request arrives, even if malformed",
+      "Never"
+    ],
+    "answer": 1,
+    "explanation": "Invalid input should not consume state intended for a valid accepted record."
+  },
+  {
+    "question": "What does a contributor quota primarily limit?",
+    "options": [
+      "All poisoning by any group",
+      "The influence of a single registered source under the configured identity",
+      "Incorrect labels from a trusted source",
+      "Cryptographic key compromise"
+    ],
+    "answer": 1,
+    "explanation": "Quotas bound one identity's volume but do not prevent collusion or multiple identities."
+  },
+  {
+    "question": "Why is HMAC not non-repudiation?",
+    "options": [
+      "It does not use a digest",
+      "Both signer and verifier possess the same shared secret",
+      "It encrypts the data",
+      "It prevents registry revocation"
+    ],
+    "answer": 1,
+    "explanation": "A verifier holding the shared key could also produce valid HMACs."
+  },
+  {
+    "question": "A registered contributor signs a harmful record. What can this gate conclude?",
+    "options": [
+      "The record is safe because it is signed",
+      "The record's signed payload is intact and associated with the registered key",
+      "The label is objectively correct",
+      "The contributor has not been compromised"
+    ],
+    "answer": 1,
+    "explanation": "Integrity and source attribution do not replace content review or trust assessment."
+  }
+]

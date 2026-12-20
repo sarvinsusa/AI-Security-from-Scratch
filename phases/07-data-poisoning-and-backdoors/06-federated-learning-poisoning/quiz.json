@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Why can one malicious update strongly affect a plain mean?",
+    "options": [
+      "The mean is sensitive to extreme vector magnitudes",
+      "The mean ignores all clients",
+      "Federated updates have no numeric values",
+      "The mean clips every update automatically"
+    ],
+    "answer": 0,
+    "explanation": "An extreme participant vector can dominate the arithmetic average."
+  },
+  {
+    "question": "What does L2 norm clipping guarantee in this toy aggregator?",
+    "options": [
+      "The clipped vector magnitude does not exceed the configured bound",
+      "The participant is honest",
+      "The update direction is harmless",
+      "No Sybil clients can join"
+    ],
+    "answer": 0,
+    "explanation": "Clipping bounds magnitude but does not establish intent or benign direction."
+  },
+  {
+    "question": "Under what assumption is coordinate-wise median robust to extreme updates?",
+    "options": [
+      "Malicious updates remain a minority and coordinate assumptions are suitable",
+      "Every client is malicious",
+      "All updates are identical",
+      "The server hides the aggregation rule"
+    ],
+    "answer": 0,
+    "explanation": "A median has a finite breakdown point and can fail when attackers control a majority."
+  },
+  {
+    "question": "How can Sybil identities affect robust aggregation?",
+    "options": [
+      "They increase the attacker's effective participant fraction",
+      "They shrink every vector norm",
+      "They prevent model updates",
+      "They guarantee privacy"
+    ],
+    "answer": 0,
+    "explanation": "Many attacker-controlled identities can violate minority assumptions."
+  },
+  {
+    "question": "What tradeoff can secure aggregation introduce?",
+    "options": [
+      "It may hide individual updates needed for per-client inspection or clipping",
+      "It makes all updates harmless",
+      "It removes the need for client authentication",
+      "It guarantees the median is correct"
+    ],
+    "answer": 0,
+    "explanation": "Privacy and robust per-client defenses require an explicit protocol design."
+  },
+  {
+    "question": "What evidence should gate a candidate federated model release?",
+    "options": [
+      "Only the number of participants",
+      "Trusted held-out evaluation and recorded aggregator/round configuration",
+      "Only the largest update",
+      "A participant's assurance that training was honest"
+    ],
+    "answer": 1,
+    "explanation": "Release decisions need independent evaluation and reproducible configuration evidence."
+  }
+]

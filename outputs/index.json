@@ -1,5 +1,5 @@
 {
-  "count": 54,
+  "count": 60,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -336,6 +336,48 @@
       "phase": "07",
       "lesson": "01-label-flip-poisoning",
       "path": "phases/07-data-poisoning-and-backdoors/01-label-flip-poisoning/outputs/skill-training-data-poisoning.md"
+    },
+    {
+      "name": "skill-trigger-backdoor-evaluation",
+      "title": "# Trigger Backdoor Evaluation Checklist",
+      "phase": "07",
+      "lesson": "02-trigger-backdoors-in-classifiers",
+      "path": "phases/07-data-poisoning-and-backdoors/02-trigger-backdoors-in-classifiers/outputs/skill-trigger-backdoor-evaluation.md"
+    },
+    {
+      "name": "skill-clean-label-poisoning-review",
+      "title": "# Clean-Label Poisoning Review Checklist",
+      "phase": "07",
+      "lesson": "03-clean-label-poisoning",
+      "path": "phases/07-data-poisoning-and-backdoors/03-clean-label-poisoning/outputs/skill-clean-label-poisoning-review.md"
+    },
+    {
+      "name": "skill-training-data-provenance",
+      "title": "# Training Data Provenance Checklist",
+      "phase": "07",
+      "lesson": "04-data-provenance-and-contributor-trust",
+      "path": "phases/07-data-poisoning-and-backdoors/04-data-provenance-and-contributor-trust/outputs/skill-training-data-provenance.md"
+    },
+    {
+      "name": "skill-training-set-integrity",
+      "title": "# Training-Set Integrity Gate Checklist",
+      "phase": "07",
+      "lesson": "05-training-set-integrity-gates",
+      "path": "phases/07-data-poisoning-and-backdoors/05-training-set-integrity-gates/outputs/skill-training-set-integrity.md"
+    },
+    {
+      "name": "skill-federated-update-defense",
+      "title": "# Federated Update Poisoning Checklist",
+      "phase": "07",
+      "lesson": "06-federated-learning-poisoning",
+      "path": "phases/07-data-poisoning-and-backdoors/06-federated-learning-poisoning/outputs/skill-federated-update-defense.md"
+    },
+    {
+      "name": "skill-fine-tuning-data-review",
+      "title": "# Fine-Tuning Data Review Checklist",
+      "phase": "07",
+      "lesson": "07-fine-tuning-data-review",
+      "path": "phases/07-data-poisoning-and-backdoors/07-fine-tuning-data-review/outputs/skill-fine-tuning-data-review.md"
     },
     {
       "name": "skill-adversarial-robustness",

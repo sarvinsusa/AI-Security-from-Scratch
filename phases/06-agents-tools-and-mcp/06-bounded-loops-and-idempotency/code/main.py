@@ -14,7 +14,15 @@ class Budget:
     cost: int = 0
     retries: int = 0
 
+    def __post_init__(self):
+        if any(type(value) is not int or value < 0 for value in (self.max_steps, self.max_cost, self.max_retries)):
+            raise ValueError("budget limits must be non-negative integers")
+
     def charge(self, cost=1, retry=False):
+        if type(cost) is not int or cost < 0:
+            raise ValueError("cost must be a non-negative integer")
+        if type(retry) is not bool:
+            raise ValueError("retry must be a boolean")
         self.steps += 1
         self.cost += cost
         if retry:
@@ -46,16 +54,16 @@ class IdempotencyStore:
         return result, False
 
 
-def run_idempotent(budget, store, request, operation):
+def run_idempotent(budget, store, request, operation, *, cost=1, retry=False):
     key = IdempotencyStore.key(*request)
-    budget.charge(request[-1].get("cost", 1), request[-1].get("retry", False))
+    budget.charge(cost, retry)
     return store.execute_once(key, operation)
 
 
 if __name__ == "__main__":
     budget, store, calls = Budget(5, 5, 1), IdempotencyStore(), []
-    request = ("alice", "refunds", "create", "order-42", {"amount": 50, "cost": 2})
+    request = ("alice", "refunds", "create", "order-42", {"amount": 50})
     operation = lambda: calls.append(request) or "refund-created"
-    print(run_idempotent(budget, store, request, operation))
-    print(run_idempotent(budget, store, request, operation))
+    print(run_idempotent(budget, store, request, operation, cost=2))
+    print(run_idempotent(budget, store, request, operation, cost=2, retry=True))
     print("underlying calls:", len(calls))

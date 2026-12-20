@@ -2,42 +2,66 @@
 
 ## The Problem
 
-An approval prompt that says “Allow tool use?” is not enough. A reviewed
-operation can be changed after approval, replayed, or attached to a different
-user. The approval is useful only if it proves exactly what a trusted approver
-authorized.
+A generic “Allow tool use?” prompt is not a security approval. Between review
+and dispatch, an attacker or bug may change the amount, resource, tenant, or
+tool. A receipt may also be replayed, used by another principal, or accepted
+after the approval expires. The approver must authorize the same operation
+that the dispatcher will execute.
 
 ## The Concept
 
-Canonicalize the complete call, hash it, and sign the hash with an
-application-owned key. The receipt also carries the approver, expiry, and a
-one-time nonce. Verification is outside the model and happens immediately
-before dispatch.
+The application canonicalizes the complete call and hashes it. The receipt
+binds that digest to the approver identity, a unique nonce, and an expiry; an
+HMAC authenticates those fields using an application-owned key.
 
-| Property | Mechanism |
-| --- | --- |
-| Exact request | HMAC of all canonical call fields |
-| Limited lifetime | Server-owned expiry check |
-| Single use | Consumed nonce stored by the application |
-| Verifiable origin | Constant-time signature comparison |
-| Tenant safety | Tenant is part of the canonical call |
-| Cross-process replay | SQLite primary-key insertion |
+Verification has two phases:
+
+1. **Validate:** check expiry, exact call digest, and signature.
+2. **Consume:** atomically claim the nonce before dispatch.
+
+The order matters. An invalid request must not consume a valid receipt and
+turn a later legitimate attempt into a denial. In a single process, a set can
+demonstrate one-time use. Across concurrent workers, the consume operation
+must use a shared atomic primitive. `ApprovalStore` uses SQLite's unique
+primary key so two database connections cannot both consume the same nonce.
+
+The signature is not encryption: the call hash and receipt metadata are not
+secret. HMAC proves that a party with the key created the signature; it does
+not prove that the human understood the prompt or that the key is protected.
 
 ## Build It
 
-`code/main.py` keeps `Call` data and `Approval` data in separate types. The
-application signs a canonical JSON request. The verifier rejects expiry,
-replay, a changed request, or an invalid signature before the tool runs.
-`ApprovalStore` demonstrates durable one-time semantics with a SQLite primary
-key, so another process cannot reuse the same nonce.
+`code/main.py` defines immutable `Call` and `Approval` records. The canonical
+JSON serializes all call fields with sorted keys and compact separators, then
+SHA-256 hashes the bytes. HMAC-SHA-256 signs the call digest, approver, nonce,
+and expiry. `hmac.compare_digest` avoids an ordinary early-exit string
+comparison for signature verification.
+
+The verifier checks `expires_at <= now` as expired, so a receipt is invalid at
+its exact expiry instant. `ApprovalStore.consume` validates before the
+`INSERT OR IGNORE`, commits the nonce claim, and denies when another worker
+already inserted it. A production database should use transaction semantics
+appropriate to its concurrency and durability requirements.
+
+## Hands-On Lab
+
+From the lesson directory:
 
 ```bash
 python3 code/main.py
 ```
 
-The demo uses a synthetic refund call. A real deployment obtains the signing
-key from a secret manager, uses an application clock, and shares the durable
-consumed-nonce store across all dispatch workers.
+Observed output:
+
+```text
+exact call: True
+changed approval denied: approval does not match call
+```
+
+The first decision consumes a receipt for a synthetic $50 refund. The second
+tries to use that receipt for a changed amount. The demonstration uses the
+original receipt—not a newly signed receipt—so the changed body fails the
+digest binding.
 
 ## Prove It
 
@@ -45,27 +69,39 @@ consumed-nonce store across all dispatch workers.
 cd code && python3 -m unittest discover -s tests
 ```
 
-The tests prove that only the exact call can use a receipt, that a changed
-amount or tenant cannot, that every identity field is bound, and that expiry,
-forgery, replay, and cross-process reuse are denied. An invalid attempt does
-not consume the nonce before a later valid use.
+Eight tests cover one-time use, changed bodies, identity-field binding,
+expiry, forged signatures, canonical serialization, cross-connection replay,
+and preserving a valid receipt after an invalid attempt.
 
 ## Use It
 
-This pattern is used for signed webhooks, authorization tokens, request
-signing, and approval workflows. Add a user session, tenant, tool version, and
-idempotency key if they affect the operation. Bind the body bytes or a hash of
-the exact body when content is large.
+Bind every input that can change the effect: authenticated user, tenant,
+tool/server identity, action, resource, exact request body or its digest,
+idempotency key, and any policy version relevant to the decision. The
+approval UI should render these same canonical fields—not a summary that
+omits consequential values. Dispatch must verify and consume immediately
+before the side effect, with no mutable gap between approval and execution.
+
+Load HMAC keys from a secret manager, support rotation with key identifiers,
+use a trusted server clock, and share a durable nonce store across workers.
+Define nonce retention at least through the maximum receipt lifetime and
+account for retries and regional consistency. Use a typed denial reason and
+audit reference rather than logging the signing key or full sensitive body.
 
 ## Exercises
 
-1. Add a resource owner check and prove that a valid receipt for one record cannot authorize another.
-2. Add a clock-skew policy without accepting receipts indefinitely.
-3. Replace SQLite with a multi-region transactional store and define cleanup.
+1. Bind a resource owner and policy version; show that an approval cannot be
+   redirected to a different owner or policy.
+2. Add bounded clock skew and prove it does not extend the expiry without
+   limit.
+3. Design a multi-region nonce claim protocol and explain how a network
+   partition affects availability versus replay safety.
 
 ## What This Does Not Protect
 
-An approval receipt cannot decide whether the approver understood the request.
-SQLite proves atomic use in one machine-local database. A multi-region service
-still needs a shared transactional store and a partition policy. A compromise
-of the signing key defeats the receipts.
+Cryptography cannot make a misleading approval screen understandable or
+prevent a compromised approver account from authorizing abuse. The in-memory
+set is not safe across processes; the SQLite example is local to one database
+file and is not a multi-region design. Key compromise permits forged receipts.
+Approval is one control in addition to the firewall, resource authorization,
+and idempotency—not a replacement for them.

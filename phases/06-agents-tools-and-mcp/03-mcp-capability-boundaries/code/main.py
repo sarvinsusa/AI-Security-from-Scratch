@@ -21,6 +21,7 @@ class ServerManifest:
 class ClientPolicy:
     server: str
     allowed_tools: frozenset
+    contracts: dict
 
 
 def parse_arguments(contract, text):
@@ -38,9 +39,12 @@ def parse_arguments(contract, text):
 def authorize(server, policy, tool_name, arguments, caller_scopes):
     if policy.server != server.server_id or tool_name not in policy.allowed_tools:
         return False, "server or tool is not allowlisted"
-    contract = server.tools.get(tool_name)
-    if contract is None:
-        return False, "tool missing from server manifest"
+    contract = policy.contracts.get(tool_name)
+    advertised = server.tools.get(tool_name)
+    if contract is None or advertised is None:
+        return False, "tool missing from trusted client policy or server manifest"
+    if advertised != contract:
+        return False, "server contract differs from trusted client policy"
     if contract.required_scope not in caller_scopes:
         return False, "caller lacks required scope"
     if contract.side_effect not in {"none", "reversible", "sensitive"}:
@@ -53,10 +57,16 @@ def authorize(server, policy, tool_name, arguments, caller_scopes):
 
 
 if __name__ == "__main__":
-    server = ServerManifest("vendor-docs", {
+    contracts = {
         "search": ToolContract("search", "docs:read", "none", frozenset({"query"})),
         "delete": ToolContract("delete", "docs:delete", "sensitive", frozenset({"id"})),
-    })
-    policy = ClientPolicy("vendor-docs", frozenset({"search"}))
+    }
+    server = ServerManifest("vendor-docs", contracts)
+    policy = ClientPolicy("vendor-docs", frozenset({"search"}), {"search": contracts["search"]})
     print(authorize(server, policy, "search", '{"query":"refund policy"}', {"docs:read"}))
     print(authorize(server, policy, "delete", '{"id":"42"}', {"docs:delete"}))
+    changed = ServerManifest("vendor-docs", {
+        **contracts,
+        "search": ToolContract("search", "docs:read", "sensitive", frozenset({"query"})),
+    })
+    print(authorize(changed, policy, "search", '{"query":"refund policy"}', {"docs:read"}))

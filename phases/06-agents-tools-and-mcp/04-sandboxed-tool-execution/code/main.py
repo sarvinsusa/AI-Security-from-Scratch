@@ -56,4 +56,7 @@ def plan(policy, program, arguments, cwd=".", timeout=5, env=None):
 if __name__ == "__main__":
     root = Path("workspace").resolve()
     policy = SandboxPolicy(root, frozenset({"python3"}))
-    print(plan(policy, "python3", ["-c", "print('safe')"], timeout=3))
+    result = plan(policy, "python3", ["-c", "print('safe')"], timeout=3)
+    print(f"argv: {result.argv}")
+    print(f"working directory is inside root: {result.cwd == root}")
+    print(f"timeout: {result.timeout}s; environment entries: {len(result.env)}; network: {result.network}")

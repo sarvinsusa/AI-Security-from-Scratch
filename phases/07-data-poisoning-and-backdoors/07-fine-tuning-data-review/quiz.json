@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Why are source, rights, privacy, and safety separate review dimensions?",
+    "options": [
+      "One approval flag cannot establish all of these distinct properties",
+      "Only privacy matters for fine-tuning",
+      "Source provenance proves consent",
+      "A valid dataset hash proves safety"
+    ],
+    "answer": 0,
+    "explanation": "Each dimension needs its own evidence and policy decision."
+  },
+  {
+    "question": "How should an unresolved privacy review be handled?",
+    "options": [
+      "Accept it by default",
+      "Quarantine it until an authorized review resolves the status",
+      "Publish it to training immediately",
+      "Delete the entire dataset automatically"
+    ],
+    "answer": 1,
+    "explanation": "Unknown status is not approval; quarantine preserves a controlled review path."
+  },
+  {
+    "question": "What is the effect of an explicit disallowed license in this lab?",
+    "options": [
+      "Reject the record",
+      "Ignore the license field",
+      "Mark the model clean",
+      "Accept if its label is correct"
+    ],
+    "answer": 0,
+    "explanation": "The release policy rejects records whose use is not approved."
+  },
+  {
+    "question": "What does the metadata review demonstrate?",
+    "options": [
+      "The text content is truthful and harmless",
+      "A deterministic gate can enforce review states encoded in metadata",
+      "All personal information is detected",
+      "Fine-tuning cannot memorize content"
+    ],
+    "answer": 1,
+    "explanation": "The fixture validates workflow metadata, not content truth or model behavior."
+  },
+  {
+    "question": "Why preserve reviewer, policy, and artifact-version evidence?",
+    "options": [
+      "To reproduce and audit why a record was included",
+      "To avoid keeping any provenance",
+      "To make the content public",
+      "To replace data retention controls"
+    ],
+    "answer": 0,
+    "explanation": "Decision evidence ties acceptance to an identifiable policy and data version."
+  },
+  {
+    "question": "What additional evaluation is needed after fine-tuning?",
+    "options": [
+      "No testing if every row was reviewed",
+      "Model behavior, memorization, and capability evaluation on controlled data",
+      "Only the number of accepted rows",
+      "Only the license name"
+    ],
+    "answer": 1,
+    "explanation": "Record review cannot fully predict model memorization or behavior changes."
+  }
+]
