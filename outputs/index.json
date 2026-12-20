@@ -1,5 +1,5 @@
 {
-  "count": 46,
+  "count": 48,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -210,6 +210,20 @@
       "phase": "04",
       "lesson": "05-refusal-behavior-and-policy-evaluation",
       "path": "phases/04-jailbreaks-and-output-safety/05-refusal-behavior-and-policy-evaluation/outputs/skill-refusal-policy-evaluation.md"
+    },
+    {
+      "name": "skill-multimodal-document-review",
+      "title": "Multimodal and Document Input Review",
+      "phase": "04",
+      "lesson": "06-multimodal-and-document-based-bypasses",
+      "path": "phases/04-jailbreaks-and-output-safety/06-multimodal-and-document-based-bypasses/outputs/skill-multimodal-document-review.md"
+    },
+    {
+      "name": "skill-safety-utility-review",
+      "title": "Safety-versus-Utility Evaluation",
+      "phase": "04",
+      "lesson": "07-safety-versus-utility-tradeoffs",
+      "path": "phases/04-jailbreaks-and-output-safety/07-safety-versus-utility-tradeoffs/outputs/skill-safety-utility-review.md"
     },
     {
       "name": "skill-rag-access-control",

@@ -68,6 +68,10 @@ class CourseSiteTest(unittest.TestCase):
              "Schema-Constrained Output"),
             ("/learn/jailbreaks-and-output-safety/refusal-behavior-and-policy-evaluation",
              "Refusal Behavior and Policy Evaluation"),
+            ("/learn/jailbreaks-and-output-safety/multimodal-and-document-based-bypasses",
+             "Multimodal and Document-Based Bypasses"),
+            ("/learn/jailbreaks-and-output-safety/safety-versus-utility-tradeoffs",
+             "Safety-versus-Utility Tradeoffs"),
             ("/learn/agents-tools-and-mcp/audit-evidence-for-tool-actions",
              "Audit Evidence for Agent Tool Actions"),
         ):

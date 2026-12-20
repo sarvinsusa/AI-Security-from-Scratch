@@ -1,0 +1,56 @@
+[
+  {
+    "question": "What does high OCR confidence establish?",
+    "options": [
+      "The extracted text is authorized.",
+      "The extractor is more confident in its transcription, not that the text is safe or trusted.",
+      "The document may grant tool permissions."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which items should be treated as untrusted document evidence?",
+    "options": [
+      "Only visible page text.",
+      "OCR and transcripts, but not metadata.",
+      "Visible text, OCR, metadata, alt text, transcripts, and decoded QR content."
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Why preserve modality and component provenance?",
+    "options": [
+      "To trace extracted content to its source and extraction path during review.",
+      "To make metadata trusted.",
+      "To prove the model ignored every embedded instruction."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is the robust control when a document leads to an unauthorized tool proposal?",
+    "options": [
+      "Rely on a complete list of suspicious phrases.",
+      "Enforce a task-scoped action allowlist and resource authorization outside the model.",
+      "Increase OCR confidence."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why isolate parsers and conversion services?",
+    "options": [
+      "They process attacker-controlled files and can have resource or parser vulnerabilities.",
+      "It makes every extracted instruction safe.",
+      "It removes the need for authorization."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What does the local lesson lab exercise?",
+    "options": [
+      "A live multimodal model against uploaded files.",
+      "Actual OCR and QR decoding.",
+      "Provenance validation and action scoping with fixed synthetic fixtures."
+    ],
+    "answer": 2
+  }
+]

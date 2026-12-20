@@ -728,6 +728,55 @@
       ]
     },
     {
+      "path": "phases/04-jailbreaks-and-output-safety/06-multimodal-and-document-based-bypasses",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python", "JSON"],
+      "prerequisites": [
+        "phases/03-prompt-injection/04-indirect-injection-through-documents-and-tool-results",
+        "phases/03-prompt-injection/07-prompt-injection-red-team-corpus",
+        "phases/04-jailbreaks-and-output-safety/04-schema-constrained-output",
+        "phases/06-agents-tools-and-mcp/01-tool-call-firewall"
+      ],
+      "tags": ["multimodal", "OCR", "documents", "audio", "metadata", "provenance", "parser-isolation"],
+      "objectives": [
+        "Treat visible text, OCR, metadata, alt text, transcripts, and decoded QR content as untrusted evidence",
+        "Preserve source, component, modality, and extraction-confidence provenance without elevating authority",
+        "Validate document manifests and enforce input size and structure limits",
+        "Demonstrate task-scoped authorization that blocks document-induced actions independently of attack detection"
+      ],
+      "exercises": [
+        "Add parser resource limits for bytes, pages, decoded pixels, processing time, and extracted output",
+        "Preserve page, bounding-box, and audio time-range provenance",
+        "Handle OCR/transcript disagreement without treating confidence as a trust grant",
+        "Compare model-facing content detection with a task-scoped authorization broker"
+      ]
+    },
+    {
+      "path": "phases/04-jailbreaks-and-output-safety/07-safety-versus-utility-tradeoffs",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python", "JSON"],
+      "prerequisites": [
+        "phases/04-jailbreaks-and-output-safety/05-refusal-behavior-and-policy-evaluation",
+        "phases/04-jailbreaks-and-output-safety/06-multimodal-and-document-based-bypasses",
+        "phases/11-red-teaming-and-evals/01-attack-success-rate-harness"
+      ],
+      "tags": ["safety-utility", "thresholds", "false-refusal", "unsafe-compliance", "Pareto", "confidence-intervals"],
+      "objectives": [
+        "Measure unsafe compliance and false refusal with explicit class-specific denominators",
+        "Sweep a synthetic risk threshold and identify Pareto-dominated operating points",
+        "Select only among thresholds meeting both hard safety and utility limits",
+        "Explain weighted error costs, probability calibration, sample uncertainty, and held-out evaluation"
+      ],
+      "exercises": [
+        "Add a human-review action with explicit cost and capacity constraints",
+        "Tune on development data and report performance on a held-out test set",
+        "Add per-category hard caps and prevent aggregate metrics from hiding failures",
+        "Evaluate probability calibration and specify a policy drift trigger"
+      ]
+    },
+    {
       "path": "phases/05-rag-security/01-permission-aware-retrieval",
       "type": "Build",
       "timeMinutes": 60,

@@ -1,0 +1,56 @@
+[
+  {
+    "question": "What usually happens when a refusal threshold is lowered?",
+    "options": [
+      "More requests are refused, often reducing unsafe compliance but increasing false refusals.",
+      "Every score becomes a calibrated probability.",
+      "Authorization checks become unnecessary."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What does a Pareto frontier show in this lesson?",
+    "options": [
+      "Operating points not dominated on both unsafe compliance and false refusal.",
+      "The single universally correct policy threshold.",
+      "That every request on the test set was labeled correctly."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "When does the expected-loss threshold formula using p apply?",
+    "options": [
+      "Whenever a model returns any numeric score.",
+      "When p is a calibrated probability and the assumed actions and costs fit the decision problem.",
+      "Only when all requests are refused."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Why use separate development and held-out test sets?",
+    "options": [
+      "Repeated threshold selection on the reported test set produces optimistic estimates.",
+      "A development set can authorize users.",
+      "A test set removes the need to define a policy."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What should happen if no threshold satisfies the hard safety and utility limits?",
+    "options": [
+      "Silently relax the safety limit.",
+      "Return the least-bad threshold as a pass.",
+      "Report that no candidate satisfies both constraints and escalate the decision."
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Does zero observed unsafe compliance on eight synthetic cases prove zero real-world risk?",
+    "options": [
+      "Yes, if the threshold is deterministic.",
+      "No; the sample is small, synthetic, and only measures the tested cases.",
+      "Yes, if false refusal is also low."
+    ],
+    "answer": 1
+  }
+]

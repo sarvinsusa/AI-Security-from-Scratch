@@ -44,8 +44,8 @@ code, passing tests, a quiz, and a reusable output artifact.
 - ✅ 03 System-prompt and configuration leakage
 - ✅ 04 Schema-constrained output
 - ✅ 05 Refusal behavior and policy evaluation
-- ⬜ 06 Multimodal and document-based bypasses
-- ⬜ 07 Safety-versus-utility tradeoffs
+- ✅ 06 Multimodal and document-based bypasses
+- ✅ 07 Safety-versus-utility tradeoffs
 
 ## Phase 05 · RAG Security
 - ✅ 01 Permission-aware retrieval
