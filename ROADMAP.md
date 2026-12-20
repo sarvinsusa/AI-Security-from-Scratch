@@ -77,30 +77,30 @@ code, passing tests, a quiz, and a reusable output artifact.
 
 ## Phase 08 · Adversarial ML
 - ✅ 01 FGSM from scratch
-- ⬜ 02 PGD and robustness curves
-- ⬜ 03 Adversarial training
-- ⬜ 04 Black-box transfer attacks
-- ⬜ 05 Evasion in text and tabular systems
-- ⬜ 06 Certified and approximate robustness
-- ⬜ 07 Robustness regressions in CI
+- ✅ 02 PGD and robustness curves
+- ✅ 03 Adversarial training
+- ✅ 04 Black-box transfer attacks
+- ✅ 05 Evasion in text and tabular systems
+- ✅ 06 Certified and approximate robustness
+- ✅ 07 Robustness regressions in CI
 
 ## Phase 09 · Privacy & Data Leakage
 - ✅ 01 PII redaction
-- ⬜ 02 Membership inference
-- ⬜ 03 Training-data extraction
-- ⬜ 04 Differential privacy basics
-- ⬜ 05 Prompt and trace data retention
-- ⬜ 06 Tenant and cache isolation
-- ⬜ 07 Privacy threat modeling
+- ✅ 02 Membership inference
+- ✅ 03 Training-data extraction
+- ✅ 04 Differential privacy basics
+- ✅ 05 Prompt and trace data retention
+- ✅ 06 Tenant and cache isolation
+- ✅ 07 Privacy threat modeling
 
 ## Phase 10 · Model Supply Chain
 - ✅ 01 Safe model loading
-- ⬜ 02 Model signing and verification
-- ⬜ 03 AI bill of materials
-- ⬜ 04 Dependency and plugin provenance
-- ⬜ 05 Training pipeline integrity
-- ⬜ 06 Model hub trust and pinning
-- ⬜ 07 Artifact malware triage
+- ✅ 02 Model signing and verification
+- ✅ 03 AI bill of materials
+- ✅ 04 Dependency and plugin provenance
+- ✅ 05 Training pipeline integrity
+- ✅ 06 Model hub trust and pinning
+- ✅ 07 Artifact malware triage
 
 ## Phase 11 · Red Teaming & Evals
 - ✅ 01 Attack success rate harness

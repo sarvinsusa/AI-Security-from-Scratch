@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Why does the raw text detector miss the full-width token?",
+    "options": ["Its tokenizer recognizes ASCII letters and digits only", "The word is too short", "The text contains no Unicode", "It has a network dependency"],
+    "answer": 0,
+    "explanation": "Raw tokenization does not canonicalize compatibility characters before matching."
+  },
+  {
+    "question": "What does NFKC normalization do in this example?",
+    "options": ["Maps compatibility forms before token matching", "Encrypts the input", "Proves user intent", "Removes every harmful meaning"],
+    "answer": 0,
+    "explanation": "NFKC maps the full-width characters into a form matched by the configured token rule."
+  },
+  {
+    "question": "Which condition constrains the tabular amount?",
+    "options": ["It must be between zero and one and no greater than balance", "It must equal frequency", "It must be negative", "It is not validated"],
+    "answer": 0,
+    "explanation": "The row validator checks the unit interval and amount-versus-balance relation."
+  },
+  {
+    "question": "What is the tabular risk score?",
+    "options": ["0.7 × amount + 0.3 × frequency", "amount + balance", "frequency divided by balance", "The number of fields"],
+    "answer": 0,
+    "explanation": "The toy classifier uses the stated weighted sum."
+  },
+  {
+    "question": "Why do valid numeric ranges not prove a feature is authentic?",
+    "options": ["An attacker may submit a plausible but false value", "Ranges are cryptographic signatures", "Every in-range value comes from a trusted source", "A threshold prevents tampering"],
+    "answer": 0,
+    "explanation": "Syntactic and relational validity do not establish provenance or truth."
+  },
+  {
+    "question": "What should a robust text pipeline do with canonicalization?",
+    "options": ["Apply it consistently before security-sensitive matching and downstream use", "Only normalize in the test suite", "Skip validation of benign inputs", "Treat normalization as complete semantic understanding"],
+    "answer": 0,
+    "explanation": "Inconsistent representations between checks and consumers create exploitable gaps."
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "question": "What does a label-only oracle expose?",
+    "options": ["A predicted class for each allowed query", "The target’s weights", "The target’s training set", "An exact gradient"],
+    "answer": 0,
+    "explanation": "The toy oracle returns labels while keeping model parameters and gradients hidden."
+  },
+  {
+    "question": "What role does the surrogate model play?",
+    "options": ["It supplies a local direction for crafting a candidate input change", "It authenticates the target", "It increases the target query budget", "It certifies target robustness"],
+    "answer": 0,
+    "explanation": "The attack is computed from the surrogate rather than target gradients."
+  },
+  {
+    "question": "What is transferability?",
+    "options": ["An input crafted for one model also changes another model’s decision", "A model copied to a new server", "A query that returns two labels", "A certified robustness bound"],
+    "answer": 0,
+    "explanation": "Related decision boundaries may share some adversarial examples."
+  },
+  {
+    "question": "Why enforce a query budget in the lab?",
+    "options": ["To bound the oracle information channel", "To guarantee all labels are correct", "To make the surrogate identical to the target", "To remove input validation"],
+    "answer": 0,
+    "explanation": "Every response can reveal information, so the synthetic oracle limits requests."
+  },
+  {
+    "question": "What evidence is needed to estimate transfer performance?",
+    "options": ["Repeated evaluation on a representative, held-out set", "One successful selected example", "The surrogate’s training loss only", "The target’s name"],
+    "answer": 0,
+    "explanation": "One example demonstrates possibility, not a general success rate."
+  },
+  {
+    "question": "Does hiding model weights alone prevent black-box extraction?",
+    "options": ["Yes", "No"],
+    "answer": 1,
+    "explanation": "Prediction outputs can still leak information; access controls and evaluation remain important."
+  }
+]

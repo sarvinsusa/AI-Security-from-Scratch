@@ -1,0 +1,38 @@
+[
+  {
+    "question": "What upper-bounds the absolute logit change under an L-infinity budget?",
+    "options": ["epsilon times the L1 norm of the weights", "epsilon divided by the number of features", "The model bias only", "The sampled robust rate"],
+    "answer": 0,
+    "explanation": "The dual norm inequality gives |w·delta| ≤ epsilon ||w||1."
+  },
+  {
+    "question": "What condition certifies the current class in this binary linear lab?",
+    "options": ["Signed margin is strictly greater than epsilon times ||w||1", "Clean accuracy exceeds 50%", "One random attack fails", "The bias is positive"],
+    "answer": 0,
+    "explanation": "The strict margin condition keeps every allowed perturbed logit on the same side of zero."
+  },
+  {
+    "question": "Why is the certificate inequality strict here?",
+    "options": ["A zero logit is assigned to class 1", "The model has no bias", "Random sampling is deterministic", "The input has two features"],
+    "answer": 0,
+    "explanation": "At equality, class 0 could reach the boundary and be classified as class 1."
+  },
+  {
+    "question": "What does a sampled robust rate measure?",
+    "options": ["The fraction of selected random perturbations that retained the label", "A proof over all perturbations", "The model's training accuracy", "The exact adversarial radius"],
+    "answer": 0,
+    "explanation": "It summarizes finite random draws and can miss a failure direction."
+  },
+  {
+    "question": "If a point is not certified, what can be concluded?",
+    "options": ["This bound did not prove robustness; an attack may or may not exist", "The point is definitely misclassified", "The model is certified robust", "All sampled points must fail"],
+    "answer": 0,
+    "explanation": "A sufficient certificate can fail to establish a property without showing the property is false."
+  },
+  {
+    "question": "Does this linear certificate apply unchanged to arbitrary nonlinear models?",
+    "options": ["Yes", "No"],
+    "answer": 1,
+    "explanation": "The proof uses the exact linear logit and its L1 weight norm."
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {"question":"What can membership inference reveal without reconstructing an example?","options":["Whether a record was likely in training","Its exact source text","The full weights"],"answer":0},
+  {"question":"What is the false positive rate here?","options":["Flagged members divided by all records","Flagged nonmembers divided by all nonmembers","All unflagged records"],"answer":1},
+  {"question":"What is advantage at TPR 0.80 and FPR 0.20?","options":["0.20","0.80","0.60"],"answer":2},
+  {"question":"What is a risk when cohorts come from different sources?","options":["Distribution shift can look like membership leakage","A threshold cannot be computed","Precision is always one"],"answer":0},
+  {"question":"What happens to precision when membership gets rarer at fixed positive TPR and FPR?","options":["It always rises","It falls","It equals TPR"],"answer":1},
+  {"question":"Does zero advantage at one threshold prove privacy?","options":["Yes","No"],"answer":1}
+]

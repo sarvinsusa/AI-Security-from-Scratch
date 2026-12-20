@@ -1,0 +1,8 @@
+[
+  {"question":"What should an inventory include beyond the primary model request?","options":["Export, feedback, and deletion paths","Nothing if the request is encrypted","Only the main endpoint"],"answer":0},
+  {"question":"A stable identifier connects two redacted events. What threat is this?","options":["Only raw disclosure","Linkability","Cache eviction"],"answer":1},
+  {"question":"What grounds an approved flow in the lab?","options":["Its model name","Its display title","Approved destination, data class, and purpose"],"answer":2},
+  {"question":"What happens when a required flow is missing?","options":["Review reports the omission","It counts as evidence of deletion","The gate guesses its approval"],"answer":0},
+  {"question":"What should support a mitigation claim?","options":["A generic model card","A passing check for that flow","An empty trace store"],"answer":1},
+  {"question":"Does a passing manifest prove no undocumented flows exist?","options":["Yes","No"],"answer":1}
+]

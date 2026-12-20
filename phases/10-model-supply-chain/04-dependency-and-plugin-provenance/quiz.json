@@ -1,0 +1,8 @@
+[
+  {"question":"Why normalize dependency names?","options":["To catch equivalent spellings and collisions","To remove the need for versions","To make packages executable"],"answer":0},
+  {"question":"What should a lock pin for each dependency?","options":["Exact version, origin, digest, and resolved dependencies","Only a friendly name","Only an installation timestamp"],"answer":0},
+  {"question":"What does a content hash fail to prove?","options":["That these bytes match the pin","That the publisher is trustworthy","That the bytes are identical"],"answer":1},
+  {"question":"How should plugin capabilities be treated?","options":["As least-privilege grants enforced by the host","As descriptive comments only","As user-controlled input"],"answer":0},
+  {"question":"What should happen when a plugin requests an unreviewed capability?","options":["Reject or require explicit review","Grant it silently","Disable digest validation"],"answer":0},
+  {"question":"Does a pinned dependency become harmless?","options":["Yes","No"],"answer":1}
+]

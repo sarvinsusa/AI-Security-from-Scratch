@@ -1,0 +1,8 @@
+[
+  {"question":"Where does trusted tenant identity come from?","options":["The prompt","Authenticated context","The cached answer"],"answer":1},
+  {"question":"When should current authorization be checked?","options":["Before cache lookup","Only on a miss","At application install"],"answer":0},
+  {"question":"Why include a source revision in a cache key?","options":["It stores all ACLs","It encrypts the value","Old answers should not serve a new snapshot"],"answer":2},
+  {"question":"What should happen to a revoked user's request for a warm key?","options":["Deny it","Serve it once","Use another tenant's entry"],"answer":0},
+  {"question":"Does changing a cache key remove the old stored value?","options":["Always","No; eviction is separate"],"answer":1},
+  {"question":"Is a digest of a short predictable prompt anonymization?","options":["Yes","No"],"answer":1}
+]

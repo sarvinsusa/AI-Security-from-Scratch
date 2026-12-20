@@ -1,0 +1,8 @@
+[
+  {"question":"What does each pipeline receipt bind?","options":["Stage inputs, outputs, configuration, and prior receipt","Only a model display name","Only training duration"],"answer":0},
+  {"question":"Why include the previous receipt digest?","options":["To link stage order and detect edits in the chain","To encrypt dataset rows","To increase model accuracy"],"answer":0},
+  {"question":"Can an attacker recompute an unkeyed hash chain they control?","options":["Yes","No"],"answer":0},
+  {"question":"What can authenticate the final provenance statement?","options":["A trusted signed release receipt","A filename","A training loss value"],"answer":0},
+  {"question":"What should a reproducibility record include?","options":["Data, code, configuration, dependencies, and output identifiers","Only the final weights","Only the model card"],"answer":0},
+  {"question":"Does a valid provenance chain prove the data is unpoisoned?","options":["Yes","No"],"answer":1}
+]

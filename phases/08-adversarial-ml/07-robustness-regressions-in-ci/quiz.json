@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Why is the robustness suite versioned?",
+    "options": ["To identify the exact evaluation contract used for a result", "To guarantee model security", "To hide changed thresholds", "To eliminate benign controls"],
+    "answer": 0,
+    "explanation": "A version lets results be interpreted against a known set of cases and metrics."
+  },
+  {
+    "question": "Which metrics does the lab report per family?",
+    "options": ["Clean and perturbed accuracy", "Only training loss", "Only the overall score", "Only query count"],
+    "answer": 0,
+    "explanation": "Separating them makes clean regressions and adversarial regressions visible."
+  },
+  {
+    "question": "Why include benign controls?",
+    "options": ["To detect overblocking and unrelated quality regressions", "To increase attack success", "To set model weights", "To avoid measuring clean accuracy"],
+    "answer": 0,
+    "explanation": "A defense that rejects everything may appear robust without preserving legitimate behavior."
+  },
+  {
+    "question": "What should happen when a required family is missing?",
+    "options": ["The gate should fail explicitly", "The family should count as perfect", "The family should be silently skipped", "The threshold should be reduced automatically"],
+    "answer": 0,
+    "explanation": "Missing required evidence must not produce a success-shaped result."
+  },
+  {
+    "question": "Does the lab's fixed perturbed accuracy measure worst-case robustness?",
+    "options": ["Yes", "No"],
+    "answer": 1,
+    "explanation": "Each case has one fixed perturbation, not an exhaustive or strongest attack."
+  },
+  {
+    "question": "What should be pinned alongside a CI robustness result?",
+    "options": ["Model and preprocessing identifiers, suite version, attack settings, thresholds, and artifacts", "Only the branch name", "Only a pass/fail badge", "Only clean accuracy"],
+    "answer": 0,
+    "explanation": "The result needs enough provenance to reproduce and interpret the evaluation."
+  }
+]

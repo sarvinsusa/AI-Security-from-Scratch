@@ -1,0 +1,8 @@
+[
+  {"question":"Which AI components belong in an AI-BOM?","options":["Only the model weights","Weights, tokenizer, data, runtime, and relevant dependencies","Only the inference server"],"answer":1},
+  {"question":"What does a component digest establish?","options":["Byte identity against a trusted expected digest","Supplier honesty","License permission"],"answer":0},
+  {"question":"Why record dependency edges?","options":["To trace component relationships and impact","To hide component versions","To replace signatures"],"answer":0},
+  {"question":"What should happen to duplicate component IDs?","options":["Merge them silently","Reject them","Treat them as signatures"],"answer":1},
+  {"question":"Which formats can provide interoperable BOM schemas?","options":["SPDX or CycloneDX","Pickle only","CSV without identifiers"],"answer":0},
+  {"question":"Does an AI-BOM prove a model is safe?","options":["Yes","No"],"answer":1}
+]

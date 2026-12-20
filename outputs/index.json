@@ -1,5 +1,5 @@
 {
-  "count": 60,
+  "count": 78,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -387,6 +387,48 @@
       "path": "phases/08-adversarial-ml/01-fgsm-from-scratch/outputs/skill-adversarial-robustness.md"
     },
     {
+      "name": "skill-pgd-robustness-evaluation",
+      "title": "Evaluate PGD Robustness",
+      "phase": "08",
+      "lesson": "02-pgd-and-robustness-curves",
+      "path": "phases/08-adversarial-ml/02-pgd-and-robustness-curves/outputs/skill-pgd-robustness-evaluation.md"
+    },
+    {
+      "name": "skill-adversarial-training",
+      "title": "Review Adversarial Training",
+      "phase": "08",
+      "lesson": "03-adversarial-training",
+      "path": "phases/08-adversarial-ml/03-adversarial-training/outputs/skill-adversarial-training.md"
+    },
+    {
+      "name": "skill-black-box-model-evaluation",
+      "title": "Evaluate Black-Box Model Exposure",
+      "phase": "08",
+      "lesson": "04-black-box-transfer-attacks",
+      "path": "phases/08-adversarial-ml/04-black-box-transfer-attacks/outputs/skill-black-box-model-evaluation.md"
+    },
+    {
+      "name": "skill-input-representation-and-provenance",
+      "title": "Harden Text and Tabular Inputs",
+      "phase": "08",
+      "lesson": "05-evasion-in-text-and-tabular-systems",
+      "path": "phases/08-adversarial-ml/05-evasion-in-text-and-tabular-systems/outputs/skill-input-representation-and-provenance.md"
+    },
+    {
+      "name": "skill-robustness-evidence",
+      "title": "State Robustness Evidence Correctly",
+      "phase": "08",
+      "lesson": "06-certified-and-approximate-robustness",
+      "path": "phases/08-adversarial-ml/06-certified-and-approximate-robustness/outputs/skill-robustness-evidence.md"
+    },
+    {
+      "name": "skill-robustness-ci-gate",
+      "title": "Gate Robustness Changes in CI",
+      "phase": "08",
+      "lesson": "07-robustness-regressions-in-ci",
+      "path": "phases/08-adversarial-ml/07-robustness-regressions-in-ci/outputs/skill-robustness-ci-gate.md"
+    },
+    {
       "name": "skill-pii-redaction",
       "title": "PII Handling for LLM Apps",
       "phase": "09",
@@ -394,11 +436,95 @@
       "path": "phases/09-privacy-and-data-leakage/01-pii-redaction/outputs/skill-pii-redaction.md"
     },
     {
+      "name": "skill-membership-risk-audit",
+      "title": "Audit Membership Signals",
+      "phase": "09",
+      "lesson": "02-membership-inference",
+      "path": "phases/09-privacy-and-data-leakage/02-membership-inference/outputs/skill-membership-risk-audit.md"
+    },
+    {
+      "name": "skill-canary-leakage-audit",
+      "title": "Review Memorization Evidence",
+      "phase": "09",
+      "lesson": "03-training-data-extraction",
+      "path": "phases/09-privacy-and-data-leakage/03-training-data-extraction/outputs/skill-canary-leakage-audit.md"
+    },
+    {
+      "name": "skill-dp-release-review",
+      "title": "Review Differentially Private Releases",
+      "phase": "09",
+      "lesson": "04-differential-privacy-basics",
+      "path": "phases/09-privacy-and-data-leakage/04-differential-privacy-basics/outputs/skill-dp-release-review.md"
+    },
+    {
+      "name": "skill-trace-retention",
+      "title": "Minimize and Expire Traces",
+      "phase": "09",
+      "lesson": "05-prompt-and-trace-data-retention",
+      "path": "phases/09-privacy-and-data-leakage/05-prompt-and-trace-data-retention/outputs/skill-trace-retention.md"
+    },
+    {
+      "name": "skill-tenant-cache-safety",
+      "title": "Scope Cache Reads",
+      "phase": "09",
+      "lesson": "06-tenant-and-cache-isolation",
+      "path": "phases/09-privacy-and-data-leakage/06-tenant-and-cache-isolation/outputs/skill-tenant-cache-safety.md"
+    },
+    {
+      "name": "skill-privacy-flow-review",
+      "title": "Gate Privacy-Sensitive Flows",
+      "phase": "09",
+      "lesson": "07-privacy-threat-modeling",
+      "path": "phases/09-privacy-and-data-leakage/07-privacy-threat-modeling/outputs/skill-privacy-flow-review.md"
+    },
+    {
       "name": "skill-model-artifact-loading",
       "title": "Model Artifact Loading Review",
       "phase": "10",
       "lesson": "01-safe-model-loading",
       "path": "phases/10-model-supply-chain/01-safe-model-loading/outputs/skill-model-artifact-loading.md"
+    },
+    {
+      "name": "skill-model-release-signing",
+      "title": "Verify Model Releases",
+      "phase": "10",
+      "lesson": "02-model-signing-and-verification",
+      "path": "phases/10-model-supply-chain/02-model-signing-and-verification/outputs/skill-model-release-signing.md"
+    },
+    {
+      "name": "skill-ai-bom-review",
+      "title": "Build an AI Bill of Materials",
+      "phase": "10",
+      "lesson": "03-ai-bill-of-materials",
+      "path": "phases/10-model-supply-chain/03-ai-bill-of-materials/outputs/skill-ai-bom-review.md"
+    },
+    {
+      "name": "skill-plugin-provenance-review",
+      "title": "Review Dependencies and Plugins",
+      "phase": "10",
+      "lesson": "04-dependency-and-plugin-provenance",
+      "path": "phases/10-model-supply-chain/04-dependency-and-plugin-provenance/outputs/skill-plugin-provenance-review.md"
+    },
+    {
+      "name": "skill-training-provenance",
+      "title": "Verify Training Provenance",
+      "phase": "10",
+      "lesson": "05-training-pipeline-integrity",
+      "path": "phases/10-model-supply-chain/05-training-pipeline-integrity/outputs/skill-training-provenance.md"
+    },
+    {
+      "name": "skill-model-hub-pin-review",
+      "title": "Pin Model Hub Artifacts",
+      "phase": "10",
+      "lesson": "06-model-hub-trust-and-pinning",
+      "path": "phases/10-model-supply-chain/06-model-hub-trust-and-pinning/outputs/skill-model-hub-pin-review.md"
+    },
+    {
+      "name": "skill-artifact-triage",
+      "title": "Triage Model Artifacts Safely",
+      "phase": "10",
+      "lesson": "07-artifact-malware-triage",
+      "path": "phases/10-model-supply-chain/07-artifact-malware-triage/outputs/skill-artifact-triage.md"
     },
     {
       "name": "skill-security-eval-harness",

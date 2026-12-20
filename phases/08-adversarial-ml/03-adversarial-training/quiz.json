@@ -1,0 +1,38 @@
+[
+  {
+    "question": "What is the inner maximization in adversarial training trying to find?",
+    "options": ["A high-loss allowed perturbation for the current model", "A new model architecture", "A larger clean training set", "A random label"],
+    "answer": 0,
+    "explanation": "The inner search approximates the most damaging perturbation in the declared set."
+  },
+  {
+    "question": "What does the outer minimization update?",
+    "options": ["Model parameters to reduce loss on adversarial examples", "The attacker’s access", "The test labels", "The epsilon budget after evaluation"],
+    "answer": 0,
+    "explanation": "Training updates parameters to improve performance on the generated adversarial inputs."
+  },
+  {
+    "question": "What threat budget does this lab use during adversarial training?",
+    "options": ["L-infinity epsilon 0.3 with five PGD steps", "L2 epsilon 5 with one step", "No perturbations", "An unbounded perturbation"],
+    "answer": 0,
+    "explanation": "The inner attack uses five iterative steps under an L-infinity budget of 0.3."
+  },
+  {
+    "question": "Why evaluate at budgets beyond the training epsilon?",
+    "options": ["To inspect behavior outside the training attack budget", "To guarantee a certificate", "To replace held-out data", "To hide clean accuracy"],
+    "answer": 0,
+    "explanation": "A larger-budget evaluation probes behavior the training objective did not directly target."
+  },
+  {
+    "question": "Which metrics should be tracked together?",
+    "options": ["Clean utility and adversarial accuracy", "Only training loss", "Only the number of PGD steps", "Only one best robust score"],
+    "answer": 0,
+    "explanation": "Robustness gains can trade off with clean utility, so both matter."
+  },
+  {
+    "question": "Does adversarial training prove robustness to every adaptive attack?",
+    "options": ["Yes", "No"],
+    "answer": 1,
+    "explanation": "The inner attack is approximate and covers only its configured threat model."
+  }
+]

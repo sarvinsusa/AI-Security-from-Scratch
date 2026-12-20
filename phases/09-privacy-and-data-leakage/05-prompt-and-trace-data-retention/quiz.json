@@ -1,0 +1,8 @@
+[
+  {"question":"When should prompt fields be removed from telemetry?","options":["Before collector storage or export","Only after a breach","After the longest backup expires"],"answer":0},
+  {"question":"What happens at the exact expiry tick?","options":["The row becomes visible again","Reads are blocked even if purge has not run","The TTL doubles"],"answer":1},
+  {"question":"What is the difference between expiry and purge?","options":["They are always identical","Purge controls request IDs","Expiry denies visibility; purge removes stored copies in scope"],"answer":2},
+  {"question":"What should a subject deletion preserve?","options":["Other subjects' unaffected records","All records for the deleted subject","Raw payloads in error logs"],"answer":0},
+  {"question":"Which path might reintroduce deleted data?","options":["TTL validation","A stale backup restore","An allowlisted action enum"],"answer":1},
+  {"question":"Does an in-memory deletion confirm provider-side erasure?","options":["Yes","No"],"answer":1}
+]

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Complete Phase 10 with model release authentication, an AI-BOM, locked
+  dependency/plugin provenance, training receipts, immutable hub snapshots,
+  and safe static artifact triage.
+- Complete Phase 09 with an expanded PII redaction walkthrough, synthetic
+  membership and memorization audits, binary randomized response, trace
+  retention, tenant-scoped caching, and evidence-based privacy threat modeling.
+- Complete Phase 08 with detailed adversarial ML lessons on PGD, adversarial
+  training, black-box transfer, text/tabular evasion, robustness certificates,
+  and CI regressions; include deterministic labs, tests, quizzes, and reusable
+  checklists.
 - Complete Phase 07 with trigger-backdoor and clean-label poisoning labs,
   contributor provenance, training-set integrity gates, federated update
   defenses, and a fine-tuning data review workflow.

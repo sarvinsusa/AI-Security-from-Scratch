@@ -1,0 +1,8 @@
+[
+  {"question":"What does an extraction audit assess?","options":["Only membership probability","Disclosure of training content","Only model latency"],"answer":1},
+  {"question":"Why use a synthetic canary?","options":["To test reproduction without using a person's private record","To guarantee the model cannot reproduce it","To extend retention"],"answer":0},
+  {"question":"What should an exact held-out marker match trigger?","options":["Automatic attribution to training","A utility score increase","Investigation of contamination or other sources"],"answer":2},
+  {"question":"Two transcripts contain one identical planted marker. How many distinct planted markers were seen?","options":["One","Two","Zero"],"answer":0},
+  {"question":"Which source must be ruled out before attributing a match to training?","options":["Only the model's weights","Prompt and retrieval context","Only the Python runtime"],"answer":1},
+  {"question":"What does a clean exact-match scan prove?","options":["Zero leakage by every route","No training records were memorized","No exact match was observed in the scanned evidence"],"answer":2}
+]

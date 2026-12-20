@@ -1,0 +1,8 @@
+[
+  {"question":"What does adjacency define?","options":["The unit whose contribution may change","The output format","The model precision"],"answer":0},
+  {"question":"What is the worst likelihood ratio in the lab?","options":["Four","Three","One"],"answer":1},
+  {"question":"What does the collector see in local randomized response?","options":["Every original bit","The RNG state","The randomized report"],"answer":2},
+  {"question":"What upper bound does basic composition give for two fresh releases?","options":["Twice the per-release epsilon","Zero epsilon","Half the per-release epsilon"],"answer":0},
+  {"question":"What is the expected share of true reports for prevalence p?","options":["p plus one","0.25 plus 0.5 times p","Always 0.75"],"answer":1},
+  {"question":"Which action does not add privacy loss on its own?","options":["Releasing a raw bit","Rerunning with fresh randomness","Post-processing only existing private reports"],"answer":2}
+]

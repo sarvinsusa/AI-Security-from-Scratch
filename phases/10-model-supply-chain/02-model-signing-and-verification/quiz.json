@@ -1,0 +1,8 @@
+[
+  {"question":"What does a trusted signature add beyond an untrusted checksum?","options":["A verifiable binding to an authorized signer","Encryption of the model","Proof the model is safe"],"answer":0},
+  {"question":"What does HMAC use?","options":["A shared secret key","A public key only","No key"],"answer":0},
+  {"question":"What happens if signed metadata changes?","options":["Verification should fail","Only the display name changes","It remains valid by default"],"answer":0},
+  {"question":"Does HMAC provide non-repudiation between all key holders?","options":["Yes","No"],"answer":1},
+  {"question":"Where should a production signing key live?","options":["In the model repository","In managed protected key storage","In a public manifest"],"answer":1},
+  {"question":"What does a valid signature prove?","options":["The trusted signer authenticated the bound statement","The model has no backdoors","The license is compatible"],"answer":0}
+]

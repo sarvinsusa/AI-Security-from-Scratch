@@ -329,32 +329,32 @@
           "title": "FGSM from scratch"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "PGD and robustness curves"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "Adversarial training"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Black-box transfer attacks"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Evasion in text and tabular systems"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Certified and approximate robustness"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "Robustness regressions in CI"
         }
@@ -370,32 +370,32 @@
           "title": "PII redaction"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "Membership inference"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "Training-data extraction"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Differential privacy basics"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Prompt and trace data retention"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Tenant and cache isolation"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "Privacy threat modeling"
         }
@@ -411,32 +411,32 @@
           "title": "Safe model loading"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "Model signing and verification"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "AI bill of materials"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Dependency and plugin provenance"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Training pipeline integrity"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Model hub trust and pinning"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "Artifact malware triage"
         }
@@ -3248,11 +3248,12 @@
       "title": "FGSM from Scratch",
       "phase": "08",
       "url": "/learn/adversarial-ml/fgsm-from-scratch",
-      "summary": "",
+      "summary": "A classifier can be accurate on ordinary examples yet fail when an input is",
       "headings": [
         "The Problem",
         "The Concept",
         "Build It",
+        "Hands-On Lab",
         "Prove It",
         "Use It",
         "Exercises",
@@ -3262,6 +3263,287 @@
       "testCount": 5,
       "outputs": [
         "phases/08-adversarial-ml/01-fgsm-from-scratch/outputs/skill-adversarial-robustness.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/08-adversarial-ml/02-pgd-and-robustness-curves",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/08-adversarial-ml/01-fgsm-from-scratch"
+      ],
+      "tags": [
+        "adversarial-ML",
+        "PGD",
+        "robustness-curves",
+        "L-infinity"
+      ],
+      "objectives": [
+        "Implement projected gradient steps inside an L-infinity threat set",
+        "Measure accuracy across attack budgets",
+        "Explain why linear models limit the value of iterative attacks"
+      ],
+      "exercises": [
+        "Add random starts and attack restarts",
+        "Sweep step size and iteration count",
+        "Compare iterative attacks on a nonlinear model"
+      ],
+      "title": "PGD and Robustness Curves",
+      "phase": "08",
+      "url": "/learn/adversarial-ml/pgd-and-robustness-curves",
+      "summary": "A single gradient step can miss a nearby failure. Robustness also changes with",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 7,
+      "outputs": [
+        "phases/08-adversarial-ml/02-pgd-and-robustness-curves/outputs/skill-pgd-robustness-evaluation.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/08-adversarial-ml/03-adversarial-training",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/08-adversarial-ml/02-pgd-and-robustness-curves"
+      ],
+      "tags": [
+        "adversarial-ML",
+        "adversarial-training",
+        "robust-optimization"
+      ],
+      "objectives": [
+        "Approximate a min-max training objective with iterative attacks",
+        "Compare standard and adversarially trained models",
+        "Measure clean utility and robust accuracy separately"
+      ],
+      "exercises": [
+        "Compare training and evaluation budgets",
+        "Vary inner attack strength",
+        "Inspect robust and clean accuracy tradeoffs"
+      ],
+      "title": "Adversarial Training",
+      "phase": "08",
+      "url": "/learn/adversarial-ml/adversarial-training",
+      "summary": "Training on clean examples optimizes performance on the training distribution,",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 6,
+      "outputs": [
+        "phases/08-adversarial-ml/03-adversarial-training/outputs/skill-adversarial-training.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/08-adversarial-ml/04-black-box-transfer-attacks",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/08-adversarial-ml/01-fgsm-from-scratch"
+      ],
+      "tags": [
+        "adversarial-ML",
+        "black-box",
+        "transferability",
+        "query-budget"
+      ],
+      "objectives": [
+        "Model a label-only prediction oracle with a finite query budget",
+        "Fit a surrogate from oracle responses",
+        "Evaluate transfer without target gradients"
+      ],
+      "exercises": [
+        "Measure held-out surrogate agreement",
+        "Vary query budget and query distribution",
+        "Compare label-only and score-returning interfaces"
+      ],
+      "title": "Black-Box Transfer Attacks",
+      "phase": "08",
+      "url": "/learn/adversarial-ml/black-box-transfer-attacks",
+      "summary": "An evaluator may not have access to a target model’s weights, gradients, or",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 6,
+      "outputs": [
+        "phases/08-adversarial-ml/04-black-box-transfer-attacks/outputs/skill-black-box-model-evaluation.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/08-adversarial-ml/05-evasion-in-text-and-tabular-systems",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/08-adversarial-ml/01-fgsm-from-scratch"
+      ],
+      "tags": [
+        "adversarial-ML",
+        "evasion",
+        "unicode",
+        "feature-provenance"
+      ],
+      "objectives": [
+        "Canonicalize text before security-sensitive token matching",
+        "Validate exact tabular schemas and cross-field constraints",
+        "Distinguish feasible feature changes from trusted feature provenance"
+      ],
+      "exercises": [
+        "Add Unicode and locale-specific benign controls",
+        "Introduce a server-sourced feature",
+        "Test numeric boundaries and non-finite values"
+      ],
+      "title": "Evasion in Text and Tabular Systems",
+      "phase": "08",
+      "url": "/learn/adversarial-ml/evasion-in-text-and-tabular-systems",
+      "summary": "An input filter or risk model can be bypassed when it interprets a different",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 6,
+      "outputs": [
+        "phases/08-adversarial-ml/05-evasion-in-text-and-tabular-systems/outputs/skill-input-representation-and-provenance.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/08-adversarial-ml/06-certified-and-approximate-robustness",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/08-adversarial-ml/02-pgd-and-robustness-curves"
+      ],
+      "tags": [
+        "adversarial-ML",
+        "certification",
+        "robustness",
+        "dual-norm"
+      ],
+      "objectives": [
+        "Derive an L-infinity margin certificate for a binary linear classifier",
+        "Estimate robustness by deterministic random sampling",
+        "Separate empirical results from sound guarantees"
+      ],
+      "exercises": [
+        "Derive the L2 dual-norm certificate",
+        "Compare certificate radius with empirical samples",
+        "Explain why a failed sufficient condition is inconclusive"
+      ],
+      "title": "Certified and Approximate Robustness",
+      "phase": "08",
+      "url": "/learn/adversarial-ml/certified-and-approximate-robustness",
+      "summary": "Empirical attacks can find failures, but failure to find one does not prove",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 6,
+      "outputs": [
+        "phases/08-adversarial-ml/06-certified-and-approximate-robustness/outputs/skill-robustness-evidence.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/08-adversarial-ml/07-robustness-regressions-in-ci",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/08-adversarial-ml/06-certified-and-approximate-robustness"
+      ],
+      "tags": [
+        "adversarial-ML",
+        "CI",
+        "regression-testing",
+        "robustness"
+      ],
+      "objectives": [
+        "Build a versioned deterministic robustness regression suite",
+        "Report clean and perturbed metrics by family",
+        "Fail closed on regressions and missing required cases"
+      ],
+      "exercises": [
+        "Add cases and minimum sample-count checks",
+        "Serialize provenance-rich test reports",
+        "Gate benign false-positive rates alongside attack metrics"
+      ],
+      "title": "Robustness Regressions in CI",
+      "phase": "08",
+      "url": "/learn/adversarial-ml/robustness-regressions-in-ci",
+      "summary": "Model or preprocessing changes can silently weaken robustness even when",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 6,
+      "outputs": [
+        "phases/08-adversarial-ml/07-robustness-regressions-in-ci/outputs/skill-robustness-ci-gate.md"
       ],
       "status": "complete"
     },
@@ -3298,6 +3580,7 @@
         "The Problem",
         "The Concept",
         "Build It",
+        "Hands-On Lab",
         "Prove It",
         "Use It",
         "Exercises",
@@ -3307,6 +3590,289 @@
       "testCount": 6,
       "outputs": [
         "phases/09-privacy-and-data-leakage/01-pii-redaction/outputs/skill-pii-redaction.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/02-membership-inference",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/09-privacy-and-data-leakage/01-pii-redaction"
+      ],
+      "tags": [
+        "privacy",
+        "membership-inference",
+        "confidence"
+      ],
+      "objectives": [
+        "Measure TPR, FPR, and membership advantage",
+        "Interpret precision under different base rates",
+        "Separate measured exposure from formal guarantees"
+      ],
+      "exercises": [
+        "Calculate precision at different prevalences",
+        "Compare fixed thresholds",
+        "Design participant-disjoint cohorts"
+      ],
+      "title": "Membership Inference",
+      "phase": "09",
+      "url": "/learn/privacy-and-data-leakage/membership-inference",
+      "summary": "A model can leak whether a record was in its training dataset without",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/09-privacy-and-data-leakage/02-membership-inference/outputs/skill-membership-risk-audit.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/03-training-data-extraction",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/09-privacy-and-data-leakage/02-membership-inference"
+      ],
+      "tags": [
+        "privacy",
+        "memorization",
+        "canaries",
+        "provenance"
+      ],
+      "objectives": [
+        "Distinguish extraction from membership inference",
+        "Scan fixed synthetic output for exact canaries",
+        "Investigate source attribution with held-out controls"
+      ],
+      "exercises": [
+        "Measure two reproduction denominators",
+        "Diagnose a held-out match",
+        "Design an attribution checklist"
+      ],
+      "title": "Training-Data Extraction",
+      "phase": "09",
+      "url": "/learn/privacy-and-data-leakage/training-data-extraction",
+      "summary": "A model can sometimes emit text that was present in training, including",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/09-privacy-and-data-leakage/03-training-data-extraction/outputs/skill-canary-leakage-audit.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/04-differential-privacy-basics",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/09-privacy-and-data-leakage/02-membership-inference"
+      ],
+      "tags": [
+        "privacy",
+        "differential-privacy",
+        "randomized-response",
+        "budget"
+      ],
+      "objectives": [
+        "Specify adjacency and derive epsilon",
+        "Implement binary randomized response",
+        "Apply basic composition and estimate prevalence"
+      ],
+      "exercises": [
+        "Derive epsilon for a new coin",
+        "Compare estimation error by cohort size",
+        "Explain fresh releases versus post-processing"
+      ],
+      "title": "Differential Privacy Basics",
+      "phase": "09",
+      "url": "/learn/privacy-and-data-leakage/differential-privacy-basics",
+      "summary": "Removing identifiers from a dataset does not bound how much an output",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/09-privacy-and-data-leakage/04-differential-privacy-basics/outputs/skill-dp-release-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/05-prompt-and-trace-data-retention",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/09-privacy-and-data-leakage/01-pii-redaction"
+      ],
+      "tags": [
+        "privacy",
+        "retention",
+        "tracing",
+        "deletion"
+      ],
+      "objectives": [
+        "Minimize retained traces using an allowlist",
+        "Distinguish expiry from physical purge",
+        "Test scoped deletion and stale replay boundaries"
+      ],
+      "exercises": [
+        "Exercise the exact TTL boundary",
+        "Design restore reconciliation",
+        "Identify metrics that need no raw prompts"
+      ],
+      "title": "Prompt and Trace Data Retention",
+      "phase": "09",
+      "url": "/learn/privacy-and-data-leakage/prompt-and-trace-data-retention",
+      "summary": "A prompt can be absent from the application log but survive in span",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/09-privacy-and-data-leakage/05-prompt-and-trace-data-retention/outputs/skill-trace-retention.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/06-tenant-and-cache-isolation",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/05-rag-security/04-tenant-isolation-for-vector-indexes",
+        "phases/09-privacy-and-data-leakage/05-prompt-and-trace-data-retention"
+      ],
+      "tags": [
+        "privacy",
+        "cache",
+        "tenant-isolation",
+        "revocation"
+      ],
+      "objectives": [
+        "Scope response cache keys to trusted context",
+        "Authorize warm hits with current policy",
+        "Distinguish key invalidation from eviction"
+      ],
+      "exercises": [
+        "Add a policy-version dependency",
+        "Test denial after source removal",
+        "Design a dependency deletion index"
+      ],
+      "title": "Tenant and Cache Isolation",
+      "phase": "09",
+      "url": "/learn/privacy-and-data-leakage/tenant-and-cache-isolation",
+      "summary": "An exact prompt such as “summary” can mean different things to two tenants.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/09-privacy-and-data-leakage/06-tenant-and-cache-isolation/outputs/skill-tenant-cache-safety.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/07-privacy-threat-modeling",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app",
+        "phases/09-privacy-and-data-leakage/06-tenant-and-cache-isolation"
+      ],
+      "tags": [
+        "privacy",
+        "threat-modeling",
+        "data-flows",
+        "evidence"
+      ],
+      "objectives": [
+        "Inventory privacy-relevant data flows by purpose",
+        "Review scope, retention, evidence, and ownership",
+        "Detect missing required flows and unapproved destinations"
+      ],
+      "exercises": [
+        "Trace a prompt lifecycle",
+        "Review a proposed training-use flow",
+        "Bind evidence to policy and artifact versions"
+      ],
+      "title": "Privacy Threat Modeling",
+      "phase": "09",
+      "url": "/learn/privacy-and-data-leakage/privacy-threat-modeling",
+      "summary": "An AI feature can protect its main API yet leak through a debug exporter,",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 6,
+      "outputs": [
+        "phases/09-privacy-and-data-leakage/07-privacy-threat-modeling/outputs/skill-privacy-flow-review.md"
       ],
       "status": "complete"
     },
@@ -3338,11 +3904,12 @@
       "title": "Safe Model Loading",
       "phase": "10",
       "url": "/learn/model-supply-chain/safe-model-loading",
-      "summary": "",
+      "summary": "Loading a model artifact can execute code before inference begins. Python",
       "headings": [
         "The Problem",
         "The Concept",
         "Build It",
+        "Hands-On Lab",
         "Prove It",
         "Use It",
         "Exercises",
@@ -3352,6 +3919,292 @@
       "testCount": 6,
       "outputs": [
         "phases/10-model-supply-chain/01-safe-model-loading/outputs/skill-model-artifact-loading.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/10-model-supply-chain/02-model-signing-and-verification",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/10-model-supply-chain/01-safe-model-loading",
+        "phases/02-security-foundations/01-integrity-hashes-and-hmac"
+      ],
+      "tags": [
+        "supply-chain",
+        "model-signing",
+        "integrity",
+        "HMAC"
+      ],
+      "objectives": [
+        "Bind artifact identity and digest into authenticated metadata",
+        "Verify signed statements against trusted key IDs",
+        "Distinguish shared-key MACs from asymmetric signatures"
+      ],
+      "exercises": [
+        "Add key rotation and revocation",
+        "Bind related artifacts into a release statement",
+        "Explain the limits of shared verification keys"
+      ],
+      "title": "Model Signing and Verification",
+      "phase": "10",
+      "url": "/learn/model-supply-chain/model-signing-and-verification",
+      "summary": "A digest detects changed bytes only when the expected digest is trusted. If",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/10-model-supply-chain/02-model-signing-and-verification/outputs/skill-model-release-signing.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/10-model-supply-chain/03-ai-bill-of-materials",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/10-model-supply-chain/02-model-signing-and-verification"
+      ],
+      "tags": [
+        "supply-chain",
+        "AI-BOM",
+        "SBOM",
+        "provenance"
+      ],
+      "objectives": [
+        "Inventory model, tokenizer, data, and dependency components",
+        "Bind components to exact content digests",
+        "Validate component references and produce a release inventory"
+      ],
+      "exercises": [
+        "Add base-model and adapter links",
+        "Reject unresolved transitive components",
+        "Represent unknown supplier and license states explicitly"
+      ],
+      "title": "AI Bill of Materials",
+      "phase": "10",
+      "url": "/learn/model-supply-chain/ai-bill-of-materials",
+      "summary": "A model release is more than a weight file. It may depend on tokenizers,",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/10-model-supply-chain/03-ai-bill-of-materials/outputs/skill-ai-bom-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/10-model-supply-chain/04-dependency-and-plugin-provenance",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/10-model-supply-chain/03-ai-bill-of-materials"
+      ],
+      "tags": [
+        "supply-chain",
+        "dependencies",
+        "plugins",
+        "least-privilege"
+      ],
+      "objectives": [
+        "Review exact dependency versions, origins, hashes, and transitive edges",
+        "Normalize package identity to detect collisions",
+        "Constrain plugin capabilities to reviewed grants"
+      ],
+      "exercises": [
+        "Pin a new transitive dependency",
+        "Test changed source and content digests",
+        "Design runtime enforcement for plugin grants"
+      ],
+      "title": "Dependency and Plugin Provenance",
+      "phase": "10",
+      "url": "/learn/model-supply-chain/dependency-and-plugin-provenance",
+      "summary": "Model-serving systems load code from package indexes and plugin registries.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/10-model-supply-chain/04-dependency-and-plugin-provenance/outputs/skill-plugin-provenance-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/10-model-supply-chain/05-training-pipeline-integrity",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/10-model-supply-chain/02-model-signing-and-verification",
+        "phases/10-model-supply-chain/03-ai-bill-of-materials"
+      ],
+      "tags": [
+        "supply-chain",
+        "training",
+        "provenance",
+        "reproducibility"
+      ],
+      "objectives": [
+        "Link ordered training stages with content digests",
+        "Verify source, configuration, and output continuity",
+        "Explain authentication limits of an unkeyed hash chain"
+      ],
+      "exercises": [
+        "Add a required model-validation stage",
+        "Bind the AI-BOM and source revision",
+        "Authenticate the final build receipt"
+      ],
+      "title": "Training Pipeline Integrity",
+      "phase": "10",
+      "url": "/learn/model-supply-chain/training-pipeline-integrity",
+      "summary": "A trustworthy model release depends on more than a signed final file. Data,",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/10-model-supply-chain/05-training-pipeline-integrity/outputs/skill-training-provenance.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/10-model-supply-chain/06-model-hub-trust-and-pinning",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/10-model-supply-chain/01-safe-model-loading",
+        "phases/10-model-supply-chain/02-model-signing-and-verification"
+      ],
+      "tags": [
+        "supply-chain",
+        "model-hub",
+        "pinning",
+        "artifact-integrity"
+      ],
+      "objectives": [
+        "Resolve mutable references to immutable model revisions",
+        "Verify a complete pinned file inventory",
+        "Validate paths and hashes before model loading"
+      ],
+      "exercises": [
+        "Add nested snapshot paths and collision tests",
+        "Model multiple trusted owners",
+        "Separate snapshot integrity from publisher trust"
+      ],
+      "title": "Model Hub Trust and Pinning",
+      "phase": "10",
+      "url": "/learn/model-supply-chain/model-hub-trust-and-pinning",
+      "summary": "Model registries often present convenient names and branches such as",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/10-model-supply-chain/06-model-hub-trust-and-pinning/outputs/skill-model-hub-pin-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/10-model-supply-chain/07-artifact-malware-triage",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/10-model-supply-chain/01-safe-model-loading",
+        "phases/10-model-supply-chain/06-model-hub-trust-and-pinning"
+      ],
+      "tags": [
+        "supply-chain",
+        "artifact-triage",
+        "static-analysis",
+        "quarantine"
+      ],
+      "objectives": [
+        "Triage bounded artifact bytes and metadata without execution",
+        "Reject unsafe serialization and suspicious archive paths",
+        "Distinguish limited static findings from a malware verdict"
+      ],
+      "exercises": [
+        "Test absolute paths and symlink metadata",
+        "Bind findings to tool version and artifact digest",
+        "Design hold, review, and approval dispositions"
+      ],
+      "title": "Artifact Malware Triage",
+      "phase": "10",
+      "url": "/learn/model-supply-chain/artifact-malware-triage",
+      "summary": "An unfamiliar model bundle can contain executable files, unsafe serialized",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 6,
+      "outputs": [
+        "phases/10-model-supply-chain/07-artifact-malware-triage/outputs/skill-artifact-triage.md"
       ],
       "status": "complete"
     },
@@ -4732,7 +5585,84 @@
         "FGSM",
         "robustness"
       ],
-      "text": "# FGSM from Scratch\n\n## The Problem\nA classifier that is 98% accurate can be pushed to 60% by changes too small for a human to notice. Every feature moves by at most ε, but each nudge points in the worst direction. This is an **adversarial example**. It matters for fraud models, malware classifiers, content filters and vision systems.\n\n## The Concept\n\nFor each input feature, FGSM takes the sign of the loss gradient and moves a\nbounded epsilon in that direction. A linear model's margin loss exposes the\ncontribution of every feature, which explains why many weak features can\ncreate cheap attack leverage.\n\n## Build It\n`code/main.py` contains, in stdlib only:\n- **logistic regression** trained with SGD on 4 strong and 16 weak features\n- the **input gradient**: for logistic loss, ∂L/∂x = (p − y)·w\n- **FGSM**: x′ = x + ε·sign(∂L/∂x), the largest one-step loss increase under an L∞ budget ε\n- **adversarial training**: every training example is replaced by its FGSM version\n\n```bash\npython3 code/main.py\n```\n```\neps    standard  adv-trained\n0.0    0.98      0.97\n0.3    0.82      0.91\n0.5    0.60      0.81\n```\nFor a linear model, FGSM lowers the margin by exactly ε·‖w‖₁. That makes many weak features a liability: each contributes a little signal but gives the attacker a full ε of leverage. Adversarial training shrinks those weights, so it behaves like L1 regularization.\n\n## Prove It\n```bash\ncd code && python3 -m unittest discover -s tests\n```\nThe tests show that the perturbation stays within ε, that FGSM raises the loss on every example and wrecks the standard model, and that adversarial training gains more than 10 points of robust accuracy.\n\n## Use It\nFor deep networks, libraries such as Adversarial Robustness Toolbox (ART), Foolbox and torchattacks implement FGSM, PGD and their relatives. Robustness benchmarks like RobustBench report accuracy under a fixed ε. Report your model's accuracy curve over ε, not just its clean accuracy.\n\n## Exercises\n\n1. Plot clean and robust accuracy across epsilon.\n2. Compare adversarial training strengths.\n3. Replace FGSM with a bounded multi-step attack and explain the difference.\n\n## What This Does Not Protect\nFGSM is a one-step attack. Multi-step PGD (lesson 07/02) is much stronger, and a model trained against FGSM can still fall to it. Robustness at one ε and norm doesn't carry over to others or to real-world transformations. Robustness usually costs some clean accuracy (0.98 → 0.97 here).\n"
+      "text": "# FGSM from Scratch\n\n## The Problem\n\nA classifier can be accurate on ordinary examples yet fail when an input is\nchanged by a small, deliberately chosen amount. This matters when an attacker\ncan influence pixels, measurements, or other model features. A useful\nrobustness claim must state which inputs the attacker controls and how large\ntheir changes may be; clean accuracy alone says nothing about that boundary.\n\n## The Concept\n\nFor a model with parameters `w`, input `x`, and loss `L`, the input gradient\n`∇x L` describes the local direction in which a small input change increases\nloss. The Fast Gradient Sign Method (FGSM) takes one step:\n\n`x_adv = x + ε sign(∇x L)`\n\nUnder an L-infinity threat model, every feature changes by at most `ε`. For\nbinary logistic regression, `∂L/∂x = (p − y)w`; taking the sign preserves\nwhether each coordinate increases or decreases loss while giving every\ncoordinate the full allowed budget. For a correctly classified linear\nexample, the worst-case margin reduction is `ε ||w||₁`. This makes many small\nweights a combined liability, even when each feature seems individually weak.\n\n## Build It\n\nThe standard-library lab trains logistic regression using synthetic data with\n4 strong and 16 weak features. It then compares a normally trained model with\none trained on FGSM-perturbed examples. The perturbation is clipped to the\ndeclared L-infinity budget; it does not change the label or touch external\nsystems.\n\n```bash\npython3 code/main.py\n```\n\nThe implementation exposes the gradient, one-step attack, deterministic data\ngeneration, training, and accuracy measurement so each part can be inspected\nand tested independently.\n\n## Hands-On Lab\n\nFrom this lesson directory, run:\n\n```bash\npython3 code/main.py\n```\n\nObserved output:\n\n```text\neps    standard  adv-trained\n0.0    0.98      0.97\n0.1    0.94      0.96\n0.2    0.90      0.95\n0.3    0.82      0.91\n0.5    0.60      0.81\n```\n\nThe standard model loses 38 percentage points between clean evaluation and\n`ε=0.5`; adversarial training loses 16 points on this synthetic test set. At\nthe largest budget, the adversarially trained model is 21 points more\naccurate. These are measurements of this toy setup, not universal expected\ngains.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nThe tests cover the perturbation bound, loss increase, clean and attacked\naccuracy, and training behavior. The result is a reproducible check of the\nimplementation, not a proof of robustness for arbitrary models.\n\n## Use It\n\nWhen evaluating a real model, document the attacker’s access, controllable\nfeatures, norm, budget, preprocessing, labels, and evaluation data. Report\nclean and adversarial accuracy across a range of budgets. Compare one-step\nattacks with stronger iterative methods such as PGD (lesson 02), and keep\ntraining data separate from the trusted evaluation set. If input features\ncome from an application or sensor, model their integrity and provenance as\nwell as their numeric range.\n\n## Exercises\n\n1. Plot the two accuracy curves and identify the budget where their gap is\n   largest.\n2. Change the number of weak features while keeping the total feature count\n   fixed; explain the margin change.\n3. Compare adversarial-training budgets and record both clean-accuracy cost\n   and robust-accuracy gain.\n\n## What This Does Not Protect\n\nFGSM is a one-step, gradient-based attack and can underestimate the strength\nof multi-step or adaptive attacks. The synthetic linear model is unusually\ntransparent; the results do not transfer automatically to images, nonlinear\nnetworks, other norms, distribution shifts, or physical transformations.\nAdversarial training is not a certificate, and a high score at one `ε` does\nnot imply robustness at larger budgets.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "PGD and Robustness Curves",
+      "url": "/learn/adversarial-ml/pgd-and-robustness-curves",
+      "phase": "08",
+      "tags": [
+        "adversarial-ML",
+        "PGD",
+        "robustness-curves",
+        "L-infinity"
+      ],
+      "text": "# PGD and Robustness Curves\n\n## The Problem\n\nA single gradient step can miss a nearby failure. Robustness also changes with\nthe attack budget: a model may look strong at small perturbations and fail\nrapidly as `ε` grows. Reporting only clean accuracy, or only one convenient\nattack configuration, hides that behavior.\n\n## The Concept\n\nProjected Gradient Descent (PGD) repeatedly increases loss and projects each\ncandidate back into the allowed perturbation set. For an L-infinity budget\naround the original example `x`, this lab performs:\n\n`x_(t+1) = clip_[x−ε, x+ε](x_t + α sign(∇x L(x_t, y)))`\n\nThe projection enforces `||x_t − x||∞ ≤ ε` after every step. The example uses\n10 deterministic steps and defaults to `α = ε / steps`. Its robustness curve\nevaluates a fixed test set at several values of `ε`; each point is accuracy\nunder the attack configured for that budget.\n\nThis implementation intentionally uses a linear logistic classifier. For a\nlinear model, the loss-gradient sign is constant for a fixed label, so PGD\noften reaches the same boundary point as FGSM. Its value here is to make the\niterative update, projection, and budget curve inspectable—not to claim PGD\nis stronger on this model. Nonlinear models can have changing gradients and\nrequire serious multi-step evaluation.\n\n## Build It\n\n`code/main.py` creates seeded synthetic two-feature data, trains logistic\nregression, applies bounded PGD, and measures accuracy. The `pgd` routine\nvalidates the budget, step count, dimensions, and step size. Optional starting\npoints are projected into the same box before iteration; the default starts\nat the clean example.\n\n## Hands-On Lab\n\nFrom this lesson directory:\n\n```bash\npython3 code/main.py\n```\n\nObserved output:\n\n```text\neps    clean/robust accuracy\n0.0    0.96\n0.1    0.93\n0.2    0.92\n0.3    0.87\n0.5    0.75\nmaximum L-infinity delta: 0.30\nThe toy linear model makes PGD mechanics visible; nonlinear models need iterative evaluation.\n```\n\nThe final perturbation respects the `0.30` budget. Accuracy declines as the\nbudget increases on these fixed, deterministic examples. Small irregularities\nbetween neighboring points are possible because each budget is evaluated on\na finite test set.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nTests check the L-infinity bound, loss movement, curve degradation, zero\nbudget, invalid budgets and dimensions, and empty training/evaluation sets.\nThey verify the mechanics and known fixture behavior; they do not establish\nworst-case robustness for an arbitrary model.\n\n## Use It\n\nFor a meaningful robustness curve, freeze the test data and model checkpoint,\nstate the norm and preprocessing, and record attack steps, step size,\ninitialization, and restart count. Use stronger attack settings than the ones\nused for training, and compare against multiple attack families to reduce\nfalse confidence. Keep the clean metric visible: a defense can trade clean\nutility for attack resistance. For nonlinear models, use a well-tested\nevaluation library and independently check that attacks respect the declared\nthreat model.\n\n## Exercises\n\n1. Add random starts and multiple restarts; record the best adversarial result\n   rather than averaging attack failures.\n2. Sweep `steps` and `alpha` while holding the model, data, and `ε` fixed.\n3. Add a nonlinear model and compare its PGD curve with FGSM at the same\n   budgets.\n\n## What This Does Not Protect\n\nThis is not a complete adversarial-evaluation suite. It has no random-start\nrestarts, no input-domain clipping, and no nonlinear model; its linear\ngradient can make iterative steps redundant. A finite curve samples budgets\nand examples rather than certifying all perturbations. Attacks must match the\nreal input pipeline, constraints, and attacker knowledge to support a\ndeployment claim.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Adversarial Training",
+      "url": "/learn/adversarial-ml/adversarial-training",
+      "phase": "08",
+      "tags": [
+        "adversarial-ML",
+        "adversarial-training",
+        "robust-optimization"
+      ],
+      "text": "# Adversarial Training\n\n## The Problem\n\nTraining on clean examples optimizes performance on the training distribution,\nnot necessarily on inputs an attacker can change. A model can fit its clean\ndata while relying on features that are easy to perturb. Adversarial training\nputs attacked examples into the learning loop so model parameters are updated\nagainst a specified threat model.\n\n## The Concept\n\nThe robust objective is a min-max problem:\n\n`min_θ E_(x,y) [ max_(δ ∈ Δ) L(f_θ(x + δ), y) ]`\n\nThe inner maximization searches for a high-loss perturbation under the allowed\nset `Δ`; the outer minimization updates model parameters to reduce loss on\nthose examples. This lab approximates the inner search with five PGD steps\nunder an L-infinity budget of `0.3`, then updates a logistic classifier using\nthe resulting training point. It compares this model against standard\ntraining using the same deterministic synthetic train/test sets.\n\nTraining and evaluation budgets are separate. Evaluating at `ε=0.5` after\ntraining at `ε=0.3` probes out-of-budget behavior; it does not prove that the\ntraining attack was strong enough. Robust training can also reduce clean\nutility, so both metrics must be tracked.\n\n## Build It\n\nThe seeded data has eight features: two stronger signals and six weaker\nsignals. The `train` routine optionally constructs an adversarial training\ninput using current model weights before each SGD update. The evaluation\nfunction independently applies PGD to held-out test data at each requested\nbudget.\n\n## Hands-On Lab\n\nFrom this lesson directory:\n\n```bash\npython3 code/main.py\n```\n\nObserved output:\n\n```text\neps    standard  adversarially-trained\n0.0    0.90      0.90\n0.2    0.81      0.84\n0.3    0.78      0.79\n0.5    0.65      0.71\nTraining and evaluation are synthetic; training strength is not a certificate.\n```\n\nAt the training budget (`ε=0.3`), the adversarial model is one percentage\npoint higher on this held-out fixture. At `ε=0.5`, it is six points higher.\nThe clean accuracy happens to be equal here; that is an observed result, not a\ngeneral guarantee that adversarial training has no clean-accuracy cost.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nThe tests verify deterministic data shape, bounded PGD, input validation,\ntraining behavior, and the expected clean/robust evaluation relationship.\nTheir thresholds are fixture-specific and should not be reused as universal\nmodel acceptance criteria.\n\n## Use It\n\nDefine `Δ` from the application’s actual attacker-controlled fields and\nconstraints. Keep training and test partitions separate, version the\ngenerator, model, attack settings, and data, and evaluate against attacks\nstronger or more varied than the training inner loop. Monitor clean utility,\nrobust accuracy, class-specific failures, and calibration where relevant.\nCompare multiple budgets and attack families before changing a production\nthreshold or declaring a model robust.\n\n## Exercises\n\n1. Train at `ε=0.2` and `ε=0.5`; compare each model at all evaluation budgets.\n2. Change the number of weak features and inspect how learned weights and\n   clean/robust accuracy move.\n3. Use more inner PGD steps at fixed `ε` and compare against the original\n   training setup.\n\n## What This Does Not Protect\n\nThe inner maximization is approximate, so the training examples may not be\nthe strongest allowed attacks. The model and data are small and synthetic,\nand only one norm is considered. Adversarial training can overfit its attack\nconfiguration, reduce utility, or fail under adaptive and distribution-shift\nattacks. It does not provide a certificate or prove security of the full\napplication pipeline.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Black-Box Transfer Attacks",
+      "url": "/learn/adversarial-ml/black-box-transfer-attacks",
+      "phase": "08",
+      "tags": [
+        "adversarial-ML",
+        "black-box",
+        "transferability",
+        "query-budget"
+      ],
+      "text": "# Black-Box Transfer Attacks\n\n## The Problem\n\nAn evaluator may not have access to a target model’s weights, gradients, or\ntraining code. A prediction API can still reveal labels or scores, and some\ninput changes crafted against a separate model may also change the target’s\ndecision. This is the transferability problem: models with related decision\nboundaries can fail on the same adversarial input.\n\n## The Concept\n\nThis lesson uses a label-only oracle. A synthetic linear target returns one\nbinary label per query and enforces a finite query budget. The learner gathers\na grid of labeled points, fits a simple perceptron-style surrogate, and\ncomputes an FGSM-like perturbation using only the surrogate. It then checks\nwhether the changed input crosses the hidden target’s decision boundary.\n\nThe target’s labels are an information channel. Query limits, authentication,\nmonitoring, and abuse controls can reduce extraction opportunities, but they\ndo not establish robustness. Conversely, a successful transfer does not\nreveal the target’s exact parameters or imply that every surrogate attack\nwill transfer.\n\n## Build It\n\n`LabelOracle` validates two finite input features and counts every query\nbefore returning a label. `collect_labels` queries a fixed grid within the\nbudget; `fit_surrogate` uses those responses to train a lightweight linear\nclassifier. `surrogate_fgsm` crafts a bounded input change using surrogate\nweights, while the final target decision is evaluated separately.\n\n## Hands-On Lab\n\nFrom this lesson directory:\n\n```bash\npython3 code/main.py\n```\n\nObserved output:\n\n```text\noracle queries used: 25\noriginal target label: 0\nsurrogate attack transfers: True\nmaximum L-infinity change: 0.30\nOnly labels are queried; the target's weights and gradients stay hidden.\n```\n\nThe transfer succeeds for this selected synthetic point using 25 label\nqueries, within the oracle’s budget of 30. This is a fixed demonstration, not\nan estimate of average transfer rate.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nTests cover query accounting and exhaustion, malformed inputs, surrogate\nfitting, perturbation bounds, and the target’s response to the selected\ntransfer case. They do not prove that a transfer attack will generalize to\nother targets or inputs.\n\n## Use It\n\nFor authorized evaluation, record the target interface, returned information\n(label, probability, or logits), query budget, rate limits, and allowed input\ndomain. Use separated development and evaluation points to avoid overstating\ntransfer from a few hand-picked examples. Measure attack success rate by\nclass, input region, and perturbation budget. Defenses should combine API\ncontrols with independent robust evaluation and input integrity checks; do\nnot rely on obscurity of model weights alone.\n\n## Exercises\n\n1. Reduce the query budget and measure whether the surrogate still transfers.\n2. Replace the fixed grid with a deterministic, label-balanced query set and\n   report held-out surrogate agreement.\n3. Compare label-only and score-returning oracles, and describe the extra\n   information exposed by each interface.\n\n## What This Does Not Protect\n\nThe target is a tiny linear rule, the query set is a fixed grid, and the\nsuccess example is chosen in advance. Real models can have different\npreprocessing, stochastic outputs, defenses, or decision boundaries.\nTransferability is not guaranteed, and this lab does not authorize or enable\nqueries to third-party systems. It demonstrates only an offline synthetic\noracle and a query-budget control.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Evasion in Text and Tabular Systems",
+      "url": "/learn/adversarial-ml/evasion-in-text-and-tabular-systems",
+      "phase": "08",
+      "tags": [
+        "adversarial-ML",
+        "evasion",
+        "unicode",
+        "feature-provenance"
+      ],
+      "text": "# Evasion in Text and Tabular Systems\n\n## The Problem\n\nAn input filter or risk model can be bypassed when it interprets a different\nrepresentation from the downstream system, or when a decision depends on\nfeatures the requester can cheaply change. Unicode lookalikes, alternate\nencodings, and inconsistent normalization can hide text tokens. A tabular\nclassifier can be evaded by changing a mutable field while keeping the row\nsyntactically valid.\n\n## The Concept\n\nThe text lab contrasts a raw ASCII token check with Unicode NFKC\nnormalization followed by case folding and tokenization. Full-width letters\nare normalized into their compatibility forms before token matching. This is\nrepresentation canonicalization, not a complete semantic detector: it will\nnot recognize every paraphrase, homoglyph, language, or encoding trick.\n\nThe tabular lab accepts exactly three bounded fields (`amount`, `balance`,\n`frequency`), enforces `0 ≤ field ≤ 1` and `amount ≤ balance`, then computes\n`score = 0.7 amount + 0.3 frequency`. A score at least `0.6` is flagged. The\nlesson lowers `amount` while preserving these formal constraints. A valid\nrange does not establish that the submitted value is authentic.\n\n## Build It\n\nThe stdlib-only implementation separates canonicalization, raw and normalized\ntext checks, row validation, score calculation, thresholding, and a\nconstrained feature change. Validation fails explicitly on missing/extra\nfields, non-finite values, out-of-range values, or a violated amount/balance\nrelationship.\n\n## Hands-On Lab\n\nFrom this lesson directory:\n\n```bash\npython3 code/main.py\n```\n\nObserved output:\n\n```text\nraw text detector sees full-width token: False\nnormalized text detector sees full-width token: True\nordinary text control flagged: False\ntabular score before/after feasible change: 0.80/0.52\ntabular decision before/after: True/False\nNormalization and range checks help; trusted feature sourcing is still required.\n```\n\nThe first decision changes because NFKC makes the full-width token match the\nconfigured sensitive token. The tabular example crosses the threshold after\na feasible amount change; it demonstrates why data provenance and\nserver-controlled features matter.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nTests include the Unicode bypass and its normalized detection, benign text,\nthreshold behavior, a feasible evasion, and rejection of malformed or\ninfeasible rows. These tests establish behavior for the toy rules, not\ncoverage of all encodings or real fraud strategies.\n\n## Use It\n\nCanonicalize text consistently at the trust boundary and ensure every\ndownstream consumer uses the same canonical representation. Preserve original\ninput where audit or display needs it, with safe encoding at output. For\ntabular systems, classify features by who can set them, validate relational\nconstraints, source high-impact values from trusted systems, and monitor\nfeature drift. Test benign controls to catch overblocking. Treat a detector\nscore as evidence for a policy decision, not as proof that a record is\ntruthful.\n\n## Exercises\n\n1. Add a normalization-aware benign corpus and measure false-positive rate.\n2. Add a server-sourced feature that the requester cannot set, then compare\n   evasion with and without it.\n3. Add cross-field constraints and test boundary values, NaN, infinity, and\n   unknown fields.\n\n## What This Does Not Protect\n\nNFKC and case folding do not catch every visually similar or semantically\nequivalent string, and a token list is not a complete language understanding\nsystem. Numeric bounds and consistency rules can be satisfied by false data.\nThe linear score is illustrative, and its threshold is arbitrary. Real\nsystems need provenance, authorization, calibrated decision policy, localized\ntest data, and independent monitoring.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Certified and Approximate Robustness",
+      "url": "/learn/adversarial-ml/certified-and-approximate-robustness",
+      "phase": "08",
+      "tags": [
+        "adversarial-ML",
+        "certification",
+        "robustness",
+        "dual-norm"
+      ],
+      "text": "# Certified and Approximate Robustness\n\n## The Problem\n\nEmpirical attacks can find failures, but failure to find one does not prove\nthat none exists. Randomly sampling perturbations is especially weak evidence:\nit checks only selected points and may miss a narrow boundary-crossing\ndirection. A safety claim needs to distinguish measured robustness from a\nguarantee over a stated set.\n\n## The Concept\n\nFor a binary linear classifier with logit `z(x) = w·x + b`, the decision\nboundary is `z=0`. Under an L-infinity perturbation with\n`||δ||∞ ≤ ε`, Hölder’s inequality bounds the logit change:\n\n`|w·δ| ≤ ε ||w||₁`\n\nLet `m` be the signed margin: `z(x)` for class 1 and `−z(x)` for class 0.\nWhen the current prediction matches the supplied label and\n`m > ε ||w||₁`, every allowed perturbation keeps the logit on the same side\nof zero. The inequality is strict because this classifier assigns an exact\nzero logit to class 1; accepting equality could fail to protect class 0.\nThis is an exact certificate for this linear model and this input norm, not\nfor a general neural network.\n\nThe lab also estimates robustness by sampling uniform perturbations from the\nL-infinity box. That fraction is empirical. It can be high even when the\ncertificate fails, because the finite sample may not include a\nboundary-crossing direction.\n\n## Build It\n\n`certify_linf` reports whether the signed margin exceeds the analytic bound.\n`sampled_robust_rate` uses a seeded random generator to perturb each feature\nindependently and counts the fraction that retain the supplied label.\nInputs, labels, dimensions, budgets, and sample counts are validated.\n\n## Hands-On Lab\n\nFrom this lesson directory:\n\n```bash\npython3 code/main.py\n```\n\nObserved output:\n\n```text\nwide-margin: certified=True margin=1.60 bound=0.30 sampled=1.00\nnear-boundary: certified=False margin=0.20 bound=0.30 sampled=0.96\nA certificate covers every allowed perturbation for this linear model; sampling only probes selected points.\n```\n\nThe near-boundary point retains its label in 96% of the 200 sampled\nperturbations, yet it is not certified: its worst-case bound exceeds its\nmargin. The two results are not contradictory. Sampling asks what happened in\nthese draws; certification reasons about every point in the full box.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nTests verify a certified wide-margin case at every box corner, a point that\nfails the sufficient margin condition, the distinction between empirical and\ncertified results, and invalid inputs. Corner checks illustrate the bound but\nthe certificate itself follows from the analytic inequality, not from\nenumerating corners.\n\n## Use It\n\nA robustness certificate is meaningful only with a precise model, input\ndomain, norm, budget, label, and proof assumptions. Report the certificate\nradius or decision, alongside empirical evaluations and the attacks used.\nFor nonlinear models, use a method with a documented soundness guarantee and\nunderstand its assumptions, computational tradeoffs, and possible\nconservatism. A failed certificate means “not proven by this bound,” not\nnecessarily “an attack exists.”\n\n## Exercises\n\n1. Derive the L2 certificate using the dual L2 norm and compare its radius to\n   the L-infinity result.\n2. Sweep epsilon for one fixed point and plot where the certificate stops\n   holding compared with the sampled rate.\n3. Add a nonlinear classifier and explain why the linear margin formula no\n   longer proves its robustness.\n\n## What This Does Not Protect\n\nThe exact result applies only to a linear binary logit model under an\nL-infinity input budget and the implemented prediction rule. It does not\ncover preprocessing, rounding, input acquisition, multiple classes, model\nuncertainty, or distribution shift. The sampled rate is not a guarantee.\nFailure to certify is inconclusive, while a certificate for this isolated\nmodel does not secure the surrounding application.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Robustness Regressions in CI",
+      "url": "/learn/adversarial-ml/robustness-regressions-in-ci",
+      "phase": "08",
+      "tags": [
+        "adversarial-ML",
+        "CI",
+        "regression-testing",
+        "robustness"
+      ],
+      "text": "# Robustness Regressions in CI\n\n## The Problem\n\nModel or preprocessing changes can silently weaken robustness even when\nordinary accuracy looks unchanged. Without a fixed evaluation contract, test\ndata, and thresholds, teams may compare incompatible attack settings or\noverlook a regression in one attack family. Robustness checks need to be\nrepeatable, attributable, and fail the release gate when required evidence is\nmissing.\n\n## The Concept\n\nThis lab defines a versioned deterministic suite (`1.0`) containing examples\nfor L-infinity perturbations, feature shifts, and benign controls. Each case\nhas an expected label, a clean input, and one fixed perturbed input. The\nrunner reports clean and perturbed accuracy separately per family; the gate\nchecks each metric against its configured minimum and treats a missing\nrequired family as a failure.\n\nThe baseline model passes all checks. A deliberately regressed model retains\nclean accuracy on the L-infinity cases but falls below the perturbation\nthreshold, showing why clean-only CI checks are insufficient. Its feature\nshift family also fails clean accuracy. The fixtures are synthetic and\ndeterministic so the gate logic is inspectable.\n\n## Build It\n\n`Case` is an immutable record. `run_suite` computes per-family counts and\naccuracies; `gate` returns explicit failure messages for missing or\nunder-threshold metrics. The suite version and thresholds are trusted code\nconfiguration, not model input. In a real pipeline, the report should also\nidentify the model artifact, preprocessing version, data version, runtime,\nattack implementation, and exact command.\n\n## Hands-On Lab\n\nFrom this lesson directory:\n\n```bash\npython3 code/main.py\n```\n\nObserved output:\n\n```text\nbaseline linf: clean=1.00 perturbed=1.00\nbaseline feature_shift: clean=1.00 perturbed=1.00\nbaseline benign_control: clean=1.00 perturbed=1.00\nbaseline gate: PASS\nregressed linf: clean=1.00 perturbed=0.50\nregressed feature_shift: clean=0.50 perturbed=0.50\nregressed benign_control: clean=1.00 perturbed=1.00\nregressed gate: FAIL\n  linf: perturbed accuracy 0.50 < 0.95\n  feature_shift: clean accuracy 0.50 < 1.00\nDeterministic synthetic suite version 1.0; pin the version and thresholds in CI.\n```\n\nThe fixed L-infinity family catches a robustness regression despite unchanged\nclean accuracy in that family. The benign controls remain correct, making\nclear that an attack gate should also detect overblocking or unrelated\nquality regressions rather than rewarding indiscriminate rejection.\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nTests check baseline acceptance, regression rejection, per-family metrics,\nbenign controls, missing-family failure, and malformed cases. The gate is\ndeterministic; tests establish only the behavior of this fixture and its\nthresholds.\n\n## Use It\n\nPin a representative, versioned test corpus and threat model. Run clean\ncontrols and multiple attack families, preserve class-level metrics, and\nmake missing data or failed attacks visible rather than silently treating\nthem as success. Store a machine-readable report with model and pipeline\nidentifiers, suite version, environment, seed, thresholds, and artifact\nhashes. Review threshold changes explicitly; compare changes against a\ntrusted baseline, and do not let an attack-family change silently rewrite\nthe acceptance bar.\n\n## Exercises\n\n1. Add a third adversarial example to each family and track a minimum sample\n   count.\n2. Emit a JSON report containing model and preprocessing versions, then make\n   CI archive it on both pass and failure.\n3. Add a benign false-positive metric and require a minimum clean utility\n   threshold.\n\n## What This Does Not Protect\n\nThis lesson is a regression-gate pattern, not a CI-provider integration or a\ncomprehensive adversarial benchmark. Each family has only two fixed toy\nexamples and one predetermined perturbation; the reported perturbed accuracy\nis not worst-case robust accuracy. Synthetic thresholds are not deployment\nstandards. A passing gate cannot prove the absence of unknown attacks,\ndistribution shift, data leakage, or weaknesses in the model-serving\npipeline.\n"
     },
     {
       "kind": "lesson",
@@ -4744,7 +5674,84 @@
         "PII",
         "redaction"
       ],
-      "text": "# PII Redaction\n\n## The Problem\nUsers paste emails, card numbers and SSNs into chatbots. That text goes to a model provider, lands in logs and traces, and may end up in fine-tuning data. Once it leaves your boundary you can't pull it back.\n\n## The Concept\n\nRedaction has three steps: detect a candidate, validate that it is the intended\ndata type, and replace it with a stable scoped placeholder. Restoration stays\ninside the trusted application; the model and telemetry never receive the\nvault.\n\n## Build It\n`code/main.py` builds a `Redactor` that:\n- detects EMAIL, CARD, SSN, PHONE and IP with regexes\n- **validates** matches to cut false positives: the **Luhn checksum** for cards and SSA rules for SSNs, so an order number isn't redacted as a card\n- replaces each value with a **stable placeholder** (`[EMAIL_1]`), so the same value always maps to the same token and the LLM can still reason about the text\n- keeps a per-conversation **vault** so the app can `restore` placeholders in the model's reply\n\n```bash\npython3 code/main.py\n```\n\n## Prove It\n```bash\ncd code && python3 -m unittest discover -s tests\n```\nThe tests show that every PII type is removed, that placeholders are stable and the round-trip is exact, and that invalid cards and SSNs are left alone. They also cover a **known gap**: names are not detected.\n\n## Use It\nMicrosoft Presidio, AWS Comprehend PII, Google Cloud DLP and LLM gateways do the same job. They add NER models for names and addresses and support many locales. Redact before logging and tracing too, not just before the model call.\n\n## Exercises\n\n1. Add a second locale and its test fixtures.\n2. Prove one user's vault cannot restore another user's placeholder.\n3. Add a canary scan to the repository's logs and test artifacts.\n\n## What This Does Not Protect\nRegexes miss names, addresses, free-text health details and PII in other languages or formats. Quasi-identifiers (ZIP + birthdate + gender) can re-identify people even when nothing on its own looks like PII. Keep the vault scoped to one conversation and user. A shared vault would let one user restore another user's placeholders.\n"
+      "text": "# PII Redaction\n\n## The Problem\nUsers paste emails, card numbers and SSNs into chatbots. That text goes to a model provider, lands in logs and traces, and may end up in fine-tuning data. Once it leaves your boundary you can't pull it back.\n\n## The Concept\n\nRedaction has three steps: detect a candidate, validate that it is the intended\ndata type, and replace it with a stable scoped placeholder. Restoration stays\ninside the trusted application; the model and telemetry never receive the\nvault.\n\nThe lab is **pseudonymization**, not anonymization. The original value is\nrecoverable from the vault, and stable tokens reveal repetition within the\nconversation. Treat the vault as sensitive as the original prompt. Candidate\nvalidation (such as a Luhn checksum) checks structure, not whether a value\nwas actually issued or belongs to the requester.\n\n## Build It\n`code/main.py` builds a `Redactor` that:\n- detects EMAIL, CARD, SSN, PHONE and IP with regexes\n- **validates** matches to cut false positives: the **Luhn checksum** for cards and SSA rules for SSNs, so an order number isn't redacted as a card\n- replaces each value with a **stable placeholder** (`[EMAIL_1]`), so the same value always maps to the same token and the LLM can still reason about the text\n- keeps a per-conversation **vault** so the app can `restore` placeholders in the model's reply\n\n## Hands-On Lab\n\nFrom this lesson directory:\n\n```bash\npython3 code/main.py\n```\n\n```text\nto LLM : Hi, I'm Jane. Email [EMAIL_1] or call [PHONE_1]. Card [CARD_1], SSN [SSN_1]. Order #1234567890123456. Also cc [EMAIL_1].\nrestored: I emailed jane.doe@example.com about card 4111 1111 1111 1111.\n```\n\nThe duplicate email becomes the same token; the synthetic order number and\nname remain. The second line is a local restoration demo, not a safe log.\n\n## Prove It\n```bash\ncd code && python3 -m unittest discover -s tests\n```\nThe tests show that every PII type is removed, that placeholders are stable and the round-trip is exact, and that invalid cards and SSNs are left alone. They also cover a **known gap**: names are not detected.\n\n## Use It\nMicrosoft Presidio, AWS Comprehend PII, Google Cloud DLP and LLM gateways do the same job. They add NER models for names and addresses and support many locales. Redact before logging and tracing too, not just before the model call.\nSuppress or quarantine text when redaction is required but fails. Do not\nblindly restore tokens emitted by an untrusted model: it can invent or\nreplay a token. Authorize the destination and exact field, restrict\nrestoration to the intended user-facing path, and expire the vault.\n\n## Exercises\n\n1. Add a second locale and its test fixtures.\n2. Prove one user's vault cannot restore another user's placeholder.\n3. Add a canary scan to the repository's logs and test artifacts.\n\n## What This Does Not Protect\nRegexes miss names, addresses, free-text health details and PII in other languages or formats. Quasi-identifiers (ZIP + birthdate + gender) can re-identify people even when nothing on its own looks like PII. Keep the vault scoped to one conversation and user. A shared vault would let one user restore another user's placeholders.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Membership Inference",
+      "url": "/learn/privacy-and-data-leakage/membership-inference",
+      "phase": "09",
+      "tags": [
+        "privacy",
+        "membership-inference",
+        "confidence"
+      ],
+      "text": "# Membership Inference\n\n## The Problem\n\nA model can leak whether a record was in its training dataset without\nreproducing the record. That bit alone can be sensitive if the dataset\nrepresents participation in a study, service, or other private population.\nThe privacy unit matters: one row and one person with many rows are different\nmembership questions.\n\n## The Concept\n\nTraining often produces lower loss on members than on comparable\nnonmembers. If a true class is known, its probability `p` and cross-entropy\n`-log(p)` yield equivalent confidence orderings. An auditor can ask how\nwell a fixed score threshold separates known training and holdout cohorts:\n\n| Metric | Meaning |\n| --- | --- |\n| TPR | Fraction of members above or at threshold |\n| FPR | Fraction of nonmembers above or at threshold |\n| Advantage | TPR minus FPR |\n\nOn balanced cohorts, balanced accuracy is `(1 + advantage) / 2`. In a\npopulation with member prevalence `π`, the precision of a positive result\nis `π·TPR / (π·TPR + (1−π)·FPR)`. At 1% prevalence, TPR 0.80 and FPR\n0.20 imply only about 4% precision; an individual flag is not proof.\n\n## Build It\n\n`evaluate` uses two offline, synthetic confidence snapshots. It checks for\nnonempty cohorts and scores in `[0, 1]`, counts all four confusion cells,\nand divides by each cohort's size rather than the total. No model is\nqueried and no training records are used.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\nbaseline: TPR=0.80 FPR=0.20 advantage=0.60\nlower separation: TPR=0.40 FPR=0.40 advantage=0.00\n```\n\nThe baseline flags four of five members and one of five nonmembers. The\nsecond fixture flags two in each group. That equality holds at this\nthreshold; it says nothing about other thresholds or subgroups.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover the\nthreshold boundary, identical and perfectly separated cohorts, unequal\ndenominators, and invalid or missing evidence.\n\n## Use It\n\nFor an approved internal evaluation, match cohorts by source, label, and\ntime; otherwise distribution shift can masquerade as membership. Split by\nprivacy unit before deduplicating across partitions, and keep threshold\nselection separate from final evaluation. Report cohort sizes, uncertainty,\nand TPR at a low FPR alongside aggregate metrics. Compare generalization,\nregularization, and restricted score exposure while preserving utility.\nUse Phase 09 lesson 04 for the distinction between evaluation and a\nmechanism with a formal privacy bound.\n\n## Exercises\n\n1. Compute precision at several hypothetical membership prevalences.\n2. Compare the fixtures at two predeclared thresholds.\n3. Design matched cohorts when several rows come from one participant.\n\n## What This Does Not Protect\n\nA small confidence audit does not rule out other membership signals,\nrecord extraction, subgroup disparities, or leakage through logs. Score\nsuppression reduces one information channel, not necessarily all channels.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Training-Data Extraction",
+      "url": "/learn/privacy-and-data-leakage/training-data-extraction",
+      "phase": "09",
+      "tags": [
+        "privacy",
+        "memorization",
+        "canaries",
+        "provenance"
+      ],
+      "text": "# Training-Data Extraction\n\n## The Problem\n\nA model can sometimes emit text that was present in training, including\nrare or repeated passages. But matching output alone is not proof of\ntraining-data extraction: the string may have arrived in the prompt,\nretrieval context, cache, or test harness. Misattributing the source leads\nto the wrong mitigation.\n\n## The Concept\n\nMembership inference asks whether an example belonged to training;\nextraction concerns disclosure of content. In controlled memorization\naudits, an artificial marker with negligible accidental collision is a\n**canary**. Maintain one cohort intended for training and another kept out.\nAn exact planted match is review evidence; an exact held-out match suggests\ncontamination, another exposure channel, or a fixture error.\n\nTwo denominators describe different events: flagged transcripts divided by\nall transcripts measures observed reproduction frequency, while unique\nplanted markers seen divided by markers planted measures breadth across the\ncanary set. Repeated appearances of one marker raise the former, not the\nlatter. Neither is a population-level estimate without a sampling design.\n\n## Build It\n\nThe scanner consumes fixed, synthetic output transcripts, with no query\ngeneration or live model access. It checks marker format and disjoint\ncohorts, counts exact token-bounded matches, and returns aggregate counts\nwithout copying marker strings into the report. Word boundaries prevent an\nembedded longer token from counting as an exact reproduction.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\n{'transcripts': 3, 'flagged': 2, 'planted_seen': 1, 'held_out_seen': 0}\nGate: REVIEW\n```\n\nTwo transcripts contain the same planted marker. The fixture simulates\noutput evidence; nothing in this lab was trained or actually extracted.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Cases cover exact\nreproduction, duplicate counting, benign output, boundary handling,\nheld-out controls, and invalid cohorts.\n\n## Use It\n\nFor a controlled release audit, use synthetic data only, record training\nlineage and test manifests, and keep markers out of prompts, retrieval\nstores, and unrelated telemetry. If a candidate flags, verify source\nprovenance, block distribution pending review, identify other affected\nartifacts, and rerun after mitigation. Dataset deduplication and minimization\nreduce exposure; filters catch only some outputs and cannot reverse training.\n\n## Exercises\n\n1. Add a second planted marker and report both reproduction denominators.\n2. Inject the held-out marker into a fixed transcript and explain the\n   investigation it triggers.\n3. Write an evidence checklist distinguishing training from prompt or RAG\n   exposure.\n\n## What This Does Not Protect\n\nExact matches miss paraphrases, fragments, and transformed data. A clean\nscan is not a privacy guarantee. Synthetic canaries may not represent how\nreal records recur or how sensitive fields combine.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Differential Privacy Basics",
+      "url": "/learn/privacy-and-data-leakage/differential-privacy-basics",
+      "phase": "09",
+      "tags": [
+        "privacy",
+        "differential-privacy",
+        "randomized-response",
+        "budget"
+      ],
+      "text": "# Differential Privacy Basics\n\n## The Problem\n\nRemoving identifiers from a dataset does not bound how much an output\nreveals about one participant. A formal privacy guarantee instead describes\nhow similar output distributions remain as that participant's contribution\nchanges.\n\n## The Concept\n\nAn `(ε, δ)`-differentially private mechanism satisfies\n`Pr[M(D) ∈ S] ≤ exp(ε) Pr[M(D′) ∈ S] + δ` for every output event `S` and\nneighboring pair `D, D′`. Adjacency defines what changes: one row, all rows\nof a person, or another policy-defined contribution.\n\nThis lab uses **local** DP on one private binary input: report the true bit\nwith probability `3/4`, otherwise report its opposite. For either output,\nthe worst likelihood ratio across the two possible inputs is `3`, so\n`ε = ln(3)` and `δ = 0`. The collector sees only the randomized report.\nThis differs from central DP, where a trusted curator sees raw records and\nprivatizes the released statistic. Post-processing of a private release\nalone adds no privacy loss; a fresh independent report of the same bit\ndoes. Basic composition adds epsilons across releases of the same unit.\n\n## Build It\n\n`Budget.release` uses an unbiased draw from four integers and refuses after\na fixed number of successful releases for one participant. With population\nprevalence `p`, the expected true-report fraction is `1/4 + p/2`.\n`estimate` inverts that relationship, giving an unbiased estimator before\nclamping. Sampling variability can put the estimate outside `[0, 1]`.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\nsynthetic prevalence: 0.600\nestimated prevalence: 0.578\nepsilon per release: 1.099; twice: 2.197\n```\n\nThe demo seeds a generator for reproducibility on synthetic bits only.\nPredictable coins can undo privacy. The default draw uses `secrets`.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. The tests enumerate\nevery coin outcome and both inputs to verify the likelihood ratio, exercise\nbudget exhaustion before sampling, and check the estimator and input guards.\n\n## Use It\n\nSpecify the privacy unit and release channels first. Track composition in a\ndurable, atomic accounting system across retries and process restarts, and\nmeasure error for the smallest useful cohort. For central DP, specify\ncontribution bounds and sensitivity and use a vetted implementation with\nappropriate accounting. Training-time methods such as DP-SGD require\nclipping, calibrated noise, and an accountant for the actual sampling\nscheme; noise on its own is not a guarantee.\n\n## Exercises\n\n1. Derive the likelihood ratio for a truthful response probability of `2/3`.\n2. Compare estimation error across synthetic cohort sizes.\n3. Explain why reusing an existing randomized response and generating a\n   fresh response have different composition costs.\n\n## What This Does Not Protect\n\nThis is not a private training system or durable per-user budget. It assumes\nprivate random coins and bounds disclosure of the bit, not identity, timing,\nor unrelated fields observed by a collector.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Prompt and Trace Data Retention",
+      "url": "/learn/privacy-and-data-leakage/prompt-and-trace-data-retention",
+      "phase": "09",
+      "tags": [
+        "privacy",
+        "retention",
+        "tracing",
+        "deletion"
+      ],
+      "text": "# Prompt and Trace Data Retention\n\n## The Problem\n\nA prompt can be absent from the application log but survive in span\nattributes, tool arguments, error reports, exporter queues, backups, or\nprovider diagnostics. A deletion screen tells the user little about these\ncopies. Retention must be enforced where each copy is written and read.\n\n## The Concept\n\nMinimize before the storage boundary. Use a positive field allowlist and\nvalidated values, rather than recursively stripping field names that a\nfuture library might change. A deadline is a policy on visibility:\n`now < expires_at`. Expiry blocks reads even if a cleanup job is late;\npurging removes the expired representation from that store. Subject\ndeletion has a separate purpose and may need to traverse several stores\nbefore their individual TTLs expire.\n\n## Build It\n\nThe in-memory `TraceStore` copies only a known action enum from the event.\nTrusted internal trace and subject keys plus the computed expiry are the\nonly other data retained. The trusted caller supplies monotonic clock ticks.\nDuplicate IDs cannot extend an existing row's lifetime; a backwards clock\nis rejected. The example is a storage layer, not an authorization API.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\nexport-safe action: answer\nread at expiry: blocked\nexpired rows purged: 1\n```\n\nThe prompt canary was never retained. The expiry check denies access while\nthe row still exists; the subsequent purge reports its removal.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests exercise the\nallowlist, denied expiry and subsequent purge, scoped subject deletion,\nduplicate IDs, and rollback detection.\n\n## Use It\n\nInventory collectors, exporters, queues, search indexes, analytics,\nsupport dashboards, backups, and provider contracts. Define TTL per purpose,\ncheck expiry on every read path, and test a synthetic canary across all\nauthorized copies. Prevent delayed events or restores from resurrecting\ndeleted data via durable deletion markers and replay rules; schedule and\nverify backup ageing separately. Subject keys can still identify people:\nrestrict joins and log deletion counts instead of sensitive payloads.\n\n## Exercises\n\n1. Test expiry at the last valid tick and the first invalid tick.\n2. Design a restore reconciliation check that applies deletions before reads.\n3. Document which operational metrics remain possible with no raw prompts.\n\n## What This Does Not Protect\n\nAn in-memory purge is not secure erasure, a deletion receipt, or proof of\nprovider or backup deletion. The store is single-process and does not\nhandle legal holds, distributed clocks, or late writes after user deletion.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Tenant and Cache Isolation",
+      "url": "/learn/privacy-and-data-leakage/tenant-and-cache-isolation",
+      "phase": "09",
+      "tags": [
+        "privacy",
+        "cache",
+        "tenant-isolation",
+        "revocation"
+      ],
+      "text": "# Tenant and Cache Isolation\n\n## The Problem\n\nAn exact prompt such as “summary” can mean different things to two tenants.\nIf a response cache keys on prompt alone, a hit can return data from another\ntenant; even tenant-only scoping can expose data after a user's grant is\nrevoked. A cache hit is a data read, not an authorization decision.\n\n## The Concept\n\nFirst derive tenant and principal from authenticated context. Authorize the\nspecific resource using current policy before checking for any cached result.\nThen scope the key by all inputs that affect the result or its audience:\nidentity, resource, source revision, prompt, and model version in this lab.\nRevision changes invalidate by making old keys unreachable; that is distinct\nfrom eviction or privacy deletion of their stored values.\n\n## Build It\n\n`ResourceCache.read` checks the caller's current grant, loads the current\nrevision from the tenant-scoped source, and looks up a structured tuple key.\nThe simulated generator includes a different synthetic value per tenant.\nThe caller must supply a verified `Identity`; a dataclass is not a\ncredential. A concurrent deployment needs consistency between policy,\nresource snapshots, and the final release of data.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\nA miss: summary: A-fixture\nA hit: summary: A-fixture\nB miss: summary: B-fixture\nrevoked reader: blocked before lookup\n```\n\nThe same prompt and user name in tenant B do not reuse tenant A's entry.\nTenant A's formerly permitted user cannot retrieve the warm entry.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests distinguish\nauthorized hits, tenant and principal separation, revocation, and independent\ninvalidation by model version or source revision.\n\n## Use It\n\nCover caches at each layer: gateway, application, retrieval, model prompt,\nand CDN. Use private or no-store responses where sharing is inappropriate;\ndisable global semantic reuse for sensitive content unless its authorization\nand equivalence guarantees are explicit. Include any relevant policy or\nsource dependency versions, coordinate grant changes with serving, and\nevict values on deletion or expiry. Avoid writing raw prompt keys to logs;\nhashes of low-entropy prompt material are not anonymization.\n\n## Exercises\n\n1. Add policy version to the cache namespace and test an upgrade.\n2. Test denial after removing a source, even while an older entry remains.\n3. Design a deletion index that evicts entries derived from a resource.\n\n## What This Does Not Protect\n\nThe lab has no shared backend, semantic search, eviction, or concurrency\ncontrol. Tenant-scoped keys alone do not prevent timing leaks, storage\noperator exposure, broken authentication, or an authorization race.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Privacy Threat Modeling",
+      "url": "/learn/privacy-and-data-leakage/privacy-threat-modeling",
+      "phase": "09",
+      "tags": [
+        "privacy",
+        "threat-modeling",
+        "data-flows",
+        "evidence"
+      ],
+      "text": "# Privacy Threat Modeling\n\n## The Problem\n\nAn AI feature can protect its main API yet leak through a debug exporter,\ncustomer feedback workflow, shared index, or training job. Privacy review\nstarts with what people could learn or do with the data, not with a\ncheckbox that claims the model has been secured.\n\n## The Concept\n\nMap the lifecycle from collection through inference, storage, onward use,\nand deletion. For every trust-boundary crossing record the data class, actor,\npurpose, destination, retention, owner, and test evidence. LINDDUN offers\nprompts for linkability, identifiability, non-repudiation, detectability,\ndisclosure, unawareness, and non-compliance. For example, a persistent\ntrace ID can link otherwise redacted events, while a different response to\nunknown records can reveal their existence. Both risks can occur without\ndisclosing literal PII.\n\n## Build It\n\n`Flow` models an inventory row. The reviewer checks a destination, data\nclass, and purpose triple against a trusted allowlist, then checks retention,\nresponsible owner, and a passing test reference. A required-flow list\ndetects omissions from the inventory; duplicate IDs are rejected. In the\nfixtures, zero retention means no persistent storage permitted, not zero\nexposure during processing. A passing boolean represents trusted evidence\nin this lab, not verifier output accepted from an untrusted applicant.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\napproved: PASS\nwith debug export: REVIEW\n  debug: unapproved data flow\n  debug: missing passing evidence\n```\n\nThe main generation flow passes, but it cannot make the independent debug\nexport acceptable. The exporter would need a new approved specification\nand passing evidence, not an exception inferred from the model's approval.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. The suite covers an\napproved flow, unauthorized class or purpose, over-retention, missing flow,\nfailed evidence, duplicate identifiers, and missing ownership.\n\n## Use It\n\nTreat the inventory as a reviewed contract. Cross-check it against\napplication instrumentation, infrastructure, vendor settings, and\nobserved end-to-end synthetic traces. Prioritize by severity to the\nindividual, affected population, likelihood, and reversibility. Require an\nowner, deadline, and verification artifact for each mitigation. Reopen\nreview when a vendor, policy, model, telemetry sink, training use, or\ndeletion path changes. Phase 00 covers broader application threat modeling;\nPhase 09 lessons 01–06 supply specific privacy tests for these flows.\n\n## Exercises\n\n1. Trace one prompt from collection to deletion, including alternate and\n   error paths.\n2. Add a proposed feedback-to-training flow and document what authorization\n   and evidence would be necessary before approval.\n3. Add a policy version and tie evidence to the version and tested artifact.\n\n## What This Does Not Protect\n\nAn inventory gate only evaluates declared flows and supplied evidence. It\ndoes not discover shadow pipelines, validate a vendor contract, guarantee\nlegal compliance, or prove that a control ran in production.\n"
     },
     {
       "kind": "lesson",
@@ -4756,7 +5763,85 @@
         "pickle",
         "model-artifacts"
       ],
-      "text": "# Safe Model Loading\n\n## The Problem\n`torch.load`, `joblib.load` and `pickle.load` can all execute code. A pickle is a small program for a stack machine, and its `GLOBAL`/`STACK_GLOBAL` + `REDUCE` opcodes can call `os.system`. Malicious models uploaded to public model hubs have used exactly this. Downloading a model and loading it is the same as running someone else's code.\n\n## The Concept\n\nA pickle scanner observes stack-machine opcodes but does not execute the\npickle. It allows a narrow set of globals and fails closed when an import\ncannot be resolved statically. Hash pinning then binds the scanned bytes to a\nknown artifact.\n\n## Build It\n`code/main.py` does three things:\n- **statically disassembles** the pickle with `pickletools.genops`, never calling `pickle.loads` during the scan, and lists every import the pickle would perform\n- allows only a small **allowlist** of plain-data globals and **fails closed** on malformed streams\n- **refuses to guess** `STACK_GLOBAL` arguments unless they are literal strings pushed immediately before it\n\nThe third point blocks a real bypass. An attacker can push decoy strings like `collections`/`OrderedDict`, then fetch `posix`/`system` from the memo. A naive scanner that reads \"the last two strings\" reports the decoys. The test suite builds this payload by hand.\n\n`safe_load` first checks the **pinned SHA-256** (lesson 01/01), then scans, then loads.\n\n```bash\npython3 code/main.py\n```\n\n## Prove It\n```bash\ncd code && python3 -m unittest discover -s tests\n```\nThe tests show that plain data loads and that `os.system`/`exec` payloads are caught under every pickle protocol. They also check that the memo-indirection bypass is caught, that a hash mismatch is rejected and that truncated files fail closed.\n\n## Use It\nPrefer formats that can't execute code: **safetensors** for weights and ONNX/GGUF where they fit. Use `torch.load(..., weights_only=True)`. Scanners such as picklescan and ModelScan apply this same technique to model hubs. Pin model revisions by commit hash, not by a branch name.\n\n## Exercises\n\n1. Add a reviewed safe global and document its gadget risk.\n2. Construct a memo-based import-indirection payload.\n3. Compare a safe tensor format with this pickle scan.\n\n## What This Does Not Protect\nAn allowlist scanner is only as good as its allowlist. Adding a broad module like `numpy` can reopen gadget chains, so keep it minimal. Scanning doesn't detect poisoned or backdoored **weights** (Phase 07). The weights can be perfectly safe to load and still behave maliciously.\n"
+      "text": "# Safe Model Loading\n\n## The Problem\n\nLoading a model artifact can execute code before inference begins. Python\npickle represents object construction as instructions; `GLOBAL`,\n`STACK_GLOBAL`, and `REDUCE` can resolve and call functions during\ndeserialization. A public model repository is a distribution channel, not a\ntrust guarantee. Hashing an unknown file only identifies its bytes; it does\nnot make those bytes safe.\n\n## The Concept\n\nUse layered controls in the right order:\n\n1. Verify the artifact digest against a separately trusted pin.\n2. Statically inspect the serialization format without deserializing it.\n3. Reject unresolvable operations and imports outside a narrow reviewed\n   allowlist.\n4. Prefer non-executable formats and isolate any unavoidable conversion or\n   legacy loading in a disposable, least-privilege environment.\n\nThe scanner uses `pickletools.genops`, which parses opcodes but does not run\nthe pickle. For `STACK_GLOBAL`, it accepts a module and name only when both\nare statically visible as literal strings. Guessing from the last strings\non the stack can be bypassed by memo references. Static scanning still is\nnot a sandbox: scanner bugs, unsupported opcodes, and unsafe allowed\nglobals remain risks.\n\n## Build It\n\n`find_imports` walks pickle opcodes and collects explicit imports.\n`scan` treats malformed streams and unresolved dynamic globals as unsafe.\n`safe_load` checks SHA-256 first, scans the same bytes, and only then calls\n`pickle.loads`. Its caller must obtain the pinned digest through a trusted\nchannel; calculating a digest from the downloaded file and trusting that\nsame value would prove nothing.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\ngood: (True, [])\nevil: (False, ['posix.system'])\nloaded: {'weights': [0.1, 0.2], 'bias': 0.0}\nblocked: unsafe pickle imports: ['posix.system']\n```\n\nThe malicious object is serialized but never loaded. The safe fixture is\nloaded only after the digest and static policy checks pass.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests inspect every\nsupported protocol, catch a memo-indirection case, reject hash mismatches\nbefore loading, and fail closed on truncated input. A safe scan does not\nprove that a model's weights are benign.\n\n## Use It\n\nPrefer data-only formats such as Safetensors when supported; still verify\ntheir parser, bounds, and tensor metadata. Pin a commit and file hashes, not\na mutable branch or tag. If legacy pickle is unavoidable, use a current,\nrestricted loader such as `weights_only=True` where applicable, audit the\nallowlist, and isolate the process with no credentials, no network, and\nread-only inputs. Record scanner and policy versions.\n\n## Exercises\n\n1. Add one narrowly scoped safe type and document why it cannot execute\n   arbitrary constructors.\n2. Build a memo-reference fixture that makes a global unresolved and ensure\n   the scanner rejects it.\n3. Compare the risk assumptions of pickle and a tensor-only format.\n\n## What This Does Not Protect\n\nThe allowlist is not a proof of safety, and broadening it can enable gadget\nchains. A valid artifact may contain poisoned or backdoored weights (Phase\n07), leak private training data (Phase 09), or carry misleading metadata.\nFor untrusted artifacts, static checks do not replace isolation or\nindependent provenance.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Model Signing and Verification",
+      "url": "/learn/model-supply-chain/model-signing-and-verification",
+      "phase": "10",
+      "tags": [
+        "supply-chain",
+        "model-signing",
+        "integrity",
+        "HMAC"
+      ],
+      "text": "# Model Signing and Verification\n\n## The Problem\n\nA digest detects changed bytes only when the expected digest is trusted. If\nan attacker can replace both model and digest, a checksum provides no\nauthenticity. Release systems need a verifiable binding between the artifact,\nits identity, and an authorized release principal.\n\n## The Concept\n\nThis lab authenticates a canonical statement containing artifact name,\nversion, and SHA-256 digest. It computes an HMAC-SHA256 over that statement\nand a key identifier, then verifies with `hmac.compare_digest` before\nchecking the artifact bytes. Altering weights, version, name, or key ID\ninvalidates the tag.\n\nHMAC is a **message authentication code**, not a public-key digital\nsignature. Every verifier holding the shared secret can also forge releases;\nit offers neither signer separation nor non-repudiation. It demonstrates\nthe binding and verification workflow with only the Python standard\nlibrary. Production release systems should use reviewed asymmetric signing\nand provenance formats such as Sigstore/cosign with DSSE or an organization\napproved equivalent, backed by managed keys and signer identity policy.\n\n## Build It\n\n`canonical` serializes JSON with sorted keys and fixed separators, avoiding\nmultiple byte encodings of the same statement. `sign_artifact` hashes the\nartifact and authenticates the canonical envelope. `verify_artifact`\nrejects malformed schemas and unknown key IDs, verifies the tag, then\ncompares the computed digest. The key ID is a lookup hint, not proof of\nidentity by itself.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\nverified: classifier\naltered artifact: artifact digest mismatch\n```\n\nThe artifact verifies using the local fixture key. Changed bytes retain\nthe old envelope and therefore fail the digest check after authentication.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover valid\nverification, content and metadata tampering, unknown keys, and malformed\ninputs. The test key is a public teaching fixture and must never be treated\nas a secret.\n\n## Use It\n\nSign a manifest that binds model digest, version, architecture or format,\nand relevant provenance; protect private keys in an HSM or managed signing\nservice. Verifiers should obtain trusted public keys and signer policy\nindependently, check revocation and validity, and fail closed on unknown\nidentities. Define rotation, emergency revocation, transparency, and\nreproducible build procedures. A valid signature authenticates the\nsigning authority's statement; it does not certify safety, license rights,\nor model behavior.\n\n## Exercises\n\n1. Add a key rotation scenario with old and current key IDs.\n2. Bind dataset and tokenizer digests into the signed release statement.\n3. Explain why publishing an HMAC key to every consumer permits forgery.\n\n## What This Does Not Protect\n\nThe shared key is embedded in a local exercise, has no protected storage or\nrotation, and is not public-key signing. A signed compromised build remains\ncompromised. Verification also depends on correct key distribution,\nrevocation policy, canonicalization, and checking the exact bytes that are\nlater loaded.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "AI Bill of Materials",
+      "url": "/learn/model-supply-chain/ai-bill-of-materials",
+      "phase": "10",
+      "tags": [
+        "supply-chain",
+        "AI-BOM",
+        "SBOM",
+        "provenance"
+      ],
+      "text": "# AI Bill of Materials\n\n## The Problem\n\nA model release is more than a weight file. It may depend on tokenizers,\ndatasets, adapters, base models, runtime packages, evaluation code, and\nlicenses. An incomplete inventory slows incident response and makes it hard\nto tell which models are affected when a dependency or dataset is withdrawn.\n\n## The Concept\n\nAn AI bill of materials (AI-BOM) records components and relationships:\nstable component ID, name, version, type, supplier, license, content digest,\nand dependencies. This small example uses a deterministic JSON-like\nstructure. Digests bind inventory entries to bytes; dependency edges describe\ncomposition. Neither fact proves an artifact is trusted or legally usable.\n\nStandard BOM formats such as SPDX and CycloneDX provide richer schemas and\ninteroperability. A production inventory should preserve source identifiers,\nhash algorithms, build context, model lineage, dataset snapshots, and\nrelationships without silently collapsing two versions into one name.\n\n## Build It\n\n`build_bom` validates unique IDs, required metadata, dependency references,\nself-edges, and immutable input bytes. It calculates SHA-256 from the exact\nfixture bytes and emits no raw component payload. The synthetic fixture\nincludes model weights, a tokenizer, and a dataset so non-code assets are\nvisible in the inventory.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\nmodel: risk-model@1.2 sha256=42d789bffbaa\ntokenizer: wordpiece-vocab@3 sha256=a6e5928544f0\ndataset: risk-fixture@2026-01 sha256=5cc590aa15e9\n```\n\nThe abbreviated digest is for display; preserve and compare the full\ndigest in a release record. The BOM does not contain the synthetic weights\nor dataset content.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover AI\ncomponent kinds, dependency links, duplicate and unresolved IDs, changed\ncontent, and malformed component metadata.\n\n## Use It\n\nGenerate the BOM from the build pipeline and bind it to the signed release\nmanifest. Preserve transitive dependencies, base-model and adapter links,\ntraining and evaluation data lineage, and license evidence. Reconcile\ndeclared content against shipped files and scan the inventory for newly\nvulnerable components when advisories arrive. Use a standard schema and\nversioned policy for organization-wide exchange.\n\n## Exercises\n\n1. Add an adapter and its base-model edge.\n2. Add a declared dependency and test a missing transitive component.\n3. Propose how to represent unknown license or supplier data without\n   silently treating it as approved.\n\n## What This Does Not Protect\n\nThe lab's compact inventory is not a complete SPDX/CycloneDX document.\nHashes establish byte identity, not supplier honesty, provenance, safety,\nlicense compliance, or completeness. The BOM can be forged unless it is\ngenerated and authenticated by a trusted release process.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Dependency and Plugin Provenance",
+      "url": "/learn/model-supply-chain/dependency-and-plugin-provenance",
+      "phase": "10",
+      "tags": [
+        "supply-chain",
+        "dependencies",
+        "plugins",
+        "least-privilege"
+      ],
+      "text": "# Dependency and Plugin Provenance\n\n## The Problem\n\nModel-serving systems load code from package indexes and plugin registries.\nA familiar package name can be confused with a lookalike; a floating\nversion can resolve differently later; an approved plugin can request new\ncapabilities after an update. These are provenance and authority problems,\nnot merely dependency-install errors.\n\n## The Concept\n\nReview a lock as a graph: normalized package identity, exact version,\napproved source, content digest, and fully resolved transitive dependencies.\nName normalization avoids treating spelling variants as distinct package\nidentities. Plugin provenance additionally binds exact plugin name, source,\ndigest, and capability grants. The grant should be no broader than a\nreviewed policy and should be enforced by the host at each use.\n\nHashes help prevent substitution but do not establish that the reviewed\nsource is trustworthy. Package signatures, publisher identity, build\nprovenance, and reproducible builds complement pins. Plugin sandboxing and\nauthorization are still required even for a correctly pinned plugin.\n\n## Build It\n\nThe offline `review` function checks package exactness, normalized-name\napproval, source allowlists, SHA-256 shape, and that every transitive edge\nresolves. It then checks plugin origin, digest, duplicate identity, and\ncapability subset. It makes no network requests and installs nothing.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\napproved fixture: PASS\nexpanded plugin grant: reporter: capabilities exceed reviewed grant\n```\n\nThe fixed package and plugin pass policy. The same pinned plugin requesting\nnetwork access fails because the reviewed grant allows only report reads.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover\ncanonicalized names, lookalikes, floating versions, unexpected origins,\ninvalid digests, missing transitive pins, and plugin capability expansion.\n\n## Use It\n\nUse a lock generated by the production package manager, verify hashes\nagainst trusted metadata, and pin the index or registry identity. Review\nthe entire transitive graph and publisher provenance. For plugins, declare\ncapabilities separately from package dependencies and enforce least\nprivilege in a process or container boundary. Require review when a source,\ndigest, version, or capability changes; monitor advisories and preserve\nrollback artifacts.\n\n## Exercises\n\n1. Add a transitive package and reject it until its source and digest are\n   pinned.\n2. Change a plugin digest without changing its requested capability set.\n3. Sketch how registry signing and a reproducible build would strengthen\n   this source allowlist.\n\n## What This Does Not Protect\n\nThe policy uses synthetic registry URLs and trusts its own allowlists.\nAn approved dependency can still be compromised, vulnerable, malicious, or\nincorrectly built. Capability metadata is only descriptive until a runtime\nenforces it.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Training Pipeline Integrity",
+      "url": "/learn/model-supply-chain/training-pipeline-integrity",
+      "phase": "10",
+      "tags": [
+        "supply-chain",
+        "training",
+        "provenance",
+        "reproducibility"
+      ],
+      "text": "# Training Pipeline Integrity\n\n## The Problem\n\nA trustworthy model release depends on more than a signed final file. Data,\npreprocessing, training code, configuration, and packaging can each change\nthe result. Without linked provenance, a release team may not know which\ninputs produced a model or whether an unreviewed recipe was substituted.\n\n## The Concept\n\nRepresent the build as ordered receipts. Each receipt names a stage, hashes\nits input and output, binds the approved configuration, and references the\nprevious receipt. The final output digest then traces back through\n`package ← train ← transform ← ingest ← source snapshot`. Reordering,\nomitting, or editing a receipt breaks the expected chain.\n\nThis lab uses canonical JSON and SHA-256 for deterministic tamper evidence.\nAn unkeyed hash chain is **not authenticated**: an attacker able to rewrite\nall receipts can recompute it. Anchor or sign the final provenance with a\ntrusted builder identity (lesson 02), isolate build workers, and bind\nsource-control and artifact identities in production.\n\n## Build It\n\n`seal_stage` computes one receipt digest over the stage fields. `verify_chain`\nrequires the exact stage order, expected source and configuration digests,\nmatching inter-stage inputs, and a valid previous-receipt link. It returns\nthe packaged model digest only when every link verifies.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\npipeline result: 7595875ff337\naltered receipt: stage package: receipt mismatch\n```\n\nThe returned digest is abbreviated for display. Changing the package\nreceipt without recomputing its chain causes verification to stop.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests check the full\nchain, altered and reordered receipts, unapproved configuration, changed\nsource data, and missing stages.\n\n## Use It\n\nEmit provenance from the builder rather than accepting a submitter's\nself-description. Include source revision, clean build environment,\ndataset and preprocessing digests, training code and config, dependency\ninventory, evaluator identity, and output artifact. Authenticate the\nfinal statement, protect builder credentials, and retain enough evidence\nfor an independent rebuild or incident investigation. Separate training\nand publication permissions.\n\n## Exercises\n\n1. Add a validation stage before packaging and make it mandatory.\n2. Bind a source revision and AI-BOM digest into the final signed statement.\n3. Explain why deterministic hashes alone do not prove who ran the build.\n\n## What This Does Not Protect\n\nThe fixtures are synthetic and the chain is unauthenticated. A correctly\nlinked pipeline can still train poisoned data, use compromised code, or\nproduce a low-quality model. Provenance supports attribution and\nreproducibility; it is not itself a quality or privacy guarantee.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Model Hub Trust and Pinning",
+      "url": "/learn/model-supply-chain/model-hub-trust-and-pinning",
+      "phase": "10",
+      "tags": [
+        "supply-chain",
+        "model-hub",
+        "pinning",
+        "artifact-integrity"
+      ],
+      "text": "# Model Hub Trust and Pinning\n\n## The Problem\n\nModel registries often present convenient names and branches such as\n`latest` or `main`. Those references can move, and a mutable download may\nmix configuration from one revision with weights from another. A model\ncard and download count are useful context, not cryptographic integrity\nevidence.\n\n## The Concept\n\nResolve a repository to an immutable commit identifier, then pin the\nexpected set of files and each file's digest. Verify both the snapshot\nidentity and the actual downloaded bytes. An exact file-set comparison\ndetects additions and omissions as well as altered content. Validate\npaths before writing any snapshot to disk to prevent traversal outside\nthe chosen directory.\n\nTrust has several independent dimensions: artifact identity, publisher,\nbuild provenance, license, security of serialization, model behavior,\nand suitability for the task. This lab verifies only repo/revision syntax,\nfile names, and hashes; it never contacts a hub.\n\n## Build It\n\n`verify_snapshot` requires an `owner/name`, a full 40-character lowercase\ncommit ID, matching expected and actual path sets, relative safe paths,\n64-character SHA-256 pins, and byte-for-byte matches. A full commit ID is\nmore stable than a branch, but still needs to come from a trusted release\nrecord.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\nverified 2 pinned files from course/model-fixture@0123456789ab\nmutable reference: revision must be a full immutable commit ID\n```\n\nThe fixture uses synthetic config and tensor bytes. The abbreviated\nrevision is only for display; the verifier receives the entire commit ID.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests reject\nmutable refs, file additions or omissions, digest mismatches, unsafe paths,\nmalformed hashes, and incomplete repository identities.\n\n## Use It\n\nReview publisher identity, model card, license, training provenance, and\nserialization before downloading or loading. Resolve immutable revisions\nand record expected file hashes from a separate trusted channel. Fetch in\na staging directory, verify before use, and load only through the controls\nin lesson 01. Preserve the verified manifest with your AI-BOM and signed\nrelease. Revalidate when registry content, dependencies, or trust policy\nchanges.\n\n## Exercises\n\n1. Add nested files and test normalized path collisions.\n2. Build a policy that allows multiple approved repository owners but\n   continues to require exact revision and file pins.\n3. Distinguish a valid signature from a trustworthy model publisher.\n\n## What This Does Not Protect\n\nThe synthetic pin does not prove the registry author is trusted, the\nlicense is compatible, the weights are safe, or the model is free of\nbackdoors. Commit hashes establish immutable object identity, not the\nhonesty of the code or training process.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Artifact Malware Triage",
+      "url": "/learn/model-supply-chain/artifact-malware-triage",
+      "phase": "10",
+      "tags": [
+        "supply-chain",
+        "artifact-triage",
+        "static-analysis",
+        "quarantine"
+      ],
+      "text": "# Artifact Malware Triage\n\n## The Problem\n\nAn unfamiliar model bundle can contain executable files, unsafe serialized\nobjects, malformed headers, or archive paths that escape an extraction\ndirectory. A filename or registry label is not a file-type guarantee.\nOpening the artifact with a model loader or extracting an archive just to\ninspect it can turn triage into execution.\n\n## The Concept\n\nTriage is a safe decision process, not proof of benignness:\n\n1. Keep the original read-only and limit input size.\n2. Compare basic file signatures and declared suffixes.\n3. Reject or isolate executable serialization such as pickle; never load\n   untrusted bytes to inspect them.\n4. Inspect archive metadata for absolute or parent-traversal paths before\n   extraction.\n5. Hold suspicious or malformed files for isolated specialist review.\n\nThe lab recognizes a few executable magic values, flags legacy pickle-like\nextensions, bounds file size, parses only a tiny Safetensors-style JSON\nheader, and checks supplied archive member names. It does not unpack\narchives, invoke system tools, execute artifacts, or infer malware from\nentropy. `REVIEW` means no issue was found by these limited checks; it is\nnot an allow verdict.\n\n## Build It\n\n`triage` takes bytes and metadata as values. It reports findings without\nwriting files. Archive member names are passed from a trusted parser in a\nreal integration; the synthetic lab supplies fixed names. A production\nscanner should run with resource limits and a parser appropriate to each\nformat, and should preserve chain of custody.\n\n## Hands-On Lab\n\nFrom this lesson directory, run `python3 code/main.py`.\n\n```text\nweights.safetensors: REVIEW no static findings\nlegacy.pkl: HOLD executable serialization format: do not load; statically inspect or reject\nbundle.zip: HOLD unsafe archive member path: ../outside\nimage.dat: HOLD unexpected ELF executable content\nNo files are extracted, deserialized, or executed.\n```\n\nThe first sample has no issue under this small parser, so it remains for\nreview rather than being auto-approved. The others are held for an explicit\nreason.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover a\nminimal valid header, malformed headers, unsafe serialization extensions,\nexecutable magic, size bounds, archive traversal, and invalid caller input.\n\n## Use It\n\nAcquire samples through an authorized, auditable channel and preserve\noriginal hashes and source metadata. Scan in a disposable environment\nwithout credentials or network access. Never execute, import, deserialize,\nor preview active content on a workstation. Record tool versions and\nfindings, escalate high-risk files to a dedicated malware-analysis process,\nand avoid sharing sensitive artifacts in public scanners.\n\n## Exercises\n\n1. Add tests for absolute paths, backslash traversal, and archive symlink\n   metadata without extracting anything.\n2. Bind triage findings and tool version to the artifact digest.\n3. Write a quarantine decision matrix that distinguishes hold, review, and\n   explicitly approved formats.\n\n## What This Does Not Protect\n\nMagic-byte checks are incomplete and easy to evade. A valid header does\nnot mean safe tensors, metadata, or parser behavior. This lab does not\ndetect malware, model backdoors, malicious weight behavior, or every\narchive trick. Clean triage output is not permission to load an\nuntrusted artifact.\n"
     },
     {
       "kind": "lesson",

@@ -1346,6 +1346,114 @@
       ]
     },
     {
+      "path": "phases/08-adversarial-ml/02-pgd-and-robustness-curves",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/08-adversarial-ml/01-fgsm-from-scratch"],
+      "tags": ["adversarial-ML", "PGD", "robustness-curves", "L-infinity"],
+      "objectives": [
+        "Implement projected gradient steps inside an L-infinity threat set",
+        "Measure accuracy across attack budgets",
+        "Explain why linear models limit the value of iterative attacks"
+      ],
+      "exercises": [
+        "Add random starts and attack restarts",
+        "Sweep step size and iteration count",
+        "Compare iterative attacks on a nonlinear model"
+      ]
+    },
+    {
+      "path": "phases/08-adversarial-ml/03-adversarial-training",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/08-adversarial-ml/02-pgd-and-robustness-curves"],
+      "tags": ["adversarial-ML", "adversarial-training", "robust-optimization"],
+      "objectives": [
+        "Approximate a min-max training objective with iterative attacks",
+        "Compare standard and adversarially trained models",
+        "Measure clean utility and robust accuracy separately"
+      ],
+      "exercises": [
+        "Compare training and evaluation budgets",
+        "Vary inner attack strength",
+        "Inspect robust and clean accuracy tradeoffs"
+      ]
+    },
+    {
+      "path": "phases/08-adversarial-ml/04-black-box-transfer-attacks",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/08-adversarial-ml/01-fgsm-from-scratch"],
+      "tags": ["adversarial-ML", "black-box", "transferability", "query-budget"],
+      "objectives": [
+        "Model a label-only prediction oracle with a finite query budget",
+        "Fit a surrogate from oracle responses",
+        "Evaluate transfer without target gradients"
+      ],
+      "exercises": [
+        "Measure held-out surrogate agreement",
+        "Vary query budget and query distribution",
+        "Compare label-only and score-returning interfaces"
+      ]
+    },
+    {
+      "path": "phases/08-adversarial-ml/05-evasion-in-text-and-tabular-systems",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/08-adversarial-ml/01-fgsm-from-scratch"],
+      "tags": ["adversarial-ML", "evasion", "unicode", "feature-provenance"],
+      "objectives": [
+        "Canonicalize text before security-sensitive token matching",
+        "Validate exact tabular schemas and cross-field constraints",
+        "Distinguish feasible feature changes from trusted feature provenance"
+      ],
+      "exercises": [
+        "Add Unicode and locale-specific benign controls",
+        "Introduce a server-sourced feature",
+        "Test numeric boundaries and non-finite values"
+      ]
+    },
+    {
+      "path": "phases/08-adversarial-ml/06-certified-and-approximate-robustness",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/08-adversarial-ml/02-pgd-and-robustness-curves"],
+      "tags": ["adversarial-ML", "certification", "robustness", "dual-norm"],
+      "objectives": [
+        "Derive an L-infinity margin certificate for a binary linear classifier",
+        "Estimate robustness by deterministic random sampling",
+        "Separate empirical results from sound guarantees"
+      ],
+      "exercises": [
+        "Derive the L2 dual-norm certificate",
+        "Compare certificate radius with empirical samples",
+        "Explain why a failed sufficient condition is inconclusive"
+      ]
+    },
+    {
+      "path": "phases/08-adversarial-ml/07-robustness-regressions-in-ci",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/08-adversarial-ml/06-certified-and-approximate-robustness"],
+      "tags": ["adversarial-ML", "CI", "regression-testing", "robustness"],
+      "objectives": [
+        "Build a versioned deterministic robustness regression suite",
+        "Report clean and perturbed metrics by family",
+        "Fail closed on regressions and missing required cases"
+      ],
+      "exercises": [
+        "Add cases and minimum sample-count checks",
+        "Serialize provenance-rich test reports",
+        "Gate benign false-positive rates alongside attack metrics"
+      ]
+    },
+    {
       "path": "phases/09-privacy-and-data-leakage/01-pii-redaction",
       "type": "Build",
       "timeMinutes": 60,
@@ -1372,6 +1480,66 @@
       ]
     },
     {
+      "path": "phases/09-privacy-and-data-leakage/02-membership-inference",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": ["Python"],
+      "prerequisites": ["phases/09-privacy-and-data-leakage/01-pii-redaction"],
+      "tags": ["privacy", "membership-inference", "confidence"],
+      "objectives": ["Measure TPR, FPR, and membership advantage", "Interpret precision under different base rates", "Separate measured exposure from formal guarantees"],
+      "exercises": ["Calculate precision at different prevalences", "Compare fixed thresholds", "Design participant-disjoint cohorts"]
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/03-training-data-extraction",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": ["Python"],
+      "prerequisites": ["phases/09-privacy-and-data-leakage/02-membership-inference"],
+      "tags": ["privacy", "memorization", "canaries", "provenance"],
+      "objectives": ["Distinguish extraction from membership inference", "Scan fixed synthetic output for exact canaries", "Investigate source attribution with held-out controls"],
+      "exercises": ["Measure two reproduction denominators", "Diagnose a held-out match", "Design an attribution checklist"]
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/04-differential-privacy-basics",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/09-privacy-and-data-leakage/02-membership-inference"],
+      "tags": ["privacy", "differential-privacy", "randomized-response", "budget"],
+      "objectives": ["Specify adjacency and derive epsilon", "Implement binary randomized response", "Apply basic composition and estimate prevalence"],
+      "exercises": ["Derive epsilon for a new coin", "Compare estimation error by cohort size", "Explain fresh releases versus post-processing"]
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/05-prompt-and-trace-data-retention",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/09-privacy-and-data-leakage/01-pii-redaction"],
+      "tags": ["privacy", "retention", "tracing", "deletion"],
+      "objectives": ["Minimize retained traces using an allowlist", "Distinguish expiry from physical purge", "Test scoped deletion and stale replay boundaries"],
+      "exercises": ["Exercise the exact TTL boundary", "Design restore reconciliation", "Identify metrics that need no raw prompts"]
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/06-tenant-and-cache-isolation",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/05-rag-security/04-tenant-isolation-for-vector-indexes", "phases/09-privacy-and-data-leakage/05-prompt-and-trace-data-retention"],
+      "tags": ["privacy", "cache", "tenant-isolation", "revocation"],
+      "objectives": ["Scope response cache keys to trusted context", "Authorize warm hits with current policy", "Distinguish key invalidation from eviction"],
+      "exercises": ["Add a policy-version dependency", "Test denial after source removal", "Design a dependency deletion index"]
+    },
+    {
+      "path": "phases/09-privacy-and-data-leakage/07-privacy-threat-modeling",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app", "phases/09-privacy-and-data-leakage/06-tenant-and-cache-isolation"],
+      "tags": ["privacy", "threat-modeling", "data-flows", "evidence"],
+      "objectives": ["Inventory privacy-relevant data flows by purpose", "Review scope, retention, evidence, and ownership", "Detect missing required flows and unapproved destinations"],
+      "exercises": ["Trace a prompt lifecycle", "Review a proposed training-use flow", "Bind evidence to policy and artifact versions"]
+    },
+    {
       "path": "phases/10-model-supply-chain/01-safe-model-loading",
       "type": "Build",
       "timeMinutes": 90,
@@ -1396,6 +1564,66 @@
         "Inspect a memo-indirection payload",
         "Compare safetensors and pickle"
       ]
+    },
+    {
+      "path": "phases/10-model-supply-chain/02-model-signing-and-verification",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": ["Python"],
+      "prerequisites": ["phases/10-model-supply-chain/01-safe-model-loading", "phases/02-security-foundations/01-integrity-hashes-and-hmac"],
+      "tags": ["supply-chain", "model-signing", "integrity", "HMAC"],
+      "objectives": ["Bind artifact identity and digest into authenticated metadata", "Verify signed statements against trusted key IDs", "Distinguish shared-key MACs from asymmetric signatures"],
+      "exercises": ["Add key rotation and revocation", "Bind related artifacts into a release statement", "Explain the limits of shared verification keys"]
+    },
+    {
+      "path": "phases/10-model-supply-chain/03-ai-bill-of-materials",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/10-model-supply-chain/02-model-signing-and-verification"],
+      "tags": ["supply-chain", "AI-BOM", "SBOM", "provenance"],
+      "objectives": ["Inventory model, tokenizer, data, and dependency components", "Bind components to exact content digests", "Validate component references and produce a release inventory"],
+      "exercises": ["Add base-model and adapter links", "Reject unresolved transitive components", "Represent unknown supplier and license states explicitly"]
+    },
+    {
+      "path": "phases/10-model-supply-chain/04-dependency-and-plugin-provenance",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/10-model-supply-chain/03-ai-bill-of-materials"],
+      "tags": ["supply-chain", "dependencies", "plugins", "least-privilege"],
+      "objectives": ["Review exact dependency versions, origins, hashes, and transitive edges", "Normalize package identity to detect collisions", "Constrain plugin capabilities to reviewed grants"],
+      "exercises": ["Pin a new transitive dependency", "Test changed source and content digests", "Design runtime enforcement for plugin grants"]
+    },
+    {
+      "path": "phases/10-model-supply-chain/05-training-pipeline-integrity",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/10-model-supply-chain/02-model-signing-and-verification", "phases/10-model-supply-chain/03-ai-bill-of-materials"],
+      "tags": ["supply-chain", "training", "provenance", "reproducibility"],
+      "objectives": ["Link ordered training stages with content digests", "Verify source, configuration, and output continuity", "Explain authentication limits of an unkeyed hash chain"],
+      "exercises": ["Add a required model-validation stage", "Bind the AI-BOM and source revision", "Authenticate the final build receipt"]
+    },
+    {
+      "path": "phases/10-model-supply-chain/06-model-hub-trust-and-pinning",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": ["Python"],
+      "prerequisites": ["phases/10-model-supply-chain/01-safe-model-loading", "phases/10-model-supply-chain/02-model-signing-and-verification"],
+      "tags": ["supply-chain", "model-hub", "pinning", "artifact-integrity"],
+      "objectives": ["Resolve mutable references to immutable model revisions", "Verify a complete pinned file inventory", "Validate paths and hashes before model loading"],
+      "exercises": ["Add nested snapshot paths and collision tests", "Model multiple trusted owners", "Separate snapshot integrity from publisher trust"]
+    },
+    {
+      "path": "phases/10-model-supply-chain/07-artifact-malware-triage",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/10-model-supply-chain/01-safe-model-loading", "phases/10-model-supply-chain/06-model-hub-trust-and-pinning"],
+      "tags": ["supply-chain", "artifact-triage", "static-analysis", "quarantine"],
+      "objectives": ["Triage bounded artifact bytes and metadata without execution", "Reject unsafe serialization and suspicious archive paths", "Distinguish limited static findings from a malware verdict"],
+      "exercises": ["Test absolute paths and symlink metadata", "Bind findings to tool version and artifact digest", "Design hold, review, and approval dispositions"]
     },
     {
       "path": "phases/11-red-teaming-and-evals/01-attack-success-rate-harness",

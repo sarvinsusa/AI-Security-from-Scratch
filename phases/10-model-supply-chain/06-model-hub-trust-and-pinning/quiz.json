@@ -1,0 +1,8 @@
+[
+  {"question":"Why avoid mutable hub references such as main?","options":["They may resolve to different bytes over time","They are always encrypted","They guarantee provenance"],"answer":0},
+  {"question":"What does an immutable commit pin provide?","options":["A stable revision identifier","Proof of publisher honesty","Proof of model safety"],"answer":0},
+  {"question":"Why verify the exact file set?","options":["To detect unexpected additions and missing files","To infer model accuracy","To avoid hashing"],"answer":0},
+  {"question":"When should the snapshot be verified?","options":["Before use and before loading","After deployment only","Only when the model fails"],"answer":0},
+  {"question":"What should be considered beyond hashes?","options":["Publisher, provenance, license, serialization, and behavior","Only download count","Only branch name"],"answer":0},
+  {"question":"Does pinning a commit guarantee safe weights?","options":["Yes","No"],"answer":1}
+]

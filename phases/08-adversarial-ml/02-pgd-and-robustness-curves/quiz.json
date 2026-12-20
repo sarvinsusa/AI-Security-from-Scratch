@@ -1,0 +1,38 @@
+[
+  {
+    "question": "What does PGD projection enforce in this lesson?",
+    "options": ["The candidate remains within the L-infinity budget around the original input", "The model weights remain constant", "The loss is always zero", "The label changes after each step"],
+    "answer": 0,
+    "explanation": "Projection clips each updated feature back into the original input's epsilon box."
+  },
+  {
+    "question": "How does the default PGD step size relate to epsilon and steps?",
+    "options": ["epsilon times steps", "epsilon divided by the number of steps", "Always one", "It is randomly selected"],
+    "answer": 1,
+    "explanation": "The lab uses alpha = epsilon / steps unless a step size is explicitly supplied."
+  },
+  {
+    "question": "Why can PGD resemble FGSM on the lesson's linear model?",
+    "options": ["The loss-gradient sign is constant for a fixed label", "Projection removes every gradient", "The model has no input features", "FGSM is iterative by definition"],
+    "answer": 0,
+    "explanation": "A fixed linear classifier produces a fixed gradient direction for that example and label."
+  },
+  {
+    "question": "What does a robustness curve show?",
+    "options": ["Accuracy under a stated attack at several perturbation budgets", "Training accuracy only", "The model's source code size", "A certificate for every input"],
+    "answer": 0,
+    "explanation": "The curve reports measured accuracy at a sequence of epsilon values."
+  },
+  {
+    "question": "Which details should accompany a robustness measurement?",
+    "options": ["Norm, budget, attack steps and initialization", "Only the model name", "Only clean accuracy", "Only the best-looking epsilon"],
+    "answer": 0,
+    "explanation": "Attack settings and threat-model details are necessary to interpret and reproduce results."
+  },
+  {
+    "question": "Does a finite PGD curve certify every allowed perturbation?",
+    "options": ["Yes", "No"],
+    "answer": 1,
+    "explanation": "It measures selected examples and attack runs; it is not a formal certificate."
+  }
+]
