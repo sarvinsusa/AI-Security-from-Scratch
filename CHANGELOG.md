@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Complete Phase 15 with sandbox profiles, egress controls, accelerator
+  placement, cloud workload federation, connector admission, tested
+  recovery objectives, and artifact-bound deployment policy.
+- Complete Phase 14 with API boundary modeling, delegated agent identity,
+  per-resource authorization, short-lived workload credentials, callback
+  verification, and layered work budgets.
+- Complete Phase 13 with deployment inventories, NIST AI RMF profiles,
+  EU AI Act evidence mapping, security cases, model-card change control,
+  vendor review, and scoped, expiring policy exceptions.
 - Complete Phase 12 with expanded guardrail traces, bounded auditing,
   agent-effect detection, usage and cost baselines, evidence-bound review,
   privacy-conscious telemetry, and alert ownership.

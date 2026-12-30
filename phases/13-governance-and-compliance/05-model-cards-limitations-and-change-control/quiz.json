@@ -1,0 +1,8 @@
+[
+  {"question":"Can tool policy change behavior without changing weights?","options":["Yes","No"],"answer":0},
+  {"question":"What must identify a changed candidate in the lab?","options":["The same release ID","A distinct release ID"],"answer":1},
+  {"question":"What should a limitation tell a reader?","options":["Where evidence or performance does not support use","Only the release date"],"answer":0},
+  {"question":"Does review ready mean approved for rollout?","options":["Yes","No"],"answer":1},
+  {"question":"What must match the model card in production?","options":["The configuration actually served","Only the repository name"],"answer":0},
+  {"question":"What can stop an unsupported use when policy requires it?","options":["A card alone","An independent runtime control"],"answer":1}
+]

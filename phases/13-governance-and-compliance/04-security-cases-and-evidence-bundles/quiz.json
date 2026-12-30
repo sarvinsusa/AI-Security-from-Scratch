@@ -1,0 +1,8 @@
+[
+  {"question":"What explains why evidence supports a claim?","options":["The argument","The artifact name"],"answer":0},
+  {"question":"Should evidence for an older release close the new claim automatically?","options":["Yes","No"],"answer":1},
+  {"question":"What does a matching digest check against a trusted manifest?","options":["Byte consistency","Undiscovered threat coverage"],"answer":0},
+  {"question":"What establishes that a denial test did not result from blanket rejection?","options":["Another filename","A permitted control"],"answer":1},
+  {"question":"What is a defeater?","options":["A finding or condition that undermines the claim","The document's title"],"answer":0},
+  {"question":"Does consistency prove the test actually ran?","options":["Yes","No"],"answer":1}
+]

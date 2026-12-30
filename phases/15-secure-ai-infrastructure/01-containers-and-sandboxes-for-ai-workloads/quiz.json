@@ -1,0 +1,8 @@
+[
+  {"question":"What usually remains shared by regular containers?","options":["The host kernel","Each process ID namespace","Every root filesystem"],"answer":0},
+  {"question":"Does a positive UID cancel privileged mode?","options":["Yes","No"],"answer":1},
+  {"question":"What controls memory accounting and limits on Linux?","options":["Package signatures","DNS","Cgroups"],"answer":2},
+  {"question":"Does a read-only root make every mount read-only?","options":["No, mounts have their own settings","Yes"],"answer":0},
+  {"question":"Which specification should admission check?","options":["Only the image tag","The effective workload including injected settings","Only the startup log"],"answer":1},
+  {"question":"What does the lab prove when it returns no gaps?","options":["That no code can access the host kernel","That runtime limits were enforced","That the declared fixture satisfies the local profile"],"answer":2}
+]

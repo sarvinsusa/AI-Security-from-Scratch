@@ -1,0 +1,8 @@
+[
+  {"question":"Which controls Kubernetes API operations?","options":["Kubernetes RBAC","Storage encryption","A cloud bucket prefix"],"answer":0},
+  {"question":"Should identical service-account names across clusters share a binding automatically?","options":["Yes","No"],"answer":1},
+  {"question":"What grants an action on cloud storage after exchange?","options":["The pod label","The service-account name by itself","The cloud permissions policy"],"answer":2},
+  {"question":"What must supply the cluster identity in this lab?","options":["Verified issuer context","An unverified request field"],"answer":0},
+  {"question":"Does an exact binding imply write access?","options":["Yes","No, the action and resource still need a grant"],"answer":1},
+  {"question":"Who should be considered when reviewing role access?","options":["Only users reading logs","Only the DNS operator","Actors who can launch workloads under the identity"],"answer":2}
+]

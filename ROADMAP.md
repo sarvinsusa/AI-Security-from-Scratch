@@ -121,30 +121,30 @@ code, passing tests, a quiz, and a reusable output artifact.
 - ✅ 07 Alerting, triage, and response ownership
 
 ## Phase 13 · Governance & Compliance
-- ⬜ 01 AI system inventory and risk tiers
-- ⬜ 02 NIST AI RMF in engineering workflows
-- ⬜ 03 EU AI Act control mapping
-- ⬜ 04 Security cases and evidence bundles
-- ⬜ 05 Model cards, limitations, and change control
-- ⬜ 06 Vendor and third-party model review
-- ⬜ 07 Policy exceptions and compensating controls
+- ✅ 01 AI system inventory and risk tiers
+- ✅ 02 NIST AI RMF in engineering workflows
+- ✅ 03 EU AI Act control mapping
+- ✅ 04 Security cases and evidence bundles
+- ✅ 05 Model cards, limitations, and change control
+- ✅ 06 Vendor and third-party model review
+- ✅ 07 Policy exceptions and compensating controls
 
 ## Phase 14 · Identity, APIs & Service Security
-- ⬜ 01 Threat modeling AI API boundaries
-- ⬜ 02 OAuth and delegated identity for agents
-- ⬜ 03 Per-resource authorization at retrieval and tool time
-- ⬜ 04 Workload identity and short-lived credentials
-- ⬜ 05 Webhook, MCP, and callback verification
-- ⬜ 06 Abuse prevention and request budgets
+- ✅ 01 Threat modeling AI API boundaries
+- ✅ 02 OAuth and delegated identity for agents
+- ✅ 03 Per-resource authorization at retrieval and tool time
+- ✅ 04 Workload identity and short-lived credentials
+- ✅ 05 Webhook, MCP, and callback verification
+- ✅ 06 Abuse prevention and request budgets
 
 ## Phase 15 · Secure AI Infrastructure
-- ⬜ 01 Containers and sandboxes for AI workloads
-- ⬜ 02 Network egress and domain controls
-- ⬜ 03 GPU serving isolation and multi-tenancy
-- ⬜ 04 Kubernetes and cloud IAM boundaries
-- ⬜ 05 Safe plugin and connector installation
-- ⬜ 06 Backup, recovery, and model rollback
-- ⬜ 07 Supply-chain policies for build and deployment
+- ✅ 01 Containers and sandboxes for AI workloads
+- ✅ 02 Network egress and domain controls
+- ✅ 03 GPU serving isolation and multi-tenancy
+- ✅ 04 Kubernetes and cloud IAM boundaries
+- ✅ 05 Safe plugin and connector installation
+- ✅ 06 Backup, recovery, and model rollback
+- ✅ 07 Supply-chain policies for build and deployment
 
 ## Phase 16 · Detection Engineering
 - ✅ 01 Detect suspicious AI tool traces

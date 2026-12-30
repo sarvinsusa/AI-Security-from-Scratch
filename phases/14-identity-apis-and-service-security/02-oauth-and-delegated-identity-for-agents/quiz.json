@@ -1,0 +1,8 @@
+[
+  {"question":"What does the actor describe?","options":["The service acting on the subject's behalf","The target document","The requested audience"],"answer":0},
+  {"question":"Can the reports grant be reused at billing because both expose read?","options":["Yes","No, the audience differs"],"answer":1},
+  {"question":"When is a grant with expires_at=60 expired?","options":["Only after tick 60","Never if the scope is valid","At tick 60 and later"],"answer":2},
+  {"question":"What supplies trusted claims to this lab?","options":["A hypothetical verified-token adapter","The agent's prompt","An unsigned JSON body"],"answer":0},
+  {"question":"Does a read scope automatically grant access to every report?","options":["Yes","No, evaluate object policy separately"],"answer":1},
+  {"question":"What should an audit avoid recording?","options":["The allow or deny decision","A correlation ID","The raw bearer credential"],"answer":2}
+]

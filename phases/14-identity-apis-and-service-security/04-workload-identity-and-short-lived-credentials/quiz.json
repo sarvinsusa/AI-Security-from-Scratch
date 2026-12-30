@@ -1,0 +1,8 @@
+[
+  {"question":"What does a workload identity identify?","options":["A deployed service principal","An arbitrary prompt author","A resource ID"],"answer":0},
+  {"question":"Is a deactivated workload allowed with an unexpired ticket in this lab?","options":["Yes","No, active state is checked independently"],"answer":1},
+  {"question":"Which condition represents valid use time?","options":["now <= expires_at","issued_at < now <= expires_at","issued_at <= now < expires_at"],"answer":2},
+  {"question":"What constrains the full credential lifetime?","options":["A limit on expires_at minus issued_at","The current minute alone","A successful cache lookup"],"answer":0},
+  {"question":"Does a short TTL make bearer credentials nontransferable?","options":["Yes","No"],"answer":1},
+  {"question":"What can a stale active-workload registry delay?","options":["Model output formatting","Audience comparison","Enforcement of deactivation"],"answer":2}
+]

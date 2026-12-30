@@ -1,0 +1,8 @@
+[
+  {"question":"When should the retriever apply the access filter?","options":["Before ranking or model context assembly","After the model answers","Only when editing"],"answer":0},
+  {"question":"How is a report identified in a tenant-scoped namespace?","options":["Its display name","The tenant and canonical ID together","Its similarity score"],"answer":1},
+  {"question":"What if the editor grant is removed after retrieval?","options":["The prior read authorizes the edit","The model may extend the grant","Current edit authorization denies it"],"answer":2},
+  {"question":"What should a missing record do?","options":["Deny edits","Inherit another tenant's policy","Approve for a previously allowed reader"],"answer":0},
+  {"question":"Which design limits stale write authorization?","options":["Check once when the model loads","Authorize with the mutation or bind it to checked versions","Cache all decisions indefinitely"],"answer":1},
+  {"question":"Who supplies the effective user and tenant?","options":["A tool argument predicted by the model","A retrieved document","Verified request context"],"answer":2}
+]

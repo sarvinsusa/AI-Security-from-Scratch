@@ -1983,6 +1983,206 @@
       "tags": ["alerting", "triage", "ownership", "escalation"],
       "objectives": ["Route signals to a named responder", "Deduplicate repeated signals without renewing the deadline", "Escalate overdue unacknowledged incidents"],
       "exercises": ["Track a separate mitigation deadline", "Model an ownership handoff", "Choose incident grouping boundaries"]
+    },
+    {
+      "path": "phases/13-governance-and-compliance/01-ai-system-inventory-and-risk-tiers",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": ["Python"],
+      "prerequisites": ["phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app"],
+      "tags": ["governance", "inventory", "risk-tiers"],
+      "objectives": ["Inventory deployed use cases with owners", "Apply non-compensating review tiers", "Distinguish internal routing from legal classification"],
+      "exercises": ["Compare deployments sharing one model", "Add an escalation signal", "Define review for a tier downgrade"]
+    },
+    {
+      "path": "phases/13-governance-and-compliance/02-nist-ai-rmf-in-engineering-workflows",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/13-governance-and-compliance/01-ai-system-inventory-and-risk-tiers"],
+      "tags": ["governance", "NIST", "AI-RMF", "evidence"],
+      "objectives": ["Map engineering evidence to four RMF functions", "Evaluate a local profile against a candidate release", "Reject stale and unapproved evidence"],
+      "exercises": ["Map rollback evidence", "Approve a context record", "Update a profile after a new finding"]
+    },
+    {
+      "path": "phases/13-governance-and-compliance/03-eu-ai-act-control-mapping",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/13-governance-and-compliance/01-ai-system-inventory-and-risk-tiers"],
+      "tags": ["governance", "EU-AI-Act", "applicability", "control-mapping"],
+      "objectives": ["Separate scope decisions from implementation evidence", "Track selected documentation and oversight topics", "Preserve unresolved applicability"],
+      "exercises": ["Model multiple evidence items", "Detect a changed applicability status", "Draft an independent scope review"]
+    },
+    {
+      "path": "phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/11-red-teaming-and-evals/07-reproducible-security-reports", "phases/13-governance-and-compliance/02-nist-ai-rmf-in-engineering-workflows"],
+      "tags": ["governance", "assurance", "evidence", "integrity"],
+      "objectives": ["Structure claims, arguments, and evidence", "Verify evidence against exact artifacts and digests", "Distinguish gaps from successful demonstrations"],
+      "exercises": ["Add a required logging claim", "Write a defeater", "Design a minimized evidence handoff"]
+    },
+    {
+      "path": "phases/13-governance-and-compliance/05-model-cards-limitations-and-change-control",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles"],
+      "tags": ["governance", "model-card", "release", "change-control"],
+      "objectives": ["Document intended use and evaluated limitations", "Detect behavior-relevant changes without changed weights", "Require candidate-bound evaluation before review"],
+      "exercises": ["Add prompt version to review scope", "Write a measurable limitation", "Distinguish reevaluation from a documentation correction"]
+    },
+    {
+      "path": "phases/13-governance-and-compliance/06-vendor-and-third-party-model-review",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/10-model-supply-chain/06-model-hub-trust-and-pinning", "phases/13-governance-and-compliance/01-ai-system-inventory-and-risk-tiers"],
+      "tags": ["governance", "supplier", "privacy", "third-party-models"],
+      "objectives": ["Review a scoped vendor offering rather than a supplier name", "Identify unknown or unapproved terms", "Plan reevaluation and exit"],
+      "exercises": ["Bind version to region", "Add evidence expiry", "Plan for withdrawal of an approved version"]
+    },
+    {
+      "path": "phases/13-governance-and-compliance/07-policy-exceptions-and-compensating-controls",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/12-guardrails-and-monitoring/05-human-review-queues-and-evidence", "phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles"],
+      "tags": ["governance", "exceptions", "compensating-controls", "expiry"],
+      "objectives": ["Scope an exception to one waivable requirement", "Enforce independent approval and exclusive expiry", "Require current compensating control evidence"],
+      "exercises": ["Revoke evidence before expiry", "Bind exception to policy version", "Define a rollback test"]
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries",
+      "type": "Build",
+      "timeMinutes": 65,
+      "languages": ["Python"],
+      "prerequisites": ["phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app"],
+      "tags": ["api-security", "trust-boundaries", "threat-modeling"],
+      "objectives": ["Map identity, data, and effects across service boundaries", "Find missing controls on directed request edges", "Distinguish declared controls from evidence"],
+      "exercises": ["Model a callback edge", "Test a combined tenant and effect boundary", "Separate byte limits from work limits"]
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/02-oauth-and-delegated-identity-for-agents",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"],
+      "tags": ["oauth", "delegation", "identity"],
+      "objectives": ["Distinguish subject, actor, and resource server", "Check audience, action scope, and expiration", "Separate token verification from object authorization"],
+      "exercises": ["Add a second audience with the same scope", "Separate action scope from object policy", "Document revocation behavior"]
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/03-per-resource-authorization-at-retrieval-and-tool-time",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/05-rag-security/04-tenant-isolation-for-vector-indexes", "phases/14-identity-apis-and-service-security/02-oauth-and-delegated-identity-for-agents"],
+      "tags": ["authorization", "retrieval", "tools", "tenant-isolation"],
+      "objectives": ["Filter retrieval candidates under read policy", "Resolve tools against canonical tenant-bound targets", "Recheck current edit policy after retrieval"],
+      "exercises": ["Test a reader who is not an editor", "Check same-ID tenant isolation", "Design a conditional mutation"]
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/04-workload-identity-and-short-lived-credentials",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": ["Python"],
+      "prerequisites": ["phases/14-identity-apis-and-service-security/02-oauth-and-delegated-identity-for-agents"],
+      "tags": ["workload-identity", "credentials", "least-privilege"],
+      "objectives": ["Separate workload identity from delegated user identity", "Distinguish lifetime and validity checks", "Test deactivation independently of expiration"],
+      "exercises": ["Separate staging and production audiences", "Define stale-registry handling", "Write a credential lifecycle runbook"]
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/05-webhook-mcp-and-callback-verification",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"],
+      "tags": ["webhooks", "mcp", "callbacks", "idempotency"],
+      "objectives": ["Separate authenticated delivery from application correlation", "Bind events to a pending operation's sender and channel", "Ensure repeat events cannot complete an operation twice"],
+      "exercises": ["Add a wrong-sender check", "Bind pending state to a tenant or session", "Analyze the completion and publication crash boundary"]
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/06-abuse-prevention-and-request-budgets",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": ["Python"],
+      "prerequisites": ["phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"],
+      "tags": ["abuse-prevention", "request-budgets", "cost-controls"],
+      "objectives": ["Distinguish rate, concurrency, and work budgets", "Share request budgets across child stages", "Reserve work without partial charges on denial"],
+      "exercises": ["Estimate work for two operation types", "Design idempotent settlement", "Distinguish exhaustion from rate limiting"]
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/01-containers-and-sandboxes-for-ai-workloads",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"],
+      "tags": ["containers", "sandboxing", "resource-limits"],
+      "objectives": ["Distinguish resource limits from authority boundaries", "Evaluate independent sandbox controls", "Separate admission evidence from runtime evidence"],
+      "exercises": ["Allow a scoped artifact volume", "Model bounded scratch", "Define runtime memory evidence"]
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/02-network-egress-and-domain-controls",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/15-secure-ai-infrastructure/01-containers-and-sandboxes-for-ai-workloads"],
+      "tags": ["egress", "dns", "network-policy", "tls"],
+      "objectives": ["Bind destination policy to the actual connection", "Validate all address candidates", "Separate reachability from TLS identity"],
+      "exercises": ["Add another allowed service", "Test IPv6 address policy", "Model redirect verification"]
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/03-gpu-serving-isolation-and-multi-tenancy",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/14-identity-apis-and-service-security/06-abuse-prevention-and-request-budgets", "phases/15-secure-ai-infrastructure/01-containers-and-sandboxes-for-ai-workloads"],
+      "tags": ["gpu", "tenant-isolation", "capacity", "placement"],
+      "objectives": ["Separate placement policy from memory availability", "Estimate inference memory beyond weights", "Distinguish tenant quota from device capacity"],
+      "exercises": ["Estimate KV memory", "Test exhausted tenant quota", "Design a device reassignment check"]
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/04-kubernetes-and-cloud-iam-boundaries",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/14-identity-apis-and-service-security/04-workload-identity-and-short-lived-credentials"],
+      "tags": ["kubernetes", "cloud-iam", "federation"],
+      "objectives": ["Separate RBAC, federation trust, and cloud permissions", "Bind exact workload identity and audience", "Limit exact cloud actions and resources"],
+      "exercises": ["Isolate staging identity", "Trace account impersonation authority", "Test separate Kubernetes and cloud grants"]
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/05-safe-plugin-and-connector-installation",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": ["Python"],
+      "prerequisites": ["phases/10-model-supply-chain/04-dependency-and-plugin-provenance"],
+      "tags": ["plugins", "connectors", "capabilities", "integrity"],
+      "objectives": ["Separate package authenticity, integrity, and permissions", "Bind approval to exact reviewed bytes", "Reject capability expansion"],
+      "exercises": ["Approve a second connector", "Model revocation", "Bind review to immutable loading"]
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/06-backup-recovery-and-model-rollback",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/13-governance-and-compliance/05-model-cards-limitations-and-change-control"],
+      "tags": ["backup", "rollback", "recovery", "rpo", "rto"],
+      "objectives": ["Distinguish recovery point and recovery time targets", "Bind restore evidence to a compatible candidate", "Require passing smoke checks"],
+      "exercises": ["Define an immutable rollback bundle", "Design a security smoke check", "Define drill timing boundaries"]
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/07-supply-chain-policies-for-build-and-deployment",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles", "phases/15-secure-ai-infrastructure/05-safe-plugin-and-connector-installation"],
+      "tags": ["supply-chain", "provenance", "deployment", "admission"],
+      "objectives": ["Distinguish provenance verification from deployment policy", "Bind evidence to the exact artifact and approved recipe", "Require independently scoped production approval"],
+      "exercises": ["Add scan expiry", "Model independent signers", "Evaluate a revoked rollback artifact"]
     }
   ]
 }

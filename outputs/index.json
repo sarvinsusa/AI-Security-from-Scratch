@@ -1,5 +1,5 @@
 {
-  "count": 90,
+  "count": 110,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -623,6 +623,146 @@
       "phase": "12",
       "lesson": "07-alerting-triage-and-response-ownership",
       "path": "phases/12-guardrails-and-monitoring/07-alerting-triage-and-response-ownership/outputs/skill-alert-ownership.md"
+    },
+    {
+      "name": "skill-ai-inventory-review",
+      "title": "Inventory AI Deployments",
+      "phase": "13",
+      "lesson": "01-ai-system-inventory-and-risk-tiers",
+      "path": "phases/13-governance-and-compliance/01-ai-system-inventory-and-risk-tiers/outputs/skill-ai-inventory-review.md"
+    },
+    {
+      "name": "skill-ai-rmf-engineering-profile",
+      "title": "Operationalize an AI RMF Profile",
+      "phase": "13",
+      "lesson": "02-nist-ai-rmf-in-engineering-workflows",
+      "path": "phases/13-governance-and-compliance/02-nist-ai-rmf-in-engineering-workflows/outputs/skill-ai-rmf-engineering-profile.md"
+    },
+    {
+      "name": "skill-eu-ai-act-evidence-mapping",
+      "title": "Track AI Act Evidence",
+      "phase": "13",
+      "lesson": "03-eu-ai-act-control-mapping",
+      "path": "phases/13-governance-and-compliance/03-eu-ai-act-control-mapping/outputs/skill-eu-ai-act-evidence-mapping.md"
+    },
+    {
+      "name": "skill-security-case-evidence",
+      "title": "Assemble a Security Case",
+      "phase": "13",
+      "lesson": "04-security-cases-and-evidence-bundles",
+      "path": "phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles/outputs/skill-security-case-evidence.md"
+    },
+    {
+      "name": "skill-model-card-change-review",
+      "title": "Review Model and Deployment Changes",
+      "phase": "13",
+      "lesson": "05-model-cards-limitations-and-change-control",
+      "path": "phases/13-governance-and-compliance/05-model-cards-limitations-and-change-control/outputs/skill-model-card-change-review.md"
+    },
+    {
+      "name": "skill-third-party-model-review",
+      "title": "Review Third-Party AI Offerings",
+      "phase": "13",
+      "lesson": "06-vendor-and-third-party-model-review",
+      "path": "phases/13-governance-and-compliance/06-vendor-and-third-party-model-review/outputs/skill-third-party-model-review.md"
+    },
+    {
+      "name": "skill-policy-exception-review",
+      "title": "Manage Expiring Policy Exceptions",
+      "phase": "13",
+      "lesson": "07-policy-exceptions-and-compensating-controls",
+      "path": "phases/13-governance-and-compliance/07-policy-exceptions-and-compensating-controls/outputs/skill-policy-exception-review.md"
+    },
+    {
+      "name": "skill-ai-api-boundary-review",
+      "title": "# Review AI API Boundaries",
+      "phase": "14",
+      "lesson": "01-threat-modeling-ai-api-boundaries",
+      "path": "phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries/outputs/skill-ai-api-boundary-review.md"
+    },
+    {
+      "name": "skill-agent-delegation-review",
+      "title": "# Review Delegated Agent Identity",
+      "phase": "14",
+      "lesson": "02-oauth-and-delegated-identity-for-agents",
+      "path": "phases/14-identity-apis-and-service-security/02-oauth-and-delegated-identity-for-agents/outputs/skill-agent-delegation-review.md"
+    },
+    {
+      "name": "skill-resource-authorization-review",
+      "title": "# Review Retrieval and Tool Authorization",
+      "phase": "14",
+      "lesson": "03-per-resource-authorization-at-retrieval-and-tool-time",
+      "path": "phases/14-identity-apis-and-service-security/03-per-resource-authorization-at-retrieval-and-tool-time/outputs/skill-resource-authorization-review.md"
+    },
+    {
+      "name": "skill-workload-identity-review",
+      "title": "# Review Workload Credential Boundaries",
+      "phase": "14",
+      "lesson": "04-workload-identity-and-short-lived-credentials",
+      "path": "phases/14-identity-apis-and-service-security/04-workload-identity-and-short-lived-credentials/outputs/skill-workload-identity-review.md"
+    },
+    {
+      "name": "skill-callback-verification-review",
+      "title": "# Review Inbound Callback Verification",
+      "phase": "14",
+      "lesson": "05-webhook-mcp-and-callback-verification",
+      "path": "phases/14-identity-apis-and-service-security/05-webhook-mcp-and-callback-verification/outputs/skill-callback-verification-review.md"
+    },
+    {
+      "name": "skill-request-budget-review",
+      "title": "# Review AI Request Budgets",
+      "phase": "14",
+      "lesson": "06-abuse-prevention-and-request-budgets",
+      "path": "phases/14-identity-apis-and-service-security/06-abuse-prevention-and-request-budgets/outputs/skill-request-budget-review.md"
+    },
+    {
+      "name": "skill-workload-sandbox-review",
+      "title": "# Review AI Workload Sandboxing",
+      "phase": "15",
+      "lesson": "01-containers-and-sandboxes-for-ai-workloads",
+      "path": "phases/15-secure-ai-infrastructure/01-containers-and-sandboxes-for-ai-workloads/outputs/skill-workload-sandbox-review.md"
+    },
+    {
+      "name": "skill-model-egress-review",
+      "title": "# Review Model Service Egress",
+      "phase": "15",
+      "lesson": "02-network-egress-and-domain-controls",
+      "path": "phases/15-secure-ai-infrastructure/02-network-egress-and-domain-controls/outputs/skill-model-egress-review.md"
+    },
+    {
+      "name": "skill-gpu-placement-review",
+      "title": "# Review Accelerator Placement",
+      "phase": "15",
+      "lesson": "03-gpu-serving-isolation-and-multi-tenancy",
+      "path": "phases/15-secure-ai-infrastructure/03-gpu-serving-isolation-and-multi-tenancy/outputs/skill-gpu-placement-review.md"
+    },
+    {
+      "name": "skill-workload-federation-review",
+      "title": "# Review Kubernetes Workload Federation",
+      "phase": "15",
+      "lesson": "04-kubernetes-and-cloud-iam-boundaries",
+      "path": "phases/15-secure-ai-infrastructure/04-kubernetes-and-cloud-iam-boundaries/outputs/skill-workload-federation-review.md"
+    },
+    {
+      "name": "skill-connector-install-review",
+      "title": "# Review Connector Installation",
+      "phase": "15",
+      "lesson": "05-safe-plugin-and-connector-installation",
+      "path": "phases/15-secure-ai-infrastructure/05-safe-plugin-and-connector-installation/outputs/skill-connector-install-review.md"
+    },
+    {
+      "name": "skill-model-recovery-review",
+      "title": "# Review Model Recovery Readiness",
+      "phase": "15",
+      "lesson": "06-backup-recovery-and-model-rollback",
+      "path": "phases/15-secure-ai-infrastructure/06-backup-recovery-and-model-rollback/outputs/skill-model-recovery-review.md"
+    },
+    {
+      "name": "skill-build-deployment-admission",
+      "title": "# Review Build and Deployment Evidence",
+      "phase": "15",
+      "lesson": "07-supply-chain-policies-for-build-and-deployment",
+      "path": "phases/15-secure-ai-infrastructure/07-supply-chain-policies-for-build-and-deployment/outputs/skill-build-deployment-admission.md"
     },
     {
       "name": "skill-ai-trace-detection",

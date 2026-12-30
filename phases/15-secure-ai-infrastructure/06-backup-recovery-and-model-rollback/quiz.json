@@ -1,0 +1,8 @@
+[
+  {"question":"Which objective limits acceptable data loss measured in time?","options":["RPO","RTO","Request timeout"],"answer":0},
+  {"question":"Does a fast restore compensate for an excessively old snapshot?","options":["Yes","No"],"answer":1},
+  {"question":"When should the recovery timer stop under the guide's example?","options":["When a restore job starts","When weights are downloaded","After integrity, serving, and traffic readiness checks"],"answer":2},
+  {"question":"What should a rollback bundle identify?","options":["Compatible serving code, model, tokenizer, and policy","Only the weights filename"],"answer":0},
+  {"question":"Do the toy thresholds allow exactly 15 and 30 minutes?","options":["No","Yes, assuming remaining checks pass"],"answer":1},
+  {"question":"What must be checked again at incident time?","options":["Only the bundle's display name","Only the historical reviewer's name","Current revocation and security policy"],"answer":2}
+]

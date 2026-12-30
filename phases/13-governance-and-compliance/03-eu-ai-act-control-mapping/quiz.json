@@ -1,0 +1,8 @@
+[
+  {"question":"What precedes accepting control evidence?","options":["Independent review of applicability","A passing demo alone"],"answer":0},
+  {"question":"What does an unresolved applicability row mean?","options":["Approved exclusion","A decision is still needed"],"answer":1},
+  {"question":"Which example concerns technical documentation?","options":["Article 11","Article 14"],"answer":0},
+  {"question":"Which example concerns human oversight?","options":["Article 11","Article 14"],"answer":1},
+  {"question":"Does a decision reference for a different topic close a row?","options":["No","Yes"],"answer":0},
+  {"question":"Can this fixture establish legal compliance?","options":["Yes","No"],"answer":1}
+]

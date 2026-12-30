@@ -1,0 +1,8 @@
+[
+  {"question":"What should a vendor review identify?","options":["The exact offering and deployment context","Only the supplier logo"],"answer":0},
+  {"question":"What does an unknown training-use setting mean?","options":["Opt-out is confirmed","The issue remains open"],"answer":1},
+  {"question":"What evidence supports a retention promise?","options":["Scoped terms and relevant verification","An artifact hash alone"],"answer":0},
+  {"question":"Should a major version change be covered by prior approval automatically?","options":["Yes","No"],"answer":1},
+  {"question":"What belongs in an exit plan?","options":["Migration and deletion evidence","Only the next renewal date"],"answer":0},
+  {"question":"Are the lab's thresholds statutory requirements?","options":["Yes","No"],"answer":1}
+]

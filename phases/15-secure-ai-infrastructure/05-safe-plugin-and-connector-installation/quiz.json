@@ -1,0 +1,8 @@
+[
+  {"question":"What must a pinned digest come from?","options":["Independently trusted approval metadata","The unreviewed candidate alone","A mutable package name"],"answer":0},
+  {"question":"Does approval carry over to a changed package automatically?","options":["Yes","No"],"answer":1},
+  {"question":"What condition permits requested capabilities?","options":["At least one capability overlaps","Both lists are nonempty","Requested capabilities are a subset of approved capabilities"],"answer":2},
+  {"question":"What actually limits connector effects at runtime?","options":["An executor or broker enforcing scoped authority","The digest alone"],"answer":0},
+  {"question":"Can a different plugin reuse the approval if bytes match?","options":["Yes","No, identity is independently bound"],"answer":1},
+  {"question":"What does this lab do with the package bytes?","options":["Imports them","Installs them offline","Hashes them without execution"],"answer":2}
+]

@@ -1,0 +1,8 @@
+[
+  {"question":"What must the evidence subject match?","options":["The exact deployment artifact identity","Only the repository name","The operator's display name"],"answer":0},
+  {"question":"Does staging eligibility grant production approval?","options":["Yes","No"],"answer":1},
+  {"question":"What if a valid signature covers the wrong subject?","options":["Approve the artifact","Trust only its mutable name","Reject it for this deployment"],"answer":2},
+  {"question":"What is a build recipe check intended to constrain?","options":["How the authorized builder produced the artifact","Which frontend theme is active"],"answer":0},
+  {"question":"How does the fixture handle an unknown environment?","options":["Apply staging policy","Deny"],"answer":1},
+  {"question":"What does an authenticated provenance statement not prove?","options":["Which subject the statement names","Which trusted signer issued it","That the built software has no defects"],"answer":2}
+]

@@ -1,0 +1,8 @@
+[
+  {"question":"What must the broker constrain after resolution?","options":["The actual connection address","Only the model name","Only the inbound caller's IP"],"answer":0},
+  {"question":"Does this policy accept mixed approved and unapproved addresses?","options":["Yes","No"],"answer":1},
+  {"question":"Which check authenticates the intended HTTPS hostname?","options":["The CIDR match","The connection timeout","TLS identity verification"],"answer":2},
+  {"question":"How should a redirect be handled?","options":["Re-evaluate its destination or disable it","Trust it automatically"],"answer":0},
+  {"question":"Does a matching IP authorize an unknown hostname?","options":["Yes","No, the hostname rule is independent"],"answer":1},
+  {"question":"What does this lab do with an empty resolution?","options":["Use the last address chosen by a client","Connect directly","Deny as unresolved"],"answer":2}
+]

@@ -529,37 +529,37 @@
       "title": "Governance & Compliance",
       "lessons": [
         {
-          "status": "planned",
+          "status": "complete",
           "number": "01",
           "title": "AI system inventory and risk tiers"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "NIST AI RMF in engineering workflows"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "EU AI Act control mapping"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Security cases and evidence bundles"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Model cards, limitations, and change control"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Vendor and third-party model review"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "Policy exceptions and compensating controls"
         }
@@ -570,32 +570,32 @@
       "title": "Identity, APIs & Service Security",
       "lessons": [
         {
-          "status": "planned",
+          "status": "complete",
           "number": "01",
           "title": "Threat modeling AI API boundaries"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "OAuth and delegated identity for agents"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "Per-resource authorization at retrieval and tool time"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Workload identity and short-lived credentials"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Webhook, MCP, and callback verification"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Abuse prevention and request budgets"
         }
@@ -606,37 +606,37 @@
       "title": "Secure AI Infrastructure",
       "lessons": [
         {
-          "status": "planned",
+          "status": "complete",
           "number": "01",
           "title": "Containers and sandboxes for AI workloads"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "Network egress and domain controls"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "GPU serving isolation and multi-tenancy"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Kubernetes and cloud IAM boundaries"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Safe plugin and connector installation"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Backup, recovery, and model rollback"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "Supply-chain policies for build and deployment"
         }
@@ -5229,6 +5229,946 @@
         "phases/12-guardrails-and-monitoring/07-alerting-triage-and-response-ownership/outputs/skill-alert-ownership.md"
       ],
       "status": "complete"
+    },
+    {
+      "path": "phases/13-governance-and-compliance/01-ai-system-inventory-and-risk-tiers",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app"
+      ],
+      "tags": [
+        "governance",
+        "inventory",
+        "risk-tiers"
+      ],
+      "objectives": [
+        "Inventory deployed use cases with owners",
+        "Apply non-compensating review tiers",
+        "Distinguish internal routing from legal classification"
+      ],
+      "exercises": [
+        "Compare deployments sharing one model",
+        "Add an escalation signal",
+        "Define review for a tier downgrade"
+      ],
+      "title": "AI System Inventory and Risk Tiers",
+      "phase": "13",
+      "url": "/learn/governance-and-compliance/ai-system-inventory-and-risk-tiers",
+      "summary": "A model registry describes model artifacts but not what a deployed system",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/13-governance-and-compliance/01-ai-system-inventory-and-risk-tiers/outputs/skill-ai-inventory-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/13-governance-and-compliance/02-nist-ai-rmf-in-engineering-workflows",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/13-governance-and-compliance/01-ai-system-inventory-and-risk-tiers"
+      ],
+      "tags": [
+        "governance",
+        "NIST",
+        "AI-RMF",
+        "evidence"
+      ],
+      "objectives": [
+        "Map engineering evidence to four RMF functions",
+        "Evaluate a local profile against a candidate release",
+        "Reject stale and unapproved evidence"
+      ],
+      "exercises": [
+        "Map rollback evidence",
+        "Approve a context record",
+        "Update a profile after a new finding"
+      ],
+      "title": "NIST AI RMF in Engineering Workflows",
+      "phase": "13",
+      "url": "/learn/governance-and-compliance/nist-ai-rmf-in-engineering-workflows",
+      "summary": "Mapping a ticket to a framework function does not show that a control",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/13-governance-and-compliance/02-nist-ai-rmf-in-engineering-workflows/outputs/skill-ai-rmf-engineering-profile.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/13-governance-and-compliance/03-eu-ai-act-control-mapping",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/13-governance-and-compliance/01-ai-system-inventory-and-risk-tiers"
+      ],
+      "tags": [
+        "governance",
+        "EU-AI-Act",
+        "applicability",
+        "control-mapping"
+      ],
+      "objectives": [
+        "Separate scope decisions from implementation evidence",
+        "Track selected documentation and oversight topics",
+        "Preserve unresolved applicability"
+      ],
+      "exercises": [
+        "Model multiple evidence items",
+        "Detect a changed applicability status",
+        "Draft an independent scope review"
+      ],
+      "title": "EU AI Act Control Mapping",
+      "phase": "13",
+      "url": "/learn/governance-and-compliance/eu-ai-act-control-mapping",
+      "summary": "A control matrix can make a legal question look settled when nobody",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/13-governance-and-compliance/03-eu-ai-act-control-mapping/outputs/skill-eu-ai-act-evidence-mapping.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/11-red-teaming-and-evals/07-reproducible-security-reports",
+        "phases/13-governance-and-compliance/02-nist-ai-rmf-in-engineering-workflows"
+      ],
+      "tags": [
+        "governance",
+        "assurance",
+        "evidence",
+        "integrity"
+      ],
+      "objectives": [
+        "Structure claims, arguments, and evidence",
+        "Verify evidence against exact artifacts and digests",
+        "Distinguish gaps from successful demonstrations"
+      ],
+      "exercises": [
+        "Add a required logging claim",
+        "Write a defeater",
+        "Design a minimized evidence handoff"
+      ],
+      "title": "Security Cases and Evidence Bundles",
+      "phase": "13",
+      "url": "/learn/governance-and-compliance/security-cases-and-evidence-bundles",
+      "summary": "Passing tests alone do not say what a release can safely claim. A report",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles/outputs/skill-security-case-evidence.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/13-governance-and-compliance/05-model-cards-limitations-and-change-control",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles"
+      ],
+      "tags": [
+        "governance",
+        "model-card",
+        "release",
+        "change-control"
+      ],
+      "objectives": [
+        "Document intended use and evaluated limitations",
+        "Detect behavior-relevant changes without changed weights",
+        "Require candidate-bound evaluation before review"
+      ],
+      "exercises": [
+        "Add prompt version to review scope",
+        "Write a measurable limitation",
+        "Distinguish reevaluation from a documentation correction"
+      ],
+      "title": "Model Cards, Limitations, and Change Control",
+      "phase": "13",
+      "url": "/learn/governance-and-compliance/model-cards-limitations-and-change-control",
+      "summary": "A model card can accurately describe a prior release and still mislead",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/13-governance-and-compliance/05-model-cards-limitations-and-change-control/outputs/skill-model-card-change-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/13-governance-and-compliance/06-vendor-and-third-party-model-review",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/10-model-supply-chain/06-model-hub-trust-and-pinning",
+        "phases/13-governance-and-compliance/01-ai-system-inventory-and-risk-tiers"
+      ],
+      "tags": [
+        "governance",
+        "supplier",
+        "privacy",
+        "third-party-models"
+      ],
+      "objectives": [
+        "Review a scoped vendor offering rather than a supplier name",
+        "Identify unknown or unapproved terms",
+        "Plan reevaluation and exit"
+      ],
+      "exercises": [
+        "Bind version to region",
+        "Add evidence expiry",
+        "Plan for withdrawal of an approved version"
+      ],
+      "title": "Vendor and Third-Party Model Review",
+      "phase": "13",
+      "url": "/learn/governance-and-compliance/vendor-and-third-party-model-review",
+      "summary": "A vendor's general description of its service may not apply to your",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/13-governance-and-compliance/06-vendor-and-third-party-model-review/outputs/skill-third-party-model-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/13-governance-and-compliance/07-policy-exceptions-and-compensating-controls",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/12-guardrails-and-monitoring/05-human-review-queues-and-evidence",
+        "phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles"
+      ],
+      "tags": [
+        "governance",
+        "exceptions",
+        "compensating-controls",
+        "expiry"
+      ],
+      "objectives": [
+        "Scope an exception to one waivable requirement",
+        "Enforce independent approval and exclusive expiry",
+        "Require current compensating control evidence"
+      ],
+      "exercises": [
+        "Revoke evidence before expiry",
+        "Bind exception to policy version",
+        "Define a rollback test"
+      ],
+      "title": "Policy Exceptions and Compensating Controls",
+      "phase": "13",
+      "url": "/learn/governance-and-compliance/policy-exceptions-and-compensating-controls",
+      "summary": "A temporary waiver can quietly become permanent or expand to another",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/13-governance-and-compliance/07-policy-exceptions-and-compensating-controls/outputs/skill-policy-exception-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries",
+      "type": "Build",
+      "timeMinutes": 65,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/00-setup-and-threat-modeling/01-threat-model-an-ai-app"
+      ],
+      "tags": [
+        "api-security",
+        "trust-boundaries",
+        "threat-modeling"
+      ],
+      "objectives": [
+        "Map identity, data, and effects across service boundaries",
+        "Find missing controls on directed request edges",
+        "Distinguish declared controls from evidence"
+      ],
+      "exercises": [
+        "Model a callback edge",
+        "Test a combined tenant and effect boundary",
+        "Separate byte limits from work limits"
+      ],
+      "title": "Threat Modeling AI API Boundaries",
+      "phase": "14",
+      "url": "/learn/identity-apis-and-service-security/threat-modeling-ai-api-boundaries",
+      "summary": "A gateway authenticates a user and allows them to ask for a report. The request",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries/outputs/skill-ai-api-boundary-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/02-oauth-and-delegated-identity-for-agents",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"
+      ],
+      "tags": [
+        "oauth",
+        "delegation",
+        "identity"
+      ],
+      "objectives": [
+        "Distinguish subject, actor, and resource server",
+        "Check audience, action scope, and expiration",
+        "Separate token verification from object authorization"
+      ],
+      "exercises": [
+        "Add a second audience with the same scope",
+        "Separate action scope from object policy",
+        "Document revocation behavior"
+      ],
+      "title": "OAuth and Delegated Identity for Agents",
+      "phase": "14",
+      "url": "/learn/identity-apis-and-service-security/oauth-and-delegated-identity-for-agents",
+      "summary": "A reporting assistant acts for an analyst. The analyst may read a report",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/14-identity-apis-and-service-security/02-oauth-and-delegated-identity-for-agents/outputs/skill-agent-delegation-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/03-per-resource-authorization-at-retrieval-and-tool-time",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/05-rag-security/04-tenant-isolation-for-vector-indexes",
+        "phases/14-identity-apis-and-service-security/02-oauth-and-delegated-identity-for-agents"
+      ],
+      "tags": [
+        "authorization",
+        "retrieval",
+        "tools",
+        "tenant-isolation"
+      ],
+      "objectives": [
+        "Filter retrieval candidates under read policy",
+        "Resolve tools against canonical tenant-bound targets",
+        "Recheck current edit policy after retrieval"
+      ],
+      "exercises": [
+        "Test a reader who is not an editor",
+        "Check same-ID tenant isolation",
+        "Design a conditional mutation"
+      ],
+      "title": "Per-Resource Authorization at Retrieval and Tool Time",
+      "phase": "14",
+      "url": "/learn/identity-apis-and-service-security/per-resource-authorization-at-retrieval-and-tool-time",
+      "summary": "An agent can read a report and propose editing it minutes later. Another",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/14-identity-apis-and-service-security/03-per-resource-authorization-at-retrieval-and-tool-time/outputs/skill-resource-authorization-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/04-workload-identity-and-short-lived-credentials",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/14-identity-apis-and-service-security/02-oauth-and-delegated-identity-for-agents"
+      ],
+      "tags": [
+        "workload-identity",
+        "credentials",
+        "least-privilege"
+      ],
+      "objectives": [
+        "Separate workload identity from delegated user identity",
+        "Distinguish lifetime and validity checks",
+        "Test deactivation independently of expiration"
+      ],
+      "exercises": [
+        "Separate staging and production audiences",
+        "Define stale-registry handling",
+        "Write a credential lifecycle runbook"
+      ],
+      "title": "Workload Identity and Short-Lived Credentials",
+      "phase": "14",
+      "url": "/learn/identity-apis-and-service-security/workload-identity-and-short-lived-credentials",
+      "summary": "A report worker needs a storage credential. Sharing one long-lived API key",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/14-identity-apis-and-service-security/04-workload-identity-and-short-lived-credentials/outputs/skill-workload-identity-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/05-webhook-mcp-and-callback-verification",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"
+      ],
+      "tags": [
+        "webhooks",
+        "mcp",
+        "callbacks",
+        "idempotency"
+      ],
+      "objectives": [
+        "Separate authenticated delivery from application correlation",
+        "Bind events to a pending operation's sender and channel",
+        "Ensure repeat events cannot complete an operation twice"
+      ],
+      "exercises": [
+        "Add a wrong-sender check",
+        "Bind pending state to a tenant or session",
+        "Analyze the completion and publication crash boundary"
+      ],
+      "title": "Webhook, MCP, and Callback Verification",
+      "phase": "14",
+      "url": "/learn/identity-apis-and-service-security/webhook-mcp-and-callback-verification",
+      "summary": "A service receives a completion notice for an asynchronous operation.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/14-identity-apis-and-service-security/05-webhook-mcp-and-callback-verification/outputs/skill-callback-verification-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/14-identity-apis-and-service-security/06-abuse-prevention-and-request-budgets",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"
+      ],
+      "tags": [
+        "abuse-prevention",
+        "request-budgets",
+        "cost-controls"
+      ],
+      "objectives": [
+        "Distinguish rate, concurrency, and work budgets",
+        "Share request budgets across child stages",
+        "Reserve work without partial charges on denial"
+      ],
+      "exercises": [
+        "Estimate work for two operation types",
+        "Design idempotent settlement",
+        "Distinguish exhaustion from rate limiting"
+      ],
+      "title": "Abuse Prevention and Request Budgets",
+      "phase": "14",
+      "url": "/learn/identity-apis-and-service-security/abuse-prevention-and-request-budgets",
+      "summary": "One incoming request can cause many model completions, vector queries, or",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/14-identity-apis-and-service-security/06-abuse-prevention-and-request-budgets/outputs/skill-request-budget-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/01-containers-and-sandboxes-for-ai-workloads",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"
+      ],
+      "tags": [
+        "containers",
+        "sandboxing",
+        "resource-limits"
+      ],
+      "objectives": [
+        "Distinguish resource limits from authority boundaries",
+        "Evaluate independent sandbox controls",
+        "Separate admission evidence from runtime evidence"
+      ],
+      "exercises": [
+        "Allow a scoped artifact volume",
+        "Model bounded scratch",
+        "Define runtime memory evidence"
+      ],
+      "title": "Containers and Sandboxes for AI Workloads",
+      "phase": "15",
+      "url": "/learn/secure-ai-infrastructure/containers-and-sandboxes-for-ai-workloads",
+      "summary": "An inference worker handles files from users and loads model artifacts. It",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/15-secure-ai-infrastructure/01-containers-and-sandboxes-for-ai-workloads/outputs/skill-workload-sandbox-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/02-network-egress-and-domain-controls",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/15-secure-ai-infrastructure/01-containers-and-sandboxes-for-ai-workloads"
+      ],
+      "tags": [
+        "egress",
+        "dns",
+        "network-policy",
+        "tls"
+      ],
+      "objectives": [
+        "Bind destination policy to the actual connection",
+        "Validate all address candidates",
+        "Separate reachability from TLS identity"
+      ],
+      "exercises": [
+        "Add another allowed service",
+        "Test IPv6 address policy",
+        "Model redirect verification"
+      ],
+      "title": "Network Egress and Domain Controls",
+      "phase": "15",
+      "url": "/learn/secure-ai-infrastructure/network-egress-and-domain-controls",
+      "summary": "An inference service needs one model registry. If it can initiate arbitrary",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/15-secure-ai-infrastructure/02-network-egress-and-domain-controls/outputs/skill-model-egress-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/03-gpu-serving-isolation-and-multi-tenancy",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/14-identity-apis-and-service-security/06-abuse-prevention-and-request-budgets",
+        "phases/15-secure-ai-infrastructure/01-containers-and-sandboxes-for-ai-workloads"
+      ],
+      "tags": [
+        "gpu",
+        "tenant-isolation",
+        "capacity",
+        "placement"
+      ],
+      "objectives": [
+        "Separate placement policy from memory availability",
+        "Estimate inference memory beyond weights",
+        "Distinguish tenant quota from device capacity"
+      ],
+      "exercises": [
+        "Estimate KV memory",
+        "Test exhausted tenant quota",
+        "Design a device reassignment check"
+      ],
+      "title": "GPU Serving Isolation and Multi-Tenancy",
+      "phase": "15",
+      "url": "/learn/secure-ai-infrastructure/gpu-serving-isolation-and-multi-tenancy",
+      "summary": "Batching requests across tenants can improve accelerator utilization, but",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/15-secure-ai-infrastructure/03-gpu-serving-isolation-and-multi-tenancy/outputs/skill-gpu-placement-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/04-kubernetes-and-cloud-iam-boundaries",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/14-identity-apis-and-service-security/04-workload-identity-and-short-lived-credentials"
+      ],
+      "tags": [
+        "kubernetes",
+        "cloud-iam",
+        "federation"
+      ],
+      "objectives": [
+        "Separate RBAC, federation trust, and cloud permissions",
+        "Bind exact workload identity and audience",
+        "Limit exact cloud actions and resources"
+      ],
+      "exercises": [
+        "Isolate staging identity",
+        "Trace account impersonation authority",
+        "Test separate Kubernetes and cloud grants"
+      ],
+      "title": "Kubernetes and Cloud IAM Boundaries",
+      "phase": "15",
+      "url": "/learn/secure-ai-infrastructure/kubernetes-and-cloud-iam-boundaries",
+      "summary": "An inference pod needs read-only model storage. A Kubernetes service account",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/15-secure-ai-infrastructure/04-kubernetes-and-cloud-iam-boundaries/outputs/skill-workload-federation-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/05-safe-plugin-and-connector-installation",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/10-model-supply-chain/04-dependency-and-plugin-provenance"
+      ],
+      "tags": [
+        "plugins",
+        "connectors",
+        "capabilities",
+        "integrity"
+      ],
+      "objectives": [
+        "Separate package authenticity, integrity, and permissions",
+        "Bind approval to exact reviewed bytes",
+        "Reject capability expansion"
+      ],
+      "exercises": [
+        "Approve a second connector",
+        "Model revocation",
+        "Bind review to immutable loading"
+      ],
+      "title": "Safe Plugin and Connector Installation",
+      "phase": "15",
+      "url": "/learn/secure-ai-infrastructure/safe-plugin-and-connector-installation",
+      "summary": "A report connector can run code and call external services. A trusted name",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/15-secure-ai-infrastructure/05-safe-plugin-and-connector-installation/outputs/skill-connector-install-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/06-backup-recovery-and-model-rollback",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/13-governance-and-compliance/05-model-cards-limitations-and-change-control"
+      ],
+      "tags": [
+        "backup",
+        "rollback",
+        "recovery",
+        "rpo",
+        "rto"
+      ],
+      "objectives": [
+        "Distinguish recovery point and recovery time targets",
+        "Bind restore evidence to a compatible candidate",
+        "Require passing smoke checks"
+      ],
+      "exercises": [
+        "Define an immutable rollback bundle",
+        "Design a security smoke check",
+        "Define drill timing boundaries"
+      ],
+      "title": "Backup, Recovery, and Model Rollback",
+      "phase": "15",
+      "url": "/learn/secure-ai-infrastructure/backup-recovery-and-model-rollback",
+      "summary": "Switching to an older set of weights may not restore a working service.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/15-secure-ai-infrastructure/06-backup-recovery-and-model-rollback/outputs/skill-model-recovery-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/15-secure-ai-infrastructure/07-supply-chain-policies-for-build-and-deployment",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles",
+        "phases/15-secure-ai-infrastructure/05-safe-plugin-and-connector-installation"
+      ],
+      "tags": [
+        "supply-chain",
+        "provenance",
+        "deployment",
+        "admission"
+      ],
+      "objectives": [
+        "Distinguish provenance verification from deployment policy",
+        "Bind evidence to the exact artifact and approved recipe",
+        "Require independently scoped production approval"
+      ],
+      "exercises": [
+        "Add scan expiry",
+        "Model independent signers",
+        "Evaluate a revoked rollback artifact"
+      ],
+      "title": "Supply-Chain Policies for Build and Deployment",
+      "phase": "15",
+      "url": "/learn/secure-ai-infrastructure/supply-chain-policies-for-build-and-deployment",
+      "summary": "A deployment references an artifact that passed a scan last week. If the",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/15-secure-ai-infrastructure/07-supply-chain-policies-for-build-and-deployment/outputs/skill-build-deployment-admission.md"
+      ],
+      "status": "complete"
     }
   ],
   "projects": [
@@ -6690,6 +7630,260 @@
         "escalation"
       ],
       "text": "# Alerting, Triage, and Response Ownership\n\n## The Problem\n\nA detection without an accountable responder often becomes a dashboard\nstatistic. Retried alerts can page repeatedly, but grouping them badly can\nmerge unrelated incidents or keep resetting the response clock so a case\nnever becomes overdue.\n\n## The Concept\n\nRoute an initial signal to a named owner or explicit fallback. Group\nrepeat signals by a stable incident key. Preserve the first deadline and\nincrement a count instead of starting a fresh timer. The acknowledgment\nSLA measures ownership uptake, not mitigation or resolution. Acknowledged\nincidents still need a follow-up deadline and a closure condition.\n\nUse a trusted monotonic clock for elapsed time inside one process. In a\ndistributed system, persist enough timing and delivery evidence to\nevaluate deadlines after restart, and distinguish source occurrence from\nwhen the service first received the signal.\n\n## Build It\n\n`Router.record` accepts synthetic service and rule identifiers as the\ngrouping key. `acknowledge` permits only the assigned owner. `overdue`\nreturns unacknowledged keys at or beyond the original deadline and a\nfallback destination. It does not page anyone or mark delivery complete.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\nowner: platform; duplicate count: 2; deadline: 15\nescalations: [(('gateway', 'spike'), 'security-oncall')]\n```\n\nThe first signal arrived at tick 10 and the second at 13. The second\ndoes not extend the deadline to 18; the result becomes due at 15.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover\nduplicate timing, boundary behavior, owner-only acknowledgment, distinct\nservice keys, unknown service fallback, and clock rollback.\n\n## Use It\n\nDefine severity by impact, confidence, and urgency. Route to a currently\nstaffed team; include a runbook link, redacted evidence reference,\naffected scope, and next action. Distinguish collector failure from a\nquiet workload. In production, use stable delivery keys to deduplicate\nescalation notifications, log acknowledgment and ownership transfer,\nbound the active incident store, and track both detection-to-acknowledge\nand detection-to-mitigate latency.\n\n## Exercises\n\n1. Add a separate mitigation deadline after acknowledgment.\n2. Model a claim on an escalated incident without losing the previous owner.\n3. Describe when two signals from the same service should remain separate.\n\n## What This Does Not Protect\n\nThe demonstration does not send notifications, authenticate the actor,\npersist state, or close incidents. Its grouping key is suitable only for\nthe fixture; production grouping needs tenant, severity, and episode\nboundaries where relevant.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "AI System Inventory and Risk Tiers",
+      "url": "/learn/governance-and-compliance/ai-system-inventory-and-risk-tiers",
+      "phase": "13",
+      "tags": [
+        "governance",
+        "inventory",
+        "risk-tiers"
+      ],
+      "text": "# AI System Inventory and Risk Tiers\n\n## The Problem\n\nA model registry describes model artifacts but not what a deployed system\ndoes with them. Two applications can use the same weights: one drafts\ninternal text and another acts on customer accounts. Reviewing only the\nshared model misses the different data exposure, authority, and harms.\n\n## The Concept\n\nInventory the **deployed use case**. Give it a stable system ID and owner,\nthen link its environments, model and prompt versions, data categories,\nvendors, tools, affected population, and intended decisions. The system ID\npersists across releases; a release ID identifies one configuration.\n\nThe lab uses three internal review tiers with non-compensating rules:\n\n| Signal | Minimum tier |\n| --- | --- |\n| Consequential decision or external write | Enhanced |\n| Sensitive data only | Standard |\n| None of these declared signals | Basic |\n\nTake the highest applicable tier. Low sensitivity cannot cancel\ntransaction authority. Missing information is not a negative answer. A\ntier determines review depth, not whether deployment is legal or safe.\nIt is separate from inherent risk before controls and residual risk after\ntested controls.\n\n## Build It\n\n`System` describes a declared deployment. `inventory` checks identity,\nownership, purpose, unique IDs, and explicit Boolean signals. It routes\nthose records by rule precedence. There is no network or discovery API.\n\n## Hands-On Lab\n\nFrom the lesson directory run `python3 code/main.py`.\n\n```text\ndrafting: standard\nafter enabling writes: enhanced\n```\n\nThe model and sensitive dataset did not change. Enabling an external\neffect was enough to change the review route.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Check the baseline,\neach escalation path, unknown input, and missing or duplicate ownership\nrecords.\n\n## Use It\n\nReconcile declared inventory against actual deployment and procurement\nrecords. Link an owner and named backup to each use case and date each\nassessment. Reopen review when capability, intended use, audience, vendor,\nor data changes. Connect Phase 09 data-flow inventories and Phase 06 tool\ngrants to the deployment record rather than making copies that drift.\n\n## Exercises\n\n1. Create two deployments sharing a model but with different tool grants.\n2. Add an exposure signal without allowing it to lower a higher tier.\n3. Define evidence needed to downgrade a use case and who can approve it.\n\n## What This Does Not Protect\n\nThe lab cannot discover shadow AI, verify declarations, calculate residual\nrisk, or assign a regulatory classification. Thresholds are illustrative.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "NIST AI RMF in Engineering Workflows",
+      "url": "/learn/governance-and-compliance/nist-ai-rmf-in-engineering-workflows",
+      "phase": "13",
+      "tags": [
+        "governance",
+        "NIST",
+        "AI-RMF",
+        "evidence"
+      ],
+      "text": "# NIST AI RMF in Engineering Workflows\n\n## The Problem\n\nMapping a ticket to a framework function does not show that a control\nexists or works for the deployed configuration. A particularly common\ngap is presenting evaluation from a prior release as current evidence.\n\n## The Concept\n\nThe [NIST AI RMF 1.0](https://doi.org/10.6028/NIST.AI.100-1) is a voluntary\nrisk-management framework. Its four functions are not a linear checklist:\nGOVERN is cross-cutting, and new findings can send a team back to MAP,\nMEASURE, or MANAGE. An organization can define a use-case profile to\nprioritize outcomes without claiming the profile implements the entire RMF.\n\n| Function | Example engineering activity | Lab evidence |\n| --- | --- | --- |\n| GOVERN | Assign risk ownership and decisions | Owner and policy record |\n| MAP | Describe context, users, and plausible harms | Context and harms record |\n| MEASURE | Evaluate risks and control behavior | Candidate-bound evaluation |\n| MANAGE | Prioritize treatment and monitor residual risk | Treatment and rollback plan |\n\nFor example, when read-only drafting gains write authority, MAP revisits\naffected resources, MEASURE runs updated trajectory tests, and MANAGE\nestablishes rollout and rollback thresholds. GOVERN determines who is\nauthorized to accept the remaining risk.\n\n## Build It\n\n`PROFILE` is a local evidence contract, not an official NIST control list.\n`gaps` requires all four entries, the expected evidence type, matching\nrelease, and explicit approval. It treats those approval flags as trusted\nfixture inputs, not self-attestations from a candidate.\n\n## Hands-On Lab\n\nFrom the lesson directory run `python3 code/main.py`.\n\n```text\nr1 gaps: []\nafter substituting older evaluation: [('MEASURE', 'wrong kind or release')]\n```\n\nAn approved report for `r0` cannot satisfy the gate for `r1`.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover all\nfour evidence types, missing records, prior-release evaluation, wrong\nkind, and pending approval.\n\n## Use It\n\nSelect relevant outcomes in the official framework, record why they\nmatter, and turn them into owned backlog items and measurable checks.\nBind evaluation and rollback evidence to immutable release identifiers.\nDecide risk tolerance independently of the pass rate from Phase 11.\n\n## Exercises\n\n1. Map a rollback exercise and an escalation runbook to the profile.\n2. Add an independently approved use-case context record.\n3. Define a workflow for updating a profile when a new harm is identified.\n\n## What This Does Not Protect\n\nA clean profile shows only that this example's required records were\npresent and approved. It does not establish RMF conformance, certification,\neffective governance, or completeness of the selected outcomes.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "EU AI Act Control Mapping",
+      "url": "/learn/governance-and-compliance/eu-ai-act-control-mapping",
+      "phase": "13",
+      "tags": [
+        "governance",
+        "EU-AI-Act",
+        "applicability",
+        "control-mapping"
+      ],
+      "text": "# EU AI Act Control Mapping\n\n## The Problem\n\nA control matrix can make a legal question look settled when nobody\nreviewed the intended purpose, market, or actor's role. Conversely,\ndeciding a requirement applies does not show the control has been\nimplemented. Keep applicability and implementation evidence separate.\n\n## The Concept\n\nUse the official [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)\nand current authoritative updates. Classification and applicability depend\non facts such as intended purpose, whether the organization is a provider\nor deployer, and rules applicable to the system or model. Prohibited\npractices, high-risk system obligations, transparency obligations, and\ngeneral-purpose AI model duties are distinct questions. An internal risk\ntier is not a legal classification. Check applicable dates and amendments\nwith qualified reviewers instead of hardcoding them into a release gate.\n\nFor a hypothetical high-risk system, Article 11 concerns technical\ndocumentation (see also Annex IV), and Article 14 concerns human oversight.\nAn approved technical file and a tested oversight workflow are possible\nevidence items, not complete substitutes for either article. An oversight\nclaim should address who can interpret outputs and intervene, and how the\nsystem supports that action; a screenshot of an approval button alone\ncannot show it works.\n\n## Build It\n\nThe fixture labels each scoped topic `applies`, `excluded`, or\n`unresolved`. `review` checks that the independent applicability decision\nmatches the exact topic and status. For an applicable topic, it also\nchecks accepted evidence independently. Missing, unresolved, and excluded\nrows are not interchangeable. No rules engine interprets legal text.\n\n## Hands-On Lab\n\nFrom the lesson directory run `python3 code/main.py`.\n\n```text\nopen findings: {'Article 14': 'needs applicability review'}\n```\n\nThe technical documentation row has a reviewed decision and fixture\nevidence. The unresolved oversight row remains visible; the lab does not\ninfer that it is out of scope.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Test supported\napplicability states, changed or missing decisions, cross-topic evidence,\nand invalid vocabulary.\n\n## Use It\n\nRecord role, intended purpose, placement/use context, source version,\napplicability rationale, date and reviewer. For each applicable item,\nlink a control owner, evidence for the exact deployment and control\nversion, and open gaps. Review unresolved classifications before claiming\nreadiness and trigger reassessment when intended use or law changes.\n\n## Exercises\n\n1. Add a second evidence requirement to the oversight row using a local rule.\n2. Change a reviewed applicable row to excluded and observe the open finding.\n3. Draft what an independent reviewer needs to validate a scope change.\n\n## What This Does Not Protect\n\nThis is engineering education, not legal advice, a classification engine,\na conformity assessment, or a complete article inventory. Accepted references\nin the fixture stand in for real counsel and evidence review.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Security Cases and Evidence Bundles",
+      "url": "/learn/governance-and-compliance/security-cases-and-evidence-bundles",
+      "phase": "13",
+      "tags": [
+        "governance",
+        "assurance",
+        "evidence",
+        "integrity"
+      ],
+      "text": "# Security Cases and Evidence Bundles\n\n## The Problem\n\nPassing tests alone do not say what a release can safely claim. A report\nmay refer to the wrong build, or the evidence may have changed after\napproval. Reviewers need an argument that ties scoped claims to specific\nevidence.\n\n## The Concept\n\nSeparate **claim**, **argument**, and **evidence**. A bounded claim says,\nfor example, “this deployed retrieval configuration does not return\ndocuments outside the authenticated tenant on enumerated paths.” The\nargument explains how mandatory authorization plus the checked cache key\nsupports it. Tests and config attestations are evidence. A negative\ntest alone is weak unless permitted controls confirm the path still works.\n\nTrack assumptions and disconfirming results. If the claim assumes current\nresource grants, stale cache behavior is a defeater, not an unrelated test.\nAn evidence manifest binds claim, release, digest, and verdict. A digest\nprotects consistency only relative to a trusted manifest: whoever can\nreplace both bytes and digest can make them match.\n\n## Build It\n\n`gaps` checks a separately required claim set against exhibit records and\ntheir exact bytes. It reports missing exhibits, wrong release or claim,\ndigest mismatch, and a non-passing verdict. The fixture passes trusted\nmanifest records and byte arrays in memory.\n\n## Hands-On Lab\n\nFrom the lesson directory run `python3 code/main.py`.\n\n```text\noriginal: {}\naltered: {'isolation': 'evidence digest mismatch'}\n```\n\nThe altered exhibit is rejected before its verdict can be used.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Confirm genuine,\nmissing, modified, incorrectly scoped, and failed exhibits remain distinct.\n\n## Use It\n\nWrite release claims from Phase 00 threat assumptions. Include both\npositive and negative tests and link Phase 11's reproducible reports.\nUse Phase 10 signing to authenticate an evidence manifest, restrict raw\nexhibits, and keep replacement history. Require review of residual risks\neven if required exhibits are complete.\n\n## Exercises\n\n1. Add a logging claim and test withholding only that exhibit.\n2. Write an argument with a clear defeater and an evidence owner.\n3. Design an authenticated evidence handoff that does not expose transcripts.\n\n## What This Does Not Protect\n\nThe lab checks consistency, not whether the test really ran, whether its\nmethod was sound, or whether unknown threats exist. It does not sign the\nmanifest or perform compliance review.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Model Cards, Limitations, and Change Control",
+      "url": "/learn/governance-and-compliance/model-cards-limitations-and-change-control",
+      "phase": "13",
+      "tags": [
+        "governance",
+        "model-card",
+        "release",
+        "change-control"
+      ],
+      "text": "# Model Cards, Limitations, and Change Control\n\n## The Problem\n\nA model card can accurately describe a prior release and still mislead\nusers about the one running today. Even when weights stay fixed, a\nchanged prompt, retrieval configuration, or tool policy changes what the\nsystem can do and may invalidate the old evaluation.\n\n## The Concept\n\nPublish an intended use, evaluated populations and conditions, metrics\nwith denominators, known failure modes, and unsupported uses. A limitation\nshould tell the reader what evidence is absent or where performance\ndegrades. “English only” in this fixture scopes a claim; it does not\nmagically prevent other languages from reaching the system. Enforce\nhard exclusions independently when policy requires them.\n\nSeparate model-level facts (weights, evaluation methodology) from\ndeployment-level facts (prompt, enabled tools, policy, and user population).\nA release identifier should identify an immutable combination. Diff\nagainst the approved baseline, require fresh evidence where needed, and\nrecord who decided to ship or reject. An evaluation result by itself\ndoes not authorize a rollout.\n\n## Build It\n\n`review` compares four fields, rejects incomplete cards, and prevents\nchanged content from reusing the baseline release ID. A trusted set of\nevaluated release IDs stands in for independently verified evidence.\nThe result says whether a candidate is ready for review, not approved.\n\n## Hands-On Lab\n\nFrom the lesson directory run `python3 code/main.py`.\n\n```text\nwith old evidence: (('policy',), 'require candidate evaluation')\nwith candidate evidence: (('policy',), 'review ready')\n```\n\nThe policy changes while weights are fixed. Evidence for the baseline\ncannot automatically cover the new release.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests verify\nunchanged cards, stale evidence, intended-use changes, ID reuse, and\nmissing limitations.\n\n## Use It\n\nPin the model, application configuration, evaluation corpus, and policy.\nTie the published card to the artifact users actually receive. Include\nper-slice measurements and uncertainty from Phase 11, link the accepted\nlimitations to incident triggers, and define rollback criteria before a\nstaged rollout. Archive prior cards so incident reviewers can reconstruct\nwhat was known when a release shipped.\n\n## Exercises\n\n1. Add a prompt version and require review when only that version changes.\n2. Draft a measurable limitation with an audience and an unsupported use.\n3. Define when a new rollout needs reevaluation rather than a docs correction.\n\n## What This Does Not Protect\n\nA card is not runtime enforcement or a guarantee of performance. The\nfixture does not verify evaluation quality or prevent a publisher from\nreusing a release ID outside this comparison.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Vendor and Third-Party Model Review",
+      "url": "/learn/governance-and-compliance/vendor-and-third-party-model-review",
+      "phase": "13",
+      "tags": [
+        "governance",
+        "supplier",
+        "privacy",
+        "third-party-models"
+      ],
+      "text": "# Vendor and Third-Party Model Review\n\n## The Problem\n\nA vendor's general description of its service may not apply to your\nspecific API tier, model version, endpoint, region, or contract. Silence\nabout training use or abuse-monitoring retention is not evidence of\nopt-out. A vendor upgrade can invalidate a previous review.\n\n## The Concept\n\nTreat the review object as a **specific offering in a specific use\ncase**, not a logo. Separate provenance, privacy, security, operational\nreliability, and exit requirements. For an API, trace processing,\ntelemetry, subprocessors, and fallback regions. For deployed third-party\nweights, check license, provenance, update integrity, runtime privileges,\nand who handles end-of-support. Artifact pinning from Phase 10 addresses\nbytes; it cannot prove a provider honors a retention claim.\n\nDistinguish contractual evidence, observed configuration, and independent\ntest evidence. A notice commitment can be contractual; a tested process\nmay still be needed to verify that a notification reaches your team.\nRecord gaps as unknown or unmet instead of inventing default answers.\n\n## Build It\n\n`findings` accumulates independently actionable gaps for version, region,\nretention, training use, and notice. Seven days and 24 hours are\nillustrative internal limits, not statutory requirements. Only explicit\n`False` represents input training disabled. All offers are synthetic.\n\n## Hands-On Lab\n\nFrom the lesson directory run `python3 code/main.py`.\n\n```text\nreviewed offer: []\nupdated offer: ['model version not reviewed', 'input training not explicitly disabled']\n```\n\nThe modified offer has both a version change and missing training-use\nevidence; neither is carried forward from the older review.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover\ninclusive limits, unknown values, source-version and region changes,\nand invalid notice or retention intervals.\n\n## Use It\n\nTrack technical owner, procurement reviewer, exact terms, configuration,\nand evidence expiry. Include abuse-monitoring and support exceptions,\nsubprocessor change notices, incident contacts, deletion verification,\nand fallback/exit plans. Reassess on material regional routing, model,\nterms, or subcontractor changes. Apply stricter controls to higher-risk\nuses; a global provider approval should not authorize every workload.\n\n## Exercises\n\n1. Bind the approved version and region as a pair rather than separate lists.\n2. Add an evidence reference and expiry to the input-training decision.\n3. Sketch how to continue safely if the approved version is withdrawn.\n\n## What This Does Not Protect\n\nThis example cannot query a provider, interpret a contract, identify\nundocumented subprocessors, or prove claims are true. It does not replace\nprivacy, legal, security, or procurement review.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Policy Exceptions and Compensating Controls",
+      "url": "/learn/governance-and-compliance/policy-exceptions-and-compensating-controls",
+      "phase": "13",
+      "tags": [
+        "governance",
+        "exceptions",
+        "compensating-controls",
+        "expiry"
+      ],
+      "text": "# Policy Exceptions and Compensating Controls\n\n## The Problem\n\nA temporary waiver can quietly become permanent or expand to another\ntenant or deployment. An exception that names a compensating control\nbut does not check whether it works can hide rather than reduce risk.\n\n## The Concept\n\nAn **exception** is a narrowly scoped departure from a waivable internal\nrequirement. A **compensating control** reduces the exposure created by\nthat departure. It should cover the relevant threat and have verified\noperation, not just a planned ticket. A manual review substitute, for\nexample, needs evidence that every scoped decision waits for review and\nthat the reviewers have time and authority to stop it.\n\nAn authorized approver must be independent of the owner. Bind the\ndecision to scope, requirement, owner, expiry, and control. Check expiry\nat use time using an exclusive deadline. If the control fails, the\nexception must stop applying even before that deadline. Exceptions cannot\nwaive external obligations or internally non-waivable requirements.\n\n## Build It\n\n`exception_status` matches the exact scope and requirement, checks\nwaivability, separation of duties and expiry, then requires current\nverified evidence tied to the same scope, requirement, and control.\nThe caller supplies already-authenticated approvals and a trusted live\nevidence set. The return value describes eligibility, not authorization\nto perform an action by itself.\n\n## Hands-On Lab\n\nFrom the lesson directory run `python3 code/main.py`.\n\n```text\ntick 9: exception active\ntick 10: exception expired\n```\n\nThe same record and evidence do not qualify at the deadline. The normal\nrequirement applies again; there is no grace period in the fixture.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover exact\nexpiry, wrong scope, non-waivable requirements, missing live evidence,\nself-approval, and malformed records.\n\n## Use It\n\nRecord justification, residual risk, review cadence, evidence owner,\nrollback deadline, and revocation conditions. Monitor the substitute\ncontrol and report exceptions approaching expiry. Require a new\ndecision for renewal; do not edit the old expiry in place. Retain\ndecision history and return to baseline enforcement on expiry or revoked\nevidence.\n\n## Exercises\n\n1. Remove evidence before the deadline and verify eligibility ends.\n2. Design an approval record binding the policy and release versions.\n3. Specify an expiry action, a notification owner, and a rollback test.\n\n## What This Does Not Protect\n\nThe lab does not authenticate identities, verify signatures, measure\ncontrol effectiveness, or sync clocks. It checks a trusted policy\ndecision at one instant; distributed enforcement requires consistency\nand a revocation mechanism.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Threat Modeling AI API Boundaries",
+      "url": "/learn/identity-apis-and-service-security/threat-modeling-ai-api-boundaries",
+      "phase": "14",
+      "tags": [
+        "api-security",
+        "trust-boundaries",
+        "threat-modeling"
+      ],
+      "text": "# Threat Modeling AI API Boundaries\n\n## The Problem\n\nA gateway authenticates a user and allows them to ask for a report. The request\nthen fans out to a retriever, the model, and a tool that can publish results.\nGateway authentication proves who entered the system; it says nothing about\nwhich reports may enter model context or whether publishing was authorized.\nDraw the authorization boundaries around data and effects, not around the chat UI.\n\n## The Concept\n\nModel each directed edge as a caller, receiver, data class, and intended\neffect. Ask which authority the receiver trusts and which fields the caller\ncan supply. A service principal authenticated by the retriever is not proof\nthat the end user can read a particular document. Likewise, model-generated\narguments are proposals, not identity or consent.\n\n| Edge | Decision | Enforcement point |\n| --- | --- | --- |\n| Client → gateway | Who is calling and how much input is accepted? | Ingress |\n| Gateway → retriever | Which tenant and individual objects can this user read? | Candidate selection |\n| Agent → publishing tool | Is this principal authorized for this exact side effect? | Executor |\n\n**Deep dive: threat model the negative space.** Trace errors, retries, cached\nresponses, batch endpoints, streaming outputs, and asynchronous completion\npaths as distinct edges when they cross a different boundary. A private\nnetwork, TLS session, or process boundary is not an object-level rule. Keep\nthe tenant semantics explicit: a shared service with many tenants is\ndifferent from a tenant crossing that an application has actually approved.\nAt every edge record the source of principal, audience, tenant, resource ID,\neffect, and failure disposition. Reusing Phase 00's threat-model approach,\ngive each edge an owner and one positive and one negative observable test.\n\n## Build It\n\n`Boundary` is a declarative fixture, not a live topology detector. Give every\nedge caller authentication and bounded input. Add resource authorization\nwhen it can select across tenant scopes, and require authorization and audit\nwhen it can produce an external effect. Compute `required - controls`, sort\nthe gaps, and keep an empty result labeled *ready for review*, not *secure*.\nControls are additive: auditing does not substitute for authorizing.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nclient -> gateway: ready for review\ngateway -> retriever: resource-authorization\nagent -> tool: effect-audit, effect-authorization\n```\n\nThe same baseline appears on all three edges, but it only covers the ingress\nfixture. The other rows point to the receivers where enforcement evidence is\nmissing.\n\n## Prove It\n\nTests cover baseline readiness, missing baseline controls, each conditional\nrequirement, and a combined edge. The combined test detects a rule written as\n`if ... elif ...`, which would silently skip one set of requirements.\n\n## Use It\n\nFor each new endpoint or changed data flow, record the edge and update its\nreview tests. Link control names to evidence with a deployment version,\nowner, and observed failure response (Phase 13). Prioritize edges carrying\nsensitive data or irreversible effects and keep unresolved gaps visible.\n\n## Exercises\n\n1. Add a callback edge and identify the trusted source for its operation ID.\n2. Model an edge that reads tenant data and writes externally; prove it needs both rules.\n3. Separate an input byte limit from a post-decompression work limit.\n\n## What This Does Not Protect\n\nA declared control can be incorrect or disconnected from the real path. An\nomitted or incorrectly labeled edge will not produce the right gaps. Review\nreal request traces and exercise each enforcement point; this is a checklist\nfor discovering obligations, not assurance that they are satisfied.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "OAuth and Delegated Identity for Agents",
+      "url": "/learn/identity-apis-and-service-security/oauth-and-delegated-identity-for-agents",
+      "phase": "14",
+      "tags": [
+        "oauth",
+        "delegation",
+        "identity"
+      ],
+      "text": "# OAuth and Delegated Identity for Agents\n\n## The Problem\n\nA reporting assistant acts for an analyst. The analyst may read a report\nwithout authorizing publication. The agent may also run automated jobs as\nitself. Collapsing these two identities makes audits ambiguous and makes it\neasy to apply a broad service permission where a narrow user grant is needed.\n\n## The Concept\n\nOAuth delegates access: an authorization server issues authority, a client\nuses it, and a resource server enforces it. The subject identifies whose\nauthority is delegated; the actor identifies which service is acting for\nthat subject. Audience limits where the credential is accepted, scopes\ndescribe actions it carries, and expiration bounds its validity.\n\n**Deep dive: identity is not authorization.** An ID token is for the\nauthentication client, not a substitute for a resource server access token.\nScopes are typically not object permissions. For example, `read` for the\nreports service is necessary but insufficient to read a particular tenant's\nreport. Audience, identity, scope, freshness, and current object policy are\nseparate predicates; one cannot compensate for another.\n\nIn production, use an established OAuth client and resource-server adapter.\nFor interactive clients, authorization code with PKCE binds the code to the\nclient's original flow; exact redirect registration and state validation\nserve different purposes. Where a provider supports [OAuth token\nexchange](https://www.rfc-editor.org/rfc/rfc8693), request a downstream\naudience and least authority instead of forwarding the ingress credential.\nActor identity must come from the provider's supported delegation semantics\nand trusted caller context; do not assume every token has an `act` claim.\nFor JWTs validate signature, trusted issuer, token profile, audience, and\ntime using the adapter. Opaque tokens require trusted introspection or the\nprovider's equivalent. See [OAuth Security BCP](https://www.rfc-editor.org/rfc/rfc9700).\n\n## Build It\n\n`Delegation` is the normalized output of a hypothetical verified-token\nadapter, not a token parser. `authorize` matches audience, subject and actor,\nthen checks `now < expires_at` and a single server-defined action's scope.\nThe handler must derive the required scope from the operation and caller\nidentities from verified context, never from model arguments.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nread at 59: allowed\npublish at 59: missing-scope\nread at 60: expired\n```\n\nThe actor and audience are unchanged across all three requests. Publication\nlacks its own authority, and previously allowed reading stops at expiry.\n\n## Prove It\n\nTests change one decision input at a time: wrong audience, either wrong\nprincipal, an ungranted action, and the exact expiration tick. The valid read\nproves this is not a deny-all gate.\n\n## Use It\n\nResolve credentials outside the model and give it only a capability handle\nor a structured tool result. Log bounded subject/actor pseudonyms, audience,\nthe policy decision and a correlation ID, not bearer tokens. Enforce\nper-resource authorization at the final service even after a grant passes.\n\n## Exercises\n\n1. Add a different service with the same scope string; ensure grants remain audience-bound.\n2. Define a scope table for two actions and a separate object policy for each.\n3. Document how revocation affects held grants, cached decisions, and active workflows.\n\n## What This Does Not Protect\n\nNo signatures, issuance, PKCE flow, revocation, transport, clock skew, or\nproof of possession are implemented. A valid bearer grant can still be used\nby whoever holds it unless an appropriate sender constraint is in place.\nDo not construct `Delegation` from unauthenticated request data.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Per-Resource Authorization at Retrieval and Tool Time",
+      "url": "/learn/identity-apis-and-service-security/per-resource-authorization-at-retrieval-and-tool-time",
+      "phase": "14",
+      "tags": [
+        "authorization",
+        "retrieval",
+        "tools",
+        "tenant-isolation"
+      ],
+      "text": "# Per-Resource Authorization at Retrieval and Tool Time\n\n## The Problem\n\nAn agent can read a report and propose editing it minutes later. Another\ntenant can have a report with the same local ID, and the original resource\nowner can revoke edits while the agent is thinking. A successful retrieval\nis evidence of neither present authority nor write permission.\n\n## The Concept\n\nAuthorization is a decision over principal, action, resource, and context,\nnot an annotation on a model response. At retrieval time select only\nresources the principal may read, before ranking and injecting context. At\ntool time resolve the proposed target from trusted tenant context and apply\nthe current policy for the exact action. A read permission and an edit\npermission are independent.\n\n**Deep dive: stable identifiers and time-of-check vs. time-of-use.** In a\ntenant-scoped namespace, the identity of `report` is `(tenant, report)`, not\nthe visible display label. Resolve aliases and enforce canonical IDs before\nchecking ownership. If ranking happens against a global set before filtering,\nunauthorized items can consume top-k positions; even when no document is\nreturned, counts and latency can reveal facts about the shared index. Prefer\ntenant- and ACL-constrained candidate selection, then recheck before\nmaterializing content. This builds on Phase 05's retrieval isolation.\n\nAn edit check returns a verdict, not a durable permission. To prevent stale\nwrite decisions, enforce the check with the mutation in one transaction or\nuse a conditional write that depends on the authorized resource and policy\nversions. An upstream approval may still be required, but does not displace\nthis final decision.\n\n## Build It\n\n`retrieve` yields only IDs whose tenant matches and whose readers include the\ncaller. `may_edit` looks up the current record by `(tenant, resource_id)`,\nchecks that the stored identity agrees with the lookup key, and uses\n`editors`, not `readers`. A missing or inconsistent record is a denial.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nretrieved: ['report']\nedit before policy change: True\nedit after policy change: False\n```\n\nBoth tenants have a `report` record and the same reader name; only one ID is\nreturned. Removing the editor leaves read rights unchanged, but prevents\nthe next edit authorization.\n\n## Prove It\n\nTests isolate foreign tenants, private resources, missing targets, and\nmismatched records. The revocation test deliberately preserves read access\nand proves the edit gate does not reuse that decision.\n\n## Use It\n\nKeep tenant and principal outside the model's tool arguments. Scope cached\nresults to principal and authorization version, or recheck on read. Record\nthe action and policy version without logging unauthorized object contents.\nAt public boundaries avoid reason codes that distinguish a hidden object\nfrom a nonexistent object where that difference would disclose existence.\n\n## Exercises\n\n1. Add an allowed reader who is not an editor.\n2. Test two tenants with identical resource IDs and opposite edit policies.\n3. Sketch a conditional mutation that rejects a changed policy revision.\n\n## What This Does Not Protect\n\nThe data structures are trusted in-memory fixtures. No search index,\ndatabase transaction, cache, ownership transfer, or policy consistency is\nimplemented. Revocation cannot erase resource contents already sent to a\nmodel or user; manage retained context separately.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Workload Identity and Short-Lived Credentials",
+      "url": "/learn/identity-apis-and-service-security/workload-identity-and-short-lived-credentials",
+      "phase": "14",
+      "tags": [
+        "workload-identity",
+        "credentials",
+        "least-privilege"
+      ],
+      "text": "# Workload Identity and Short-Lived Credentials\n\n## The Problem\n\nA report worker needs a storage credential. Sharing one long-lived API key\nacross environments makes rotation and attribution difficult. Removing a\ndeployment does not revoke a key that was copied elsewhere.\n\n## The Concept\n\nWorkload identity binds a service principal to platform-verified deployment\nproperties. A trusted issuer uses that binding to issue credentials for a\nspecific resource or peer. For instance, a platform may attest a service\naccount and map it to a workload identity; the resource server validates the\ncredential using the configured trust domain. This identity is not the\ndelegated end-user identity from the OAuth lesson.\n\n**Deep dive: validity and revocation solve different problems.** The lab\nenforces `0 < expires_at - issued_at <= 60` and\n`issued_at <= now < expires_at`. The first predicate constrains what the\nissuer can ask this service to accept, and the second checks whether this\nticket is usable now. A ticket with a future issuance time passes the\nlifetime predicate but not the validity predicate. A deactivated workload\nfails even with a valid window, provided the receiver has current registry\nstate. That freshness guarantee matters during outages and caches.\n\nShort lifetime reduces the post-issuance exposure window but does not make\nbearer credentials confidential or nontransferable. Sender-constrained\ncredentials or mutual TLS can bind usage to possession of a key; a valid\npeer identity still requires per-action authorization. Design credential\nrenewal before expiry, bound clock skew explicitly, and do not continue on\nan expired credential when renewal fails.\n\n## Build It\n\n`Ticket` holds normalized, previously verified claims. `review` intersects\nthem with a trusted active-workload registry and the receiver's configured\naudience. It rejects wrong workload state, wrong audience, overlong lifetime,\nand times outside the interval. The 60-tick ceiling is a teaching policy,\nnot a recommendation for all services.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\ntick 100, active=True: allowed\ntick 159, active=False: inactive-workload\ntick 160, active=True: outside-validity\n```\n\nThe second line demonstrates a policy change before expiry. The last line\nuses active registry state to isolate the effect of the exclusive deadline.\n\n## Prove It\n\nTests check both ends of the window, an overlong and zero-length ticket,\ndisabled workloads, and a different audience. Comparing the last valid\ntick to the expiration tick detects an off-by-one implementation.\n\n## Use It\n\nGive separate workload identities to worker roles and environments. Keep\nkeys out of model-visible content, isolate credential adapters, and test\nrollover and deactivation with the same audience and policy configured in\nproduction. Monitor issuance failures and disabled-identity traffic without\nrecording raw credentials.\n\n## Exercises\n\n1. Map staging and production identities to different downstream audiences.\n2. Define how to bound stale registry lookups without silently failing open.\n3. Distinguish key rotation, workload deactivation, and per-object revocation in a runbook.\n\n## What This Does Not Protect\n\nNo attestation, signature validation, platform integration, clock\nsynchronization, or replay controls are included. A compromised active\nworkload still has its granted authority. Restrict privileges and pair\nidentity verification with resource authorization and auditing.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Webhook, MCP, and Callback Verification",
+      "url": "/learn/identity-apis-and-service-security/webhook-mcp-and-callback-verification",
+      "phase": "14",
+      "tags": [
+        "webhooks",
+        "mcp",
+        "callbacks",
+        "idempotency"
+      ],
+      "text": "# Webhook, MCP, and Callback Verification\n\n## The Problem\n\nA service receives a completion notice for an asynchronous operation.\nA valid sender is not enough to know whether the completion belongs to the\nright operation, or whether the same effect has already been applied.\nTransport authentication and application-level correlation are distinct.\n\n## The Concept\n\nFor a webhook, validate authenticity using the provider's documented method\nagainst the required bytes and metadata, before trusting the parsed fields.\nFor a remote MCP connection, apply authentication for the chosen\n[transport](https://modelcontextprotocol.io/specification/latest/basic/transports)\nand authorization at the server, including origin validation where\napplicable. Bind responses to the correct session and request when a\nresponse is expected. A session ID or a JSON-RPC request ID is not a\nprincipal. Other callback protocols have their own verification rules:\nthere is no universal webhook signature for MCP.\n\n**Deep dive: two identifiers, two invariants.** The delivery ID represents\none delivery identity within a trusted sender/channel namespace.\nThe correlation identifies the application operation the event may\ncomplete. Retries can repeat a delivery ID, but two different delivery IDs\nstill must not complete one single-use operation twice. Store the expected\nsender and channel on the pending operation before dispatch, and bound the\noperation's acceptance window. In production also bind the event type and\ntenant or session where relevant. Use Phase 02's replay and idempotency concepts\nto distinguish transport retries from authorized application effects.\n\n## Build It\n\n`Event` holds previously verified identities and correlation metadata.\n`accept` checks for a known delivery, looks up the pending operation, checks\nsender/channel binding and exclusive expiry, and marks the delivery while\nconsuming that operation. A rejected event does not consume the operation.\nUse `duplicate` to distinguish a known delivery without performing the\ncompletion again.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nmcp/event-1: wrong-context\nwebhook/event-1: accepted\nwebhook/event-1: duplicate\nwebhook/event-2: no-pending-operation\n```\n\nThe wrong-channel event does not reserve the valid webhook's delivery ID.\nThe accepted event consumes the pending operation; both repeat paths stop.\n\n## Prove It\n\nTests check successful consumption, failed correlation without a state\nchange, exact expiry, duplicate delivery, and a fresh delivery ID for a\ncompleted operation.\n\n## Use It\n\nUse a unique constraint for delivery identity, and a conditional state\ntransition for the pending operation in one durable transaction. If\ncompletion publishes downstream work, include an outbox record in the same\ntransaction and make the downstream consumer idempotent. Bound deduplication\nretention by documented retry and reconciliation needs, and do not reuse\ncorrelation IDs while old events can still be accepted.\n\n## Exercises\n\n1. Add a wrong-sender test that proves the correct sender is still accepted.\n2. Include tenant or session binding in pending state and test a mismatch.\n3. Draw the crash boundary between consuming an operation and publishing work.\n\n## What This Does Not Protect\n\nNo protocol traffic, cryptography, concurrent transaction, or external\neffects are implemented. The single-process set is neither durable nor\nbounded. Do not trust arbitrary JSON as an authenticated `Event`. This\nsingle-completion state machine also does not model streaming or recurring\ncallbacks.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Abuse Prevention and Request Budgets",
+      "url": "/learn/identity-apis-and-service-security/abuse-prevention-and-request-budgets",
+      "phase": "14",
+      "tags": [
+        "abuse-prevention",
+        "request-budgets",
+        "cost-controls"
+      ],
+      "text": "# Abuse Prevention and Request Budgets\n\n## The Problem\n\nOne incoming request can cause many model completions, vector queries, or\ntool calls. Limiting requests per minute does not bound that fan-out, while\na per-request cap alone does not protect a shared tenant allowance across\nmany concurrent requests.\n\n## The Concept\n\nKeep three independent decisions: admission rate, concurrent work, and\ncumulative work. Rate limits bound arrivals per time window; concurrency\nlimits bound simultaneously held resources; work budgets bound cost even\nfor one accepted request. Give a request a budget inherited by all child\nsteps, and share a separate tenant budget across that tenant's requests.\nDerive tenant identity from authenticated context, not from an arbitrary\nbudget selector in input.\n\n**Deep dive: reserve before side effects.** A stage's charge is in a\ndocumented work unit, such as conservative estimated input/output tokens\nor credits weighted by operation type. Compare both limits before charging\neither counter: with request remaining `R`, tenant remaining `T`, and cost\n`C`, admit only if `0 < C <= min(R, T)`. In concurrent systems the comparison\nand deductions need one atomic reservation so two workers cannot spend the\nsame balance. Reserve a defensible upper bound where possible; settle from\ntrusted metering data using a stable reservation identifier. Do not refund\nalready consumed work on timeout or retry; do bound outstanding reservations\nand reconcile abandoned ones.\n\n## Build It\n\n`reserve` takes distinct request and tenant counters and a positive cost.\nThe request is checked before the tenant to make denial reasons\ndeterministic; no counter changes on either denial. This is a fixed\nallocation fixture, not a token bucket. Child stages receive the same\nrequest counter, not a fresh allocation.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nmodel: reserved (tenant left=4)\nchild tool: request-budget (tenant left=4)\nsecond request: tenant-budget (tenant left=4)\nremaining tenant capacity: reserved (tenant left=0)\n```\n\nThe model step leaves one unit in its request. The child exceeds that\nallowance; a separate request has enough local units but exceeds the\nremaining tenant balance. An exact fit succeeds.\n\n## Prove It\n\nTests verify exact exhaustion, no partial debit on denial, inherited child\nbudget, shared tenant budget, invalid costs, and rejection of a single\naliased counter. The fixture checks both counters after denied calls.\n\n## Use It\n\nSet limits at ingress and before expensive internal actions. Bound input\nsize, output tokens, retries, fan-out, and deadline independently where\nneeded. Treat tenant-wide controls as limits, not fairness guarantees: one\nactor may consume an entire tenant budget unless further isolation is added.\nUse Phase 12 telemetry for reservation failures, rejected units, and\nestimated versus settled cost without storing prompts or exposing other\ntenants' usage.\n\n## Exercises\n\n1. Assign work units to an embedding call and a bounded tool action.\n2. Design an idempotent settlement record for a timed-out request.\n3. Specify separate responses for per-request exhaustion and a replenishing rate limit.\n\n## What This Does Not Protect\n\nThis single-threaded fixture has no time windows, concurrency control,\ndistributed accounting, metered settlement, or guarantee of fairness. If\ncost estimates systematically undercount, the real work is not bounded by\nthese counters. Validate estimates and enforce hard execution limits.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Containers and Sandboxes for AI Workloads",
+      "url": "/learn/secure-ai-infrastructure/containers-and-sandboxes-for-ai-workloads",
+      "phase": "15",
+      "tags": [
+        "containers",
+        "sandboxing",
+        "resource-limits"
+      ],
+      "text": "# Containers and Sandboxes for AI Workloads\n\n## The Problem\n\nAn inference worker handles files from users and loads model artifacts. It\nneeds bounded scratch space and compute, not unrestricted access to the\nmachine. Running inside a container does not tell you what the process can\nread, which kernel interfaces it can reach, or how much memory it can exhaust.\n\n## The Concept\n\nNamespaces change what resources a process sees; cgroups account for and\nlimit resource use. Neither is a substitute for limiting kernel capabilities\nor system calls. A regular container usually shares the host kernel. For\nhigher-risk code, consider a sandboxed runtime or separate VM, and explicitly\nreview device access and the runtime's remaining shared components.\n\n**Deep dive: separate authority, persistence, and availability.** Non-root\nreduces ordinary process authority but does not neutralize privileged mode.\nA read-only root filesystem controls the image filesystem, not a writable\nmount. Budget scratch separately so one request cannot fill a shared volume;\nconfigure CPU, process, and memory limits independently. A host mount can\nexpose files outside the image even if its own view is read-only. Keep model\nartifacts on a narrowly scoped, immutable volume rather than mounting a host\ndirectory. Keep credentials and the container runtime's control interface out\nof worker reach. In Kubernetes, use the [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)\nas a starting point, not a full workload profile.\n\n## Build It\n\n`Worker` is a normalized configuration fixture. Check positive UID,\nunprivileged mode, read-only root, no host mounts, and a memory limit\nbetween 1 and 1024 MiB. The ceiling is an example for a small worker, not a\nrecommended model serving limit. Return all independent gaps so correcting\none setting does not hide another.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nbaseline: profile satisfied\ndebug: non-root-required, privileged-mode\nuncapped: host-mount, memory-limit\n```\n\nDebug and uncapped workers fail for different reasons. Removing a host\nmount does not fix missing resource bounds.\n\n## Prove It\n\nTests accept the exact memory ceiling, reject zero and an excessive limit,\nand show that privilege, root identity, mount sources, and writability are\nindependent controls.\n\n## Use It\n\nAt admission time inspect the effective specification after defaults and\nmutations, including init and sidecar containers. At runtime verify the\nactual UID, mounted volumes, seccomp profile, and enforced limits. Monitor\ntermination causes and keep rejected workloads out of production rather than\nquietly relaxing the policy.\n\n## Exercises\n\n1. Add a separate allowlist for immutable artifact volumes.\n2. Model a bounded scratch volume and distinguish it from a host mount.\n3. Define evidence that a runtime enforced a memory bound.\n\n## What This Does Not Protect\n\nThe lab never starts a process or validates capabilities, seccomp, user\nnamespaces, devices, or a runtime class. Passing the fixture does not\nestablish isolation or prove that a container can run untrusted code safely.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Network Egress and Domain Controls",
+      "url": "/learn/secure-ai-infrastructure/network-egress-and-domain-controls",
+      "phase": "15",
+      "tags": [
+        "egress",
+        "dns",
+        "network-policy",
+        "tls"
+      ],
+      "text": "# Network Egress and Domain Controls\n\n## The Problem\n\nAn inference service needs one model registry. If it can initiate arbitrary\nconnections, the registry requirement turns into general network ability.\nChecking only an application-supplied URL is insufficient: name resolution,\nredirects, and proxy behavior affect the actual destination.\n\n## The Concept\n\nUse default-deny network policy and a narrowly scoped egress broker. For a\nnamed HTTPS service, validate canonical host, scheme, and port against\nserver-side policy. Constrain the address used for the connection, and\nstill perform normal TLS identity verification for the intended host.\nNetwork reachability and authenticated peer identity answer different questions.\n\n**Deep dive: keep validation attached to the connection.** A trusted resolver\nmay return multiple IPv4 or IPv6 candidates. A successful policy check on\none address says nothing about other addresses a transport might select.\nEither constrain all candidates or have the broker connect only to a vetted\naddress without a second uncontrolled resolution; preserve the original\nhostname for TLS. Apply policy again to redirect destinations or disable\nredirects. Account for proxies, alternate transports, and connection reuse\nin the enforcement path. A DNS allowlist is not a general substitute for\nnetwork enforcement and peer authentication.\n\n## Build It\n\nAccept a canonical host, port, and final address records as inert inputs.\nThe toy policy pins `models.example:443` to a documentation-only CIDR.\nNo resolution, a parse failure, or any address outside the range is a\ndenial. This deliberately strict policy rejects a mixed candidate set.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nmodels.example 192.0.2.5: allowed\ntelemetry.example 192.0.2.5: destination-denied\nmodels.example 192.0.2.5, 198.51.100.7: address-denied\n```\n\nAn approved address does not approve another hostname. An approved\nhostname does not approve every answer associated with it.\n\n## Prove It\n\nTests exercise exact host and port, a valid multi-address result, mixed\nrecords, empty resolution, and invalid addresses. The mixed fixture catches\nan implementation that uses `any` rather than requiring every candidate.\n\n## Use It\n\nRoute model downloads and connector traffic through distinct workload\npolicies. Log the effective destination and policy result with bounded\nmetadata, not credentials or full user URLs. For providers with changing\naddresses, use an owned update mechanism or an identity-aware gateway\ninstead of broad exceptions to a static CIDR policy.\n\n## Exercises\n\n1. Add a second allowed service with a separate network.\n2. Add an IPv6 policy fixture and test IPv4/IPv6 mismatch.\n3. Draw a redirect flow and label where the next destination is verified.\n\n## What This Does Not Protect\n\nThe function does not parse URLs, resolve DNS, open sockets, verify TLS,\nconfigure a proxy, or prevent direct connections. An allowed service may\nstill be inappropriate for particular data; apply data and action policy\nseparately.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "GPU Serving Isolation and Multi-Tenancy",
+      "url": "/learn/secure-ai-infrastructure/gpu-serving-isolation-and-multi-tenancy",
+      "phase": "15",
+      "tags": [
+        "gpu",
+        "tenant-isolation",
+        "capacity",
+        "placement"
+      ],
+      "text": "# GPU Serving Isolation and Multi-Tenancy\n\n## The Problem\n\nBatching requests across tenants can improve accelerator utilization, but\ncapacity accounting is not a confidentiality boundary. Requests may share\ndevice memory allocators, a model process, a scheduler, or caches. A tenant\ncan also consume enough memory to disrupt service for everyone else.\n\n## The Concept\n\nClassify data and workload sensitivity before placement. Shared pools can\nserve approved classes; stronger separation can require dedicated devices\nand possibly separate nodes. Hardware partitions and time slicing have\ndifferent isolation properties. Verify the guarantees of the device,\ndriver, and runtime actually deployed rather than inferring them from\nthe word *partition*.\n\n**Deep dive: charge the expected peak, not just loaded weights.** For a\nstandard attention implementation, an approximate per-sequence KV cache\nsize is `2 × layers × KV heads × head dimension × cached tokens × bytes\nper element`. The factor of two is for keys and values. Batching multiplies\nthe active sequence contribution; allocator overhead, padding, workspaces,\nand fragmentation affect the real peak. Enforce tenant quota independently\nof available device memory. Bind reuse of tenant-specific state to tenant\nand model revision, and control residual state and error output when a\ndevice or worker is reassigned.\n\n## Build It\n\nThe trusted placement request specifies a tenant, sensitivity, current usage,\nquota, and positive memory estimate. The checker verifies pool ownership,\nrequires a dedicated pool for sensitive work, then tests both `used + needed\n<= limit` and `needed <= free_mib`. An eligible request still needs an atomic\nreservation before dispatch.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nshared batch: eligible\nshared sensitive: dedicated-required\ndedicated sensitive: eligible\noversized batch: tenant-quota\n```\n\nDedicated placement changes the sensitive decision. Free capacity in the\nshared pool does not override a tenant quota.\n\n## Prove It\n\nTests cover exact fit, foreign dedicated placement, required isolation,\nseparate quota and capacity denials, and invalid negative estimates.\n\n## Use It\n\nVerify actual placement against scheduler and device inventory, reserve\ncapacity atomically, and reconcile after job failure or cancellation.\nMonitor saturation and rejected admissions per pool without exposing\none tenant's sensitive activity to others. Document what may share a\ndevice, a host, a model process, and each class of cache.\n\n## Exercises\n\n1. Estimate KV memory for two different context limits.\n2. Test quota exhaustion with free capacity still available.\n3. Specify cleanup and verification when a dedicated worker is reassigned.\n\n## What This Does Not Protect\n\nNo accelerator is used. The fixture does not reserve memory, enforce\ndevice isolation, erase VRAM, or prevent shared-resource side channels.\nThe sensitivity flag and usage are trusted inputs, not client assertions.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Kubernetes and Cloud IAM Boundaries",
+      "url": "/learn/secure-ai-infrastructure/kubernetes-and-cloud-iam-boundaries",
+      "phase": "15",
+      "tags": [
+        "kubernetes",
+        "cloud-iam",
+        "federation"
+      ],
+      "text": "# Kubernetes and Cloud IAM Boundaries\n\n## The Problem\n\nAn inference pod needs read-only model storage. A Kubernetes service account\nnamed `worker` may also exist in test clusters or other namespaces. Mapping\nthe short name to a cloud role grants authority to more workloads than\nintended. Kubernetes RBAC and cloud IAM protect different APIs.\n\n## The Concept\n\nKubernetes RBAC governs Kubernetes API actions. A cloud federation trust\npolicy governs which verified workloads can exchange credentials. A cloud\npermissions policy then governs which action and resource the resulting\nidentity can use. A successful exchange is not unrestricted cloud access.\n\n**Deep dive: bind the issuer, audience, and subject.** A projected service\naccount token should target the intended exchange audience. Verify the\ntrusted issuer and its signature and time claims; bind the subject to the\nintended namespace and service account. In the lab, the cluster field is\nalready derived from verified issuer context. A client's claimed cluster name\nor pod label is not evidence. Review who can create workloads under the\nservice account, mutate pods, or edit federation bindings: administrative\nauthority over identity use matters even if the storage grant is read-only.\n\n## Build It\n\n`authorize` accepts a verified workload tuple and token audience. Resolve\nthe exact `(cluster, namespace, account)` binding and look up a cloud\ngrant keyed by `(role, action, resource)`. Any missing binding or grant\ndenies the operation.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nprod-east/read/verified-models: allowed\nstaging/read/verified-models: unbound-workload\nprod-east/write/verified-models: permission-denied\n```\n\nMatching names in staging do not inherit the production binding, and\nproduction read access does not grant writes.\n\n## Prove It\n\nTests vary each identity component, the audience, the action, and the\nresource independently. The positive test requires both a valid trust\nbinding and a specific grant.\n\n## Use It\n\nSeparate workload roles and environments (Phase 14). Avoid implicit\ndefault accounts and broad node credentials for application access.\nReview federation policy and cloud grants together; monitor exchanges\nand downstream resource decisions without recording raw tokens.\n\n## Exercises\n\n1. Add a separate binding and storage target for staging.\n2. Draw who can launch workloads as the production account.\n3. Design a test that distinguishes Kubernetes API authority from storage authority.\n\n## What This Does Not Protect\n\nNo token validation, exchange, RBAC, cloud IAM, or infrastructure is\ncalled. Real policy composition may include explicit denies, resource\npolicies, and organization restrictions not represented here.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Safe Plugin and Connector Installation",
+      "url": "/learn/secure-ai-infrastructure/safe-plugin-and-connector-installation",
+      "phase": "15",
+      "tags": [
+        "plugins",
+        "connectors",
+        "capabilities",
+        "integrity"
+      ],
+      "text": "# Safe Plugin and Connector Installation\n\n## The Problem\n\nA report connector can run code and call external services. A trusted name\ndoes not guarantee a particular artifact or least-privilege configuration.\nApproval for an earlier build must not automatically extend to new bytes\nor added permissions.\n\n## The Concept\n\nSeparate package authenticity, artifact integrity, and authorization.\nAuthenticity ties metadata to a trusted publisher or review process.\nIntegrity compares actual bytes with the digest in independently trusted\nmetadata. Authorization restricts what the installed connector can do.\nEven authenticated code can behave outside the operator's intent.\n\n**Deep dive: match the reviewed artifact and enforce capabilities below\nit.** Hash the exact immutable bytes selected for installation, including\nplatform or dependency differences where relevant. Never derive an\napproval from the candidate being evaluated. The demo constructs its\napproval from a fixed known fixture solely to make the exercise reproducible.\nA capability list is not isolation: use an executor or broker that actually\nrestricts external effects. Hold tokens outside the connector where feasible,\nand scope actions and resources independently. Disable connector upgrades\nthat would change reviewed bytes or expand authority without review.\n\n## Build It\n\n`Approval` binds identity, SHA-256 digest, and allowed capabilities. Check\nidentity first, compare the digest of inert bytes, then require\n`requested <= approval.capabilities`. The function never imports or installs\nthe package. A pass is eligibility for the installation pipeline, not\nauthorization for arbitrary runtime actions.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nreviewed: eligible\nchanged package: digest-mismatch\nexpanded capabilities: capability-denied\n```\n\nChanging only the bytes or only the requested authority independently\ninvalidates eligibility.\n\n## Prove It\n\nTests check narrowed and empty permission sets, wrong identity, differing\nbytes, and additional authority. Identical bytes for a different plugin\ndo not carry over the original approval.\n\n## Use It\n\nApply Phase 10 provenance and pinning at acquisition, then verify exact\ndigests and permissions before loading. Separate install from execution.\nInventory deployed connector versions and grants, and arrange to revoke\nboth runtime permissions and outstanding credentials when offboarding.\n\n## Exercises\n\n1. Add an independently approved connector for a distinct resource.\n2. Model expiration of approval or revocation of a known version.\n3. Describe how to prevent a package swap between review and load.\n\n## What This Does Not Protect\n\nA digest does not prove publisher identity or code safety. The lab does not\nvalidate signatures, inspect packages, resolve dependencies, control\nruntime effects, or handle connector-specific data retention.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Backup, Recovery, and Model Rollback",
+      "url": "/learn/secure-ai-infrastructure/backup-recovery-and-model-rollback",
+      "phase": "15",
+      "tags": [
+        "backup",
+        "rollback",
+        "recovery",
+        "rpo",
+        "rto"
+      ],
+      "text": "# Backup, Recovery, and Model Rollback\n\n## The Problem\n\nSwitching to an older set of weights may not restore a working service.\nServing code, tokenizers, policies, indexes, and data migrations can change\nindependently. A restore can complete quickly and still lose too much data\nor reintroduce a known security issue.\n\n## The Concept\n\nDefine the recovery point objective (RPO), the acceptable amount of data\nloss measured in time, and recovery time objective (RTO), the acceptable\nrecovery duration. Measure actual recoverability rather than counting\nbackups. Bind restore evidence to an immutable bundle that names compatible\nserving code, model, tokenizer, policy, and dependencies; track mutable\nstate and its consistency point separately.\n\n**Deep dive: define the measurement boundaries first.** The recovery point\ngap is the failure/reference time minus the newest consistent state that\ncan actually be recovered, not the timestamp of a backup job finishing.\nRecovery duration should include the agreed start event and end only when\nintegrity checks, serving checks, and traffic readiness have succeeded.\nRestore from independently protected, authenticated backups. Verify\ndeletion and retention obligations so recovery does not silently resurrect\ndata that was removed. Revalidate older bundles against current security\npolicy before routing traffic.\n\n## Build It\n\nCheck a trusted drill result against an exact verified bundle and required\nschema. Then require nonnegative age at most 15 minutes, restoration at\nmost 30 minutes, and a passing smoke test. These are illustrative targets.\nPassing is eligibility, not permission to switch production traffic.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nmeets targets: eligible\nstale snapshot: recovery-point\nincompatible schema: schema-mismatch\n```\n\nA 12-minute restore cannot make an overly old snapshot acceptable.\nA quick restore with the wrong schema is also rejected.\n\n## Prove It\n\nTests cover inclusive thresholds, wrong bundle and schema, impossible or\nstale ages, an overlong restore, and a failed smoke check despite good\ntimings.\n\n## Use It\n\nRun isolated restore drills and record the snapshot point, completion\ntime, candidate identity, and test results. Stage traffic gradually and\ncheck model behavior, policy decisions, and state compatibility. If a\nmigration is irreversible, consider forward recovery rather than assuming\nan older release can read migrated state.\n\n## Exercises\n\n1. Define a rollback bundle for a model and its vector index.\n2. Add a security smoke check that must pass before traffic.\n3. Write the timeline used to measure RPO and RTO during a drill.\n\n## What This Does Not Protect\n\nNo backups, storage, snapshots, migrations, or traffic switches are\nimplemented. A drill result does not prove an artifact is unrevoked at\nincident time, nor that identical restore performance is guaranteed.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Supply-Chain Policies for Build and Deployment",
+      "url": "/learn/secure-ai-infrastructure/supply-chain-policies-for-build-and-deployment",
+      "phase": "15",
+      "tags": [
+        "supply-chain",
+        "provenance",
+        "deployment",
+        "admission"
+      ],
+      "text": "# Supply-Chain Policies for Build and Deployment\n\n## The Problem\n\nA deployment references an artifact that passed a scan last week. If the\nevidence was for a different artifact, a mutable name, or an untrusted\nbuilder, the scan is not a reason to admit this deployment. Passing staging\ndoes not constitute production approval.\n\n## The Concept\n\nBuild policy governs how an artifact is produced. Deployment policy\ngoverns whether that exact artifact may run in a particular environment.\nUse immutable artifact identifiers, authenticated provenance, an inventory,\nand independently scoped review evidence. See the [SLSA provenance model](https://slsa.dev/spec/v1.0/provenance)\nfor an example of build evidence structure.\n\n**Deep dive: verify the evidence envelope and its relationships.** An\nattestation verifier authenticates authorized signers and interprets trusted\npredicate types. Then policy compares the attested subject digest to the\ndigest in the deployment request. A valid signature on the wrong subject or\npredicate must not satisfy a gate. A trusted builder identity alone is not\nenough; pin the expected workflow or recipe, lock dependencies, and ensure\nthe deployment actually uses the same digest. Scan freshness, policy version,\nand approval authority require their own checks in a real gate.\n\n## Build It\n\n`Evidence` represents already authenticated and combined records for one\nsubject; fixture artifact names stand in for digests. Require a known\nenvironment, exact artifact match, approved builder/recipe, and passing\ninventory and scan evidence. Production additionally requires its own\napproval. Unknown environments fail closed.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nstaging/digest-7: eligible\nproduction/digest-7: missing-evidence\nstaging/digest-8: artifact-mismatch\n```\n\nThe same evidence is insufficient for production and cannot transfer to\nanother artifact even in staging.\n\n## Prove It\n\nTests verify staging eligibility, both sides of production approval, both\nbuilder and recipe identity, exact subject binding, and a denied unknown\nenvironment.\n\n## Use It\n\nGenerate provenance and inventory in the protected build, then verify\nthem at deployment admission. Record artifact identity, policy version,\nenvironment, and decision for audit (Phases 10 and 13). Use independent\nreview for production approvals, and test revocation and evidence service\noutages without silently weakening admission.\n\n## Exercises\n\n1. Add expiry for scan evidence and test the exact deadline.\n2. Model independent builder and approver signer sets.\n3. Explain how to handle a revoked rollback artifact.\n\n## What This Does Not Protect\n\nThe lab does not verify signatures, build artifacts, scan vulnerabilities,\nor deploy software. An authenticated build can still contain defects, and\nthe gate cannot protect a deployment path that does not use it.\n"
     },
     {
       "kind": "project",

@@ -1,0 +1,8 @@
+[
+  {"question":"What is the main inventory unit?","options":["A deployed use case","A weight file alone"],"answer":0},
+  {"question":"What happens when an external write is enabled?","options":["The tier stays basic","Enhanced review applies"],"answer":1},
+  {"question":"Can missing risk information be treated as false?","options":["No","Yes"],"answer":0},
+  {"question":"What identifies the exact configuration under review?","options":["The persistent system ID alone","The release ID"],"answer":1},
+  {"question":"What is residual risk?","options":["Risk remaining after controls","The model download size"],"answer":0},
+  {"question":"Does the internal tier determine legal classification?","options":["Yes","No"],"answer":1}
+]

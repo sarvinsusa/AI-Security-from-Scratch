@@ -1,0 +1,8 @@
+[
+  {"question":"What does sufficient free memory establish?","options":["Capacity, not confidentiality","That tenants cannot affect each other","That the quota is satisfied"],"answer":0},
+  {"question":"What happens to sensitive work on a shared pool in this profile?","options":["It passes if memory is available","It requires dedicated placement"],"answer":1},
+  {"question":"Why does the KV formula include a factor of two?","options":["Two GPUs are required","There are always two requests","Both keys and values occupy memory"],"answer":2},
+  {"question":"What should follow an eligible decision before dispatch?","options":["An atomic reservation","A new unbounded estimate"],"answer":0},
+  {"question":"Can non-sensitive work use a pool dedicated to another tenant?","options":["Yes","No"],"answer":1},
+  {"question":"What must be verified on the deployed hardware?","options":["Only advertised utilization","Only the driver name","The actual isolation guarantees"],"answer":2}
+]

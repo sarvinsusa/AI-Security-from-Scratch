@@ -1,0 +1,8 @@
+[
+  {"question":"Which limit bounds cumulative fan-out for one request?","options":["The shared request work budget","Only the ingress rate limit","Only the number of TCP connections"],"answer":0},
+  {"question":"When does the lab debit the counters?","options":["After the tenant check even if the request fails","Only if both limits allow the positive reservation"],"answer":1},
+  {"question":"Why keep a shared tenant counter?","options":["To reuse the same counter as the request","To estimate document similarity","To bound aggregate work across requests"],"answer":2},
+  {"question":"Which request counter should a child stage use?","options":["The existing parent request counter","A new full allowance","Only an anonymous global counter"],"answer":0},
+  {"question":"Can a local balance be debited when the tenant balance denies?","options":["Yes","No"],"answer":1},
+  {"question":"What must be atomic in concurrent accounting?","options":["Writing a debug message","Parsing a cost label","Checking and deducting both balances"],"answer":2}
+]

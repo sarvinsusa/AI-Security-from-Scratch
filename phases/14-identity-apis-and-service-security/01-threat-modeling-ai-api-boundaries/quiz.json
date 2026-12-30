@@ -1,0 +1,8 @@
+[
+  {"question":"What does ingress authentication establish?","options":["Who entered the system","Which reports that user may read","Permission for any downstream effect"],"answer":0},
+  {"question":"Which edge needs resource authorization in the example?","options":["The client sending bounded text","The gateway selecting tenant documents","The release reviewer opening a checklist"],"answer":1},
+  {"question":"What does an empty gap list mean?","options":["The topology is automatically complete","The service passed penetration testing","Declared controls satisfy this local profile"],"answer":2},
+  {"question":"Does auditing an effect replace authorizing it?","options":["No, the controls serve distinct purposes","Yes, if the audit is retained"],"answer":0},
+  {"question":"What belongs in a boundary review beyond the success path?","options":["Only the gateway URL","Retries, errors, and callbacks","Only model latency"],"answer":1},
+  {"question":"What if one edge has both flags?","options":["Apply only tenant checks","Apply only audit checks","Apply both sets of requirements"],"answer":2}
+]

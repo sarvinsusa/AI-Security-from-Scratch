@@ -1,0 +1,8 @@
+[
+  {"question":"What is a compensating control meant to do?","options":["Reduce the exposure introduced by an exception","Remove the need to review risk"],"answer":0},
+  {"question":"At the exact expiry tick, what does the fixture do?","options":["Extend the deadline automatically","Return expired"],"answer":1},
+  {"question":"Who should approve the exception?","options":["An authorized person independent of the owner","The requester alone"],"answer":0},
+  {"question":"Can verified evidence for another scope activate the exception?","options":["Yes","No"],"answer":1},
+  {"question":"What should happen if the substitute control stops working?","options":["Stop applying the exception","Wait for renewal"],"answer":0},
+  {"question":"Can an internal exception waive a statutory obligation?","options":["Yes","No"],"answer":1}
+]

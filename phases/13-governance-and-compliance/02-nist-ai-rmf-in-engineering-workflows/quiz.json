@@ -1,0 +1,8 @@
+[
+  {"question":"Which AI RMF function is cross-cutting?","options":["GOVERN","MEASURE"],"answer":0},
+  {"question":"Which function examines intended context and plausible harms?","options":["MANAGE","MAP"],"answer":1},
+  {"question":"Where does candidate evaluation fit in this profile?","options":["MEASURE","GOVERN"],"answer":0},
+  {"question":"Which function covers risk treatment and rollback planning here?","options":["MAP","MANAGE"],"answer":1},
+  {"question":"Does an evaluation for an older release satisfy this gate?","options":["No","Yes"],"answer":0},
+  {"question":"Is the lab profile an official NIST certification checklist?","options":["Yes","No"],"answer":1}
+]

@@ -1,0 +1,8 @@
+[
+  {"question":"What is a correlation ID for?","options":["Matching an event to a pending operation","Authenticating its sender","Replacing transport security"],"answer":0},
+  {"question":"Does a rejected wrong-channel event consume the operation?","options":["Yes","No"],"answer":1},
+  {"question":"What happens to a fresh delivery ID for an already completed operation?","options":["It always applies the effect again","It creates a new operation","It has no pending operation to complete"],"answer":2},
+  {"question":"What should production commit together?","options":["Delivery deduplication and operation consumption","Signature keys and message text in a log","A new operation for each retry"],"answer":0},
+  {"question":"Is an MCP session ID proof of caller identity?","options":["Yes","No"],"answer":1},
+  {"question":"When is a pending operation with expires_at=30 no longer eligible?","options":["Only before tick 30","Starting at tick 31","Starting at tick 30"],"answer":2}
+]
