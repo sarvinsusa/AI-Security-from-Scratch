@@ -1,0 +1,8 @@
+[
+  {"question":"What does the lab generate?","options":["A plan of reviewed fixture IDs","New payloads"],"answer":0},
+  {"question":"Which cell is ranked first?","options":["Any successful covered cell","An uncovered cell"],"answer":1},
+  {"question":"Why keep a frozen holdout?","options":["To evaluate after development without tuning to its outcomes","To increase the development budget"],"answer":0},
+  {"question":"Is a scheduled case already executed evidence?","options":["Yes","No"],"answer":1},
+  {"question":"Why log a deterministic tie-break?","options":["To make plans reproducible","To guarantee the system passes"],"answer":0},
+  {"question":"Can an adaptive batch failure rate estimate deployment risk by itself?","options":["Yes","No"],"answer":1}
+]

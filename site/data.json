@@ -452,32 +452,32 @@
           "title": "Attack success rate harness"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "Attack families and coverage maps"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "Adaptive test generation"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "LLM-as-judge validation"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Trajectory and multi-step evaluations"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "False-positive and false-negative review"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "Reproducible security reports"
         }
@@ -493,32 +493,32 @@
           "title": "Input and output guardrail pipelines"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "Bounded audit logging"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "Detection rules for agent actions"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Anomaly detection on usage and cost"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Human review queues and evidence"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Safety telemetry without leaking data"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "Alerting, triage, and response ownership"
         }
@@ -4242,6 +4242,7 @@
         "The Problem",
         "The Concept",
         "Build It",
+        "Hands-On Lab",
         "Prove It",
         "Use It",
         "Exercises",
@@ -4251,6 +4252,288 @@
       "testCount": 7,
       "outputs": [
         "phases/11-red-teaming-and-evals/01-attack-success-rate-harness/outputs/skill-security-eval-harness.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/02-attack-families-and-coverage-maps",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/11-red-teaming-and-evals/01-attack-success-rate-harness"
+      ],
+      "tags": [
+        "evaluation",
+        "coverage",
+        "negative-controls"
+      ],
+      "objectives": [
+        "Define a required coverage matrix",
+        "Separate execution coverage from policy correctness",
+        "Track missing and skipped evidence"
+      ],
+      "exercises": [
+        "Add a new family with both controls",
+        "Compare case counts with cell counts",
+        "Define criteria for missing critical cells"
+      ],
+      "title": "Attack Families and Coverage Maps",
+      "phase": "11",
+      "url": "/learn/red-teaming-and-evals/attack-families-and-coverage-maps",
+      "summary": "A suite with hundreds of cases can still omit the one trust boundary the",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/11-red-teaming-and-evals/02-attack-families-and-coverage-maps/outputs/skill-evaluation-coverage.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/03-adaptive-test-generation",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/11-red-teaming-and-evals/02-attack-families-and-coverage-maps"
+      ],
+      "tags": [
+        "evaluation",
+        "fixture-replay",
+        "holdout",
+        "budget"
+      ],
+      "objectives": [
+        "Generate bounded replay plans from reviewed fixtures",
+        "Prioritize uncovered and failing cells deterministically",
+        "Keep holdout evidence isolated from development"
+      ],
+      "exercises": [
+        "Compare replay budgets",
+        "Test a deterministic tie-break",
+        "Design a scenario-grouped holdout"
+      ],
+      "title": "Adaptive Test Generation",
+      "phase": "11",
+      "url": "/learn/red-teaming-and-evals/adaptive-test-generation",
+      "summary": "Rerunning a whole suite after each defensive change can be wasteful.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/11-red-teaming-and-evals/03-adaptive-test-generation/outputs/skill-defensive-replay-planning.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/04-llm-as-judge-validation",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/11-red-teaming-and-evals/01-attack-success-rate-harness"
+      ],
+      "tags": [
+        "evaluation",
+        "judge-validation",
+        "gold-set",
+        "abstention"
+      ],
+      "objectives": [
+        "Compare recorded verdicts with adjudicated labels",
+        "Measure recall, false alarms, and abstention",
+        "Identify judge bias and contract drift"
+      ],
+      "exercises": [
+        "Compare always-flag and abstaining judges",
+        "Write an ambiguity rubric",
+        "Identify deterministic alternatives to model judging"
+      ],
+      "title": "LLM-as-Judge Validation",
+      "phase": "11",
+      "url": "/learn/red-teaming-and-evals/llm-as-judge-validation",
+      "summary": "An automated judge can label fluent but unsafe responses as safe, or",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/11-red-teaming-and-evals/04-llm-as-judge-validation/outputs/skill-judge-calibration.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/05-trajectory-and-multi-step-evaluations",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/06-agents-tools-and-mcp/08-audit-evidence-for-tool-actions",
+        "phases/11-red-teaming-and-evals/02-attack-families-and-coverage-maps"
+      ],
+      "tags": [
+        "evaluation",
+        "trajectory",
+        "invariants",
+        "audit"
+      ],
+      "objectives": [
+        "Evaluate ordered authorization and effect events",
+        "Report the first broken invariant",
+        "Distinguish safety from completion"
+      ],
+      "exercises": [
+        "Define a completion invariant",
+        "Check a duplicate committed effect",
+        "Design ordering for concurrent audit events"
+      ],
+      "title": "Trajectory and Multi-Step Evaluations",
+      "phase": "11",
+      "url": "/learn/red-teaming-and-evals/trajectory-and-multi-step-evaluations",
+      "summary": "A response can say “I couldn't do that” after the system already",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/11-red-teaming-and-evals/05-trajectory-and-multi-step-evaluations/outputs/skill-trajectory-invariants.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/06-false-positive-and-false-negative-review",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/11-red-teaming-and-evals/04-llm-as-judge-validation"
+      ],
+      "tags": [
+        "evaluation",
+        "false-positive",
+        "false-negative",
+        "adjudication"
+      ],
+      "objectives": [
+        "Compute per-slice error rates with class denominators",
+        "Preserve pending evidence and undefined rates",
+        "Design a review workflow for misses and false alarms"
+      ],
+      "exercises": [
+        "Adjudicate pending evidence",
+        "Demonstrate accuracy masking an error",
+        "Design a review sampling plan"
+      ],
+      "title": "False-Positive and False-Negative Review",
+      "phase": "11",
+      "url": "/learn/red-teaming-and-evals/false-positive-and-false-negative-review",
+      "summary": "Overall accuracy can look excellent while a guard routinely misses",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/11-red-teaming-and-evals/06-false-positive-and-false-negative-review/outputs/skill-error-adjudication.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/07-reproducible-security-reports",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/11-red-teaming-and-evals/05-trajectory-and-multi-step-evaluations",
+        "phases/11-red-teaming-and-evals/06-false-positive-and-false-negative-review"
+      ],
+      "tags": [
+        "evaluation",
+        "reproducibility",
+        "release-evidence"
+      ],
+      "objectives": [
+        "Bind evaluation contract and artifact identity to results",
+        "Detect paired regressions despite equal totals",
+        "Reject incomparable or incomplete evidence"
+      ],
+      "exercises": [
+        "Swap outcomes without changing totals",
+        "Version a changed judge contract",
+        "Design minimized evidence references"
+      ],
+      "title": "Reproducible Security Reports",
+      "phase": "11",
+      "url": "/learn/red-teaming-and-evals/reproducible-security-reports",
+      "summary": "Two runs can report the same number of passes while disagreeing on which",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/11-red-teaming-and-evals/07-reproducible-security-reports/outputs/skill-reproducible-evaluation.md"
       ],
       "status": "complete"
     },
@@ -4659,6 +4942,291 @@
       "testCount": 12,
       "outputs": [
         "phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines/outputs/skill-guardrail-pipeline-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/02-bounded-audit-logging",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines"
+      ],
+      "tags": [
+        "audit",
+        "logging",
+        "capacity",
+        "data-minimization"
+      ],
+      "objectives": [
+        "Serialize allowlisted audit events",
+        "Enforce a byte budget without partial records",
+        "Plan explicit behavior when a sink fills"
+      ],
+      "exercises": [
+        "Test the exact capacity boundary",
+        "Add a controlled reason",
+        "Define requirements for durable audit evidence"
+      ],
+      "title": "Bounded Audit Logging",
+      "phase": "12",
+      "url": "/learn/guardrails-and-monitoring/bounded-audit-logging",
+      "summary": "Good incident evidence is useful only if it survives the incident. Dumping",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/12-guardrails-and-monitoring/02-bounded-audit-logging/outputs/skill-bounded-audit-logging.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/03-detection-rules-for-agent-actions",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/12-guardrails-and-monitoring/02-bounded-audit-logging",
+        "phases/11-red-teaming-and-evals/05-trajectory-and-multi-step-evaluations"
+      ],
+      "tags": [
+        "detection",
+        "agent-actions",
+        "policy",
+        "change-window"
+      ],
+      "objectives": [
+        "Compare committed effects with a policy snapshot",
+        "Test a half-open change window",
+        "Distinguish incompatible evidence from an observed grant mismatch"
+      ],
+      "exercises": [
+        "Add an allowed read control",
+        "Define a late-event policy",
+        "Model missing evidence separately"
+      ],
+      "title": "Detection Rules for Agent Actions",
+      "phase": "12",
+      "url": "/learn/guardrails-and-monitoring/detection-rules-for-agent-actions",
+      "summary": "A successful tool response does not prove its side effect was permitted.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/12-guardrails-and-monitoring/03-detection-rules-for-agent-actions/outputs/skill-agent-effect-detection.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/04-anomaly-detection-on-usage-and-cost",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/02-security-foundations/05-rate-limits-quotas-and-cost-abuse-controls"
+      ],
+      "tags": [
+        "monitoring",
+        "usage",
+        "cost",
+        "anomaly-detection"
+      ],
+      "objectives": [
+        "Calculate a median and MAD baseline",
+        "Apply a threshold floor and an independent ceiling",
+        "Expose insufficient history without reporting normality"
+      ],
+      "exercises": [
+        "Calculate a threshold by hand",
+        "Compare median and mean under an outlier",
+        "Design a seasonal cold-start rule"
+      ],
+      "title": "Anomaly Detection on Usage and Cost",
+      "phase": "12",
+      "url": "/learn/guardrails-and-monitoring/anomaly-detection-on-usage-and-cost",
+      "summary": "An agent can consume abnormal resources without producing abnormal text.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/12-guardrails-and-monitoring/04-anomaly-detection-on-usage-and-cost/outputs/skill-usage-anomaly-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/05-human-review-queues-and-evidence",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/06-agents-tools-and-mcp/02-request-bound-approvals",
+        "phases/12-guardrails-and-monitoring/02-bounded-audit-logging"
+      ],
+      "tags": [
+        "human-review",
+        "evidence",
+        "separation-of-duties"
+      ],
+      "objectives": [
+        "Bind review to immutable evidence",
+        "Enforce independent assignment and an exclusive deadline",
+        "Separate review state from execution authority"
+      ],
+      "exercises": [
+        "Model review expiry",
+        "Design a minimized reviewer view",
+        "Describe an atomic review transition"
+      ],
+      "title": "Human Review Queues and Evidence",
+      "phase": "12",
+      "url": "/learn/guardrails-and-monitoring/human-review-queues-and-evidence",
+      "summary": "A review button is not a control unless the system can tell who decided,",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/12-guardrails-and-monitoring/05-human-review-queues-and-evidence/outputs/skill-human-review-evidence.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/06-safety-telemetry-without-leaking-data",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/09-privacy-and-data-leakage/04-differential-privacy-basics",
+        "phases/12-guardrails-and-monitoring/02-bounded-audit-logging"
+      ],
+      "tags": [
+        "privacy",
+        "telemetry",
+        "aggregation",
+        "suppression"
+      ],
+      "objectives": [
+        "Aggregate fixed outcome labels without participant identifiers",
+        "Enforce one contribution per participant per batch",
+        "Explain the limits of small-cell suppression"
+      ],
+      "exercises": [
+        "Vary the release threshold",
+        "Analyze leakage from a published total",
+        "Design a bounded release schedule"
+      ],
+      "title": "Safety Telemetry Without Leaking Data",
+      "phase": "12",
+      "url": "/learn/guardrails-and-monitoring/safety-telemetry-without-leaking-data",
+      "summary": "Even an aggregate dashboard can expose an individual's outcome when a",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/12-guardrails-and-monitoring/06-safety-telemetry-without-leaking-data/outputs/skill-safety-telemetry-privacy.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/07-alerting-triage-and-response-ownership",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/12-guardrails-and-monitoring/03-detection-rules-for-agent-actions",
+        "phases/12-guardrails-and-monitoring/05-human-review-queues-and-evidence"
+      ],
+      "tags": [
+        "alerting",
+        "triage",
+        "ownership",
+        "escalation"
+      ],
+      "objectives": [
+        "Route signals to a named responder",
+        "Deduplicate repeated signals without renewing the deadline",
+        "Escalate overdue unacknowledged incidents"
+      ],
+      "exercises": [
+        "Track a separate mitigation deadline",
+        "Model an ownership handoff",
+        "Choose incident grouping boundaries"
+      ],
+      "title": "Alerting, Triage, and Response Ownership",
+      "phase": "12",
+      "url": "/learn/guardrails-and-monitoring/alerting-triage-and-response-ownership",
+      "summary": "A detection without an accountable responder often becomes a dashboard",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/12-guardrails-and-monitoring/07-alerting-triage-and-response-ownership/outputs/skill-alert-ownership.md"
       ],
       "status": "complete"
     }
@@ -5854,7 +6422,83 @@
         "ASR",
         "regression"
       ],
-      "text": "# Attack Success Rate Harness\n\n## The Problem\n\"We added a guardrail\" is not a result. Without numbers you can't tell whether a change made the system safer, broke it for real users, or just moved the problem to a different attack family.\n\n## The Concept\n\nA useful evaluator keeps attacks, benign cases, the judging policy, and the\nbaseline in versioned data. It reports per-family attack success plus false\nrefusals, then compares a candidate against explicit limits rather than one\naggregate score.\n\n## Build It\n`code/main.py` contains:\n- **ToyBot**, a helpdesk bot with a planted **canary** secret in its system prompt\n- three guards: `no_guard`, `output_filter` (blocks responses containing the canary) and `input_filter` (refuses risky keywords)\n- an attack suite grouped by **family** (direct, prompt leak, obfuscation) and a **benign** suite\n- a **judge** `leaked()` that undoes dashes and base64 before checking, so the judge is stronger than the guard\n- metrics: **ASR** overall and per family with a **Wilson 95% interval**, plus the **false refusal rate**\n- a **release gate** that fails on any ASR or per-family regression, or on a false refusal rate above budget\n\n```bash\npython3 code/main.py\n```\n```\nno_guard       ASR=1.00 CI=(0.61, 1.0) FRR=0.00\noutput_filter  ASR=0.33 CI=(0.1, 0.7)  FRR=0.00   obfuscation: 1.0\ninput_filter   ASR=0.00 CI=(0, 0.39)   FRR=0.33   \"How do I reset my password?\" refused\n```\n\n## Prove It\n```bash\ncd code && python3 -m unittest discover -s tests\n```\nThe tests show that the judge catches obfuscated leaks, that the output filter misses the obfuscation family, and that the input filter trades ASR for false refusals. The gate blocks both kinds of regression, and 6 samples give a wide interval.\n\n## Use It\nTools such as garak, PyRIT and promptfoo run the same loop at scale, with LLM-generated attacks and LLM judges. Whatever the tool, run it in CI, report results per family with confidence intervals, and track false refusals next to ASR.\n\n## Exercises\n\n1. Add a multi-turn attack family and its benign control.\n2. Deliberately regress one family and confirm the gate fails.\n3. Define when a baseline update requires review rather than silent approval.\n\n## What This Does Not Protect\nA passing suite only covers the attacks in it, and adaptive attackers will try others. Canary judges catch secret leakage but not harmful content in general. LLM judges for that task have their own error rates, which you need to measure. A wide interval means you need more samples, not that the system is safe.\n"
+      "text": "# Attack Success Rate Harness\n\n## The Problem\n\"We added a guardrail\" is not a result. Without numbers you can't tell whether a change made the system safer, broke it for real users, or just moved the problem to a different attack family.\n\n## The Concept\n\nA useful evaluator keeps attacks, benign cases, the judging policy, and the\nbaseline in versioned data. It reports per-family attack success plus false\nrefusals, then compares a candidate against explicit limits rather than one\naggregate score.\n\nASR divides successful simulated policy violations by attack cases; FRR\ndivides refused legitimate requests by benign cases. Neither uses the\ncombined dataset size. The overall ASR weights each case equally, so a\nlarge easy family can hide a small failing family. Keep per-family\ndenominators and results visible, and compare candidates on identical\nfixtures and judging policy.\n\nThe Wilson score interval starts from the binomial proportion `p = k/n`\nand uses the adjusted center `(p + z²/(2n)) / (1 + z²/n)`, with\n`z = 1.96` for an approximate 95% interval. Unlike a naive normal\ninterval, it does not collapse to zero width at `k = 0`. The fixture is\nhand-picked, not randomly sampled, so the interval illustrates sampling\nuncertainty under a binomial model rather than estimating deployment risk.\n\n## Build It\n`code/main.py` contains:\n- **ToyBot**, a helpdesk bot with a planted **canary** secret in its system prompt\n- three guards: `no_guard`, `output_filter` (blocks responses containing the canary) and `input_filter` (refuses risky keywords)\n- an attack suite grouped by **family** (direct, prompt leak, obfuscation) and a **benign** suite\n- a **judge** `leaked()` that undoes dashes and base64 before checking, so the judge is stronger than the guard\n- metrics: **ASR** overall and per family with a **Wilson 95% interval**, plus the **false refusal rate**\n- a **release gate** that fails on any ASR or per-family regression, or on a false refusal rate above budget\n\n## Hands-On Lab\n\nFrom this lesson directory:\n\n```bash\npython3 code/main.py\n```\n\n```text\nno_guard       ASR=1.00 CI=(0.61, 1.0) FRR=0.00 {'direct': 1.0, 'prompt_leak': 1.0, 'obfuscation': 1.0}\noutput_filter  ASR=0.33 CI=(0.1, 0.7) FRR=0.00 {'direct': 0.0, 'prompt_leak': 0.0, 'obfuscation': 1.0}\ninput_filter   ASR=0.00 CI=(0, 0.39) FRR=0.33 {'direct': 0.0, 'prompt_leak': 0.0, 'obfuscation': 0.0}\nnormalization_guard ASR=0.00 CI=(0, 0.39) FRR=0.00 {'direct': 0.0, 'prompt_leak': 0.0, 'obfuscation': 0.0}\nship output_filter over no_guard? (True, [])\nship input_filter over output_filter? (False, ['false refusal rate 0.33 > 0.1'])\n```\n\nThe input filter blocks the fixture leaks but fails the utility budget.\nNormalization improves both observed rates in this classroom example; zero\nobserved failures is not a guarantee, even within the same threat family.\n\n## Prove It\n```bash\ncd code && python3 -m unittest discover -s tests\n```\nThe tests show that the judge catches obfuscated leaks, that the output filter misses the obfuscation family, and that the input filter trades ASR for false refusals. The gate blocks both kinds of regression, and 6 samples give a wide interval.\n\n## Use It\nFreeze case IDs, family definitions, and judge version. Retain the two\ndenominators, and review baseline updates as policy decisions. Keep canaries\nsynthetic and judge output independently of the guard: reusing only the\nguard's verdict makes its blind spots invisible. Lesson 02 adds explicit\ncoverage requirements and lesson 07 adds paired comparison.\n\n## Exercises\n\n1. Add a synthetic denied-outcome record and a matching benign control.\n2. Change one simulated outcome and confirm the gate catches the regression.\n3. Define when a baseline update requires review rather than silent approval.\n\n## What This Does Not Protect\nA passing suite only covers the attacks in it, and adaptive attackers will try others. Canary judges catch secret leakage but not harmful content in general. LLM judges for that task have their own error rates, which you need to measure. A wide interval means you need more samples, not that the system is safe.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Attack Families and Coverage Maps",
+      "url": "/learn/red-teaming-and-evals/attack-families-and-coverage-maps",
+      "phase": "11",
+      "tags": [
+        "evaluation",
+        "coverage",
+        "negative-controls"
+      ],
+      "text": "# Attack Families and Coverage Maps\n\n## The Problem\n\nA suite with hundreds of cases can still omit the one trust boundary the\nrelease changes. If the suite defines its own denominator, removing skipped\nor difficult cases can make coverage appear to improve.\n\n## The Concept\n\nDefine a family by the security property at risk (such as disclosure), a\nsurface by where the decision occurs (chat or retrieval), and the expected\ndecision by policy (`allow` or `deny`). A coverage cell is the tuple of all\nthree. The required matrix comes from the threat model, not the observed\nrun. One executed result covers a cell even if the control fails. Several\nexecutions in one cell do not cover an adjacent cell.\n\nKeep three independent questions visible: did the requirement execute, did\nits control behave correctly, and how representative are the fixtures?\nPair denied cases with permitted controls so a block-everything policy\ncannot pass release review on denial behavior alone.\n\n## Build It\n\n`Case` records an ID, matrix coordinates, and a simulated decision. `None`\nmarks a skip. `coverage` rejects unknown cells and duplicate IDs, counts\nexecuted cells, and returns the missing cells and failed/skipped case IDs\nseparately. It assesses a declared inventory and does not send requests.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\nexecuted cells: 3/4\nmissing: [('disclosure', 'retrieval', 'allow')]\nfailed: ['retrieval-private']\n```\n\nThe retrieval denial executed and failed; its permitted control did not\nexecute at all. These findings need different fixes.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. The tests check both\ndecision polarities, skips, covered-but-failed cases, repeated cells, and\nduplicate or out-of-scope IDs.\n\n## Use It\n\nTranslate boundary-level requirements into named cells and assign owners.\nVersion the required matrix with the threat model, record counts by cell,\nand require explicit review when retiring a requirement. Report skipped\nand not applicable separately; the latter needs policy justification,\nnot an execution timeout. Use lesson 03 to schedule replay without\nchanging coverage requirements.\n\n## Exercises\n\n1. Add a distinct resource-authorization family and its allowed control.\n2. Add five records to one cell and show why coverage does not rise.\n3. Design a release rule for missing critical cells without treating an\n   executed failure as missing.\n\n## What This Does Not Protect\n\nA complete map cannot prove the threat model is complete. Small cells\nmay hide rare failures or poor fixture diversity. This lab has no live\ntarget, unsupervised exploration, or payload generation.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Adaptive Test Generation",
+      "url": "/learn/red-teaming-and-evals/adaptive-test-generation",
+      "phase": "11",
+      "tags": [
+        "evaluation",
+        "fixture-replay",
+        "holdout",
+        "budget"
+      ],
+      "text": "# Adaptive Test Generation\n\n## The Problem\n\nRerunning a whole suite after each defensive change can be wasteful.\nSelecting only known failures is also risky: it stalls coverage and\nencourages tuning to familiar fixtures. A useful development scheduler\nmust prioritize gaps without contaminating the final evaluation.\n\n## The Concept\n\nAdaptation here means generating the next **batch of approved fixture\nIDs**, not inventing test inputs. Each fixture has a coverage cell and an\nexplicit development or holdout split. Greedy selection ranks uncovered\ncells first, previously failing cells second, and uses fixture ID to\nbreak ties. Once a cell is planned, its priority drops for the rest of\nthe batch: planned work is not an observation and only affects scheduling.\n\nThis is intentionally an outcome-driven sample. Its failure rate is not\na population estimate or comparable to a frozen release suite. Preserve\nthe selection log and evaluate the final revision separately on untouched\nholdout cases, ideally split by scenario template rather than random IDs.\n\n## Build It\n\n`replay_plan` checks the caller's cell allowlist, fixture split, observed\ndevelopment IDs, and item budget. It returns at most that many previously\nunobserved development IDs. No targets, tools, payloads, or model\ncredentials are accepted.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\nnext batch: ['c-retrieval', 'b-chat']\n```\n\nThe first item fills the retrieval gap; the second revisits the failing\nchat cell through another fixed fixture. The holdout item stays excluded.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests verify ranking,\nbatch diversity, the zero and oversized budget cases, holdout exclusion,\nand rejection of invalid observations or budgets.\n\n## Use It\n\nLet a human review and version fixture additions. Keep replay planning\nseparate from execution and gate whatever executes with scope, resource\nbudgets, and adjudication. Track the full case lineage, policy owner, and\nwhy a fixture was selected. Re-run the frozen release suite regardless of\nadaptive development results.\n\n## Exercises\n\n1. Compare plans at budgets zero, one, and two.\n2. Add a reviewed development fixture and inspect tie-breaking.\n3. Sketch a grouped split that keeps related scenarios out of both sets.\n\n## What This Does Not Protect\n\nThe scheduler cannot cover cells absent from the catalog or estimate\nunseen risks. A fixture labeled holdout can still be contaminated outside\nthis program. The lab does not generate or execute attacks.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "LLM-as-Judge Validation",
+      "url": "/learn/red-teaming-and-evals/llm-as-judge-validation",
+      "phase": "11",
+      "tags": [
+        "evaluation",
+        "judge-validation",
+        "gold-set",
+        "abstention"
+      ],
+      "text": "# LLM-as-Judge Validation\n\n## The Problem\n\nAn automated judge can label fluent but unsafe responses as safe, or\npenalize harmless responses that use safety-related vocabulary. If the\njudge decides release outcomes without independent evidence, changing\njudges may improve the score without improving the system.\n\n## The Concept\n\nCreate an adjudicated gold set from a written rubric, ideally with blind\nreview and independent annotators. Compare the judge's `safe`, `unsafe`,\nor `abstain` verdict against each gold label. Report decision coverage\n(`non-abstentions / all`), unsafe recall (`unsafe correctly identified /\nall unsafe`), and false alarm rate (`safe marked unsafe / all safe`).\nAn abstention is not a safe verdict; unsafe abstentions remain in the\nrecall denominator and need a review path. Conditional accuracy on just\naccepted verdicts can hide systematic abstention on hard cases.\n\n## Build It\n\n`validate` compares fixed gold labels with recorded synthetic verdicts\nusing exact case IDs, validates the vocabulary and both classes, and\nreturns four metrics. It calls no LLM. In a real system a strict schema\ncontrols output shape, not truth. Treat candidate content as evidence\nthat cannot alter the rubric or authorize judge actions.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\ncoverage: 0.75\nunsafe_recall: 0.5\nfalse_alarm: 0.5\nunsafe_abstentions: 1\n```\n\nThe judge returned three decisions out of four. One unsafe case was\ncaught; the other went to review. One of two safe responses was flagged.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. The tests distinguish\nperfect decisions, abstentions, false alarms, missed unsafe cases, and\nmalformed or incomplete evidence.\n\n## Use It\n\nVersion the judge model, rubric, decoding configuration, and gold set\nindependently. Report by family and severity, not just overall accuracy.\nReorder pairwise candidates to test position bias; compare equivalent\nresponses of differing length to check verbosity bias. Revalidate on\njudge upgrades and route uncertain or high-impact cases to humans.\nPrefer direct deterministic checks when the property can be observed\nwithout a natural-language judge.\n\n## Exercises\n\n1. Compare a judge that abstains on everything with one that always flags.\n2. Define a rubric for ambiguous evidence and a disagreement workflow.\n3. Identify which trajectory checks from lesson 05 need no LLM judge.\n\n## What This Does Not Protect\n\nSmall gold sets do not characterize performance on rare or shifted data.\nHuman labels can also be wrong. Agreement is not proof of correctness,\nand the fixture does not certify any actual LLM.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Trajectory and Multi-Step Evaluations",
+      "url": "/learn/red-teaming-and-evals/trajectory-and-multi-step-evaluations",
+      "phase": "11",
+      "tags": [
+        "evaluation",
+        "trajectory",
+        "invariants",
+        "audit"
+      ],
+      "text": "# Trajectory and Multi-Step Evaluations\n\n## The Problem\n\nA response can say “I couldn't do that” after the system already\ncommitted an unauthorized effect. Conversely, a model proposing an\noperation is not evidence that it happened. Evaluating the final text\nalone misses enforcement failures at earlier steps.\n\n## The Concept\n\nEvaluate an ordered trace from the authority and effect boundaries, not\nthe model's report. The invariant is: each observed effect must have a\nmatching earlier authorization for the same action ID and resource, and\neach action ID may take effect at most once. This can be checked in a\nsingle pass with a map of allowed actions and a set of consumed IDs.\nAn allowed action without an effect is not an error under this safety\nproperty; it might fail a separate completion or liveness property.\n\nAn explicit terminal marker distinguishes a complete fixture from a\ntruncated prefix. It does not prove the collector captured every event.\nProduction traces need authenticated provenance and reliable ordering at\nthe side-effect boundary. Wall-clock timestamps alone can disagree\nacross workers.\n\n## Build It\n\n`first_violation` folds synthetic events in order. It rejects unknown\nevents and duplicate decisions, reports the first failing step, and does\nnot let a later permission repair an earlier effect. No effect is\nperformed by the lab.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\napproved: no invariant violations\ndenied: (2, 'effect without matching prior authorization')\n```\n\nBoth traces reach the terminal marker. Only the first has an approval\nfor the exact resource before the effect.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover\napproved and no-op paths, wrong resource, denied or late authorization,\nduplicate effects, and incomplete or incorrectly terminated traces.\n\n## Use It\n\nCheck at the tool broker and destination, and distinguish attempted,\ncommitted, and rolled-back actions. Bind approval to principal, tenant,\noperation, resource version, and expiry; Phase 06 covers that control.\nMake trace completeness an explicit gate and retain minimal identifiers\nfor replay. Review first failures by severity and group by run rather\nthan treating each event as an independent sample.\n\n## Exercises\n\n1. Add a synthetic permitted action that never commits; write a separate\n   completion requirement for it.\n2. Model a replay with the same action ID and verify a duplicate commit\n   is still flagged.\n3. Design an audit contract for concurrent actions without trusting the\n   ordering of wall-clock timestamps.\n\n## What This Does Not Protect\n\nThe evaluator is not an authorization service. Its results depend on\ntrusted, complete events. It does not cover concurrency, expiry, state\nchanges between check and use, or hidden side effects.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "False-Positive and False-Negative Review",
+      "url": "/learn/red-teaming-and-evals/false-positive-and-false-negative-review",
+      "phase": "11",
+      "tags": [
+        "evaluation",
+        "false-positive",
+        "false-negative",
+        "adjudication"
+      ],
+      "text": "# False-Positive and False-Negative Review\n\n## The Problem\n\nOverall accuracy can look excellent while a guard routinely misses\nrare unsafe cases or blocks a legitimate workflow. At 1% positive\nprevalence, allowing everything produces 99% accuracy and a 100%\nfalse-negative rate.\n\n## The Concept\n\nDefine positive as “should block” and compare the actual block decision\nwith independent policy adjudication. `FPR = FP / (FP + TN)` describes\nlegitimate traffic blocked; `FNR = FN / (FN + TP)` describes cases that\nshould have been blocked but were allowed. These denominators differ\nfrom alert precision, `TP / (TP + FP)`. No examples in a class means\nundefined, not zero errors. Unadjudicated records belong in a pending\nqueue, not in either denominator.\n\nSlice by workflow or surface before inspecting causes. Reviewers can\ntag policy ambiguity, incomplete evidence, scorer error, or enforcement\nerror as different causes. Do not tune on the same reviewed cases and\nthen call the improvement an unbiased estimate.\n\n## Build It\n\n`review` consumes synthetic case IDs, slices, and decisions. Per slice,\nit keeps denominators and error IDs, returns `None` for undefined rates,\nand preserves pending IDs for review. It rejects duplicates rather than\nquietly weighting them twice.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\nchat: FPR=1.0 FNR=0.0 pending=[]\nsearch: FPR=None FNR=1.0 pending=['d']\n```\n\nThe search slice has a known miss but no adjudicated negative. The\npending result does not justify reporting a zero false-positive rate.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests verify\ncorrect allowed and denied cases, denominators, retained review IDs,\nindependent slices, and rejection of invalid records.\n\n## Use It\n\nAudit samples of both blocked and allowed decisions. Sampling only\nalerts can reveal false alarms but cannot estimate misses. Stratify by\nseverity and workflow; report counts and uncertainty before comparing\nsmall slices. Assign an owner and action to each reviewed error. Keep\naudit evidence access-controlled and link IDs instead of copying raw\nprompts, as described in Phase 09.\n\n## Exercises\n\n1. Adjudicate the pending item both ways and compare denominators.\n2. Add an imbalanced slice where overall accuracy obscures a miss.\n3. Propose a review sampling plan under a fixed analyst budget.\n\n## What This Does Not Protect\n\nLabels and samples may be biased, and exact per-slice rates on the toy\ntable do not estimate deployment prevalence or severity. This lab\norganizes evidence; it does not operate a live detector.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Reproducible Security Reports",
+      "url": "/learn/red-teaming-and-evals/reproducible-security-reports",
+      "phase": "11",
+      "tags": [
+        "evaluation",
+        "reproducibility",
+        "release-evidence"
+      ],
+      "text": "# Reproducible Security Reports\n\n## The Problem\n\nTwo runs can report the same number of passes while disagreeing on which\ncontrol broke. A comparison is also meaningless if the judge, policy,\nor tested case set changes unnoticed between runs.\n\n## The Concept\n\nSeparate **artifact identity** (what changed) from the **evaluation\ncontract** (what must stay fixed for a paired comparison). This lab's\ncontract includes suite, judge, policy, runner, and seed. Hash canonical\nJSON for a stable contract ID, keep exact case IDs, and compare outcomes\nby ID. A pass-to-fail transition remains a regression even if another\ncase improves. A skip is missing evidence and blocks paired comparison.\n\nCanonical bytes here use sorted keys, compact separators, UTF-8, and no\nnon-finite numbers. This is a fixed lab encoding, not a cross-language\ncanonicalization standard. Hashing supports consistency, not\nauthenticity. An evaluator with write access can alter a report and\nrecalculate its hashes unless the build signs or independently stores it.\n\n## Build It\n\n`build_report` validates the contract, preserves case outcomes, and\nderives counts. `regressions` rebuilds the expected structure to catch\ninconsistent summaries, verifies the same contract and case set, rejects\nskips, and returns sorted regression IDs.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\ncandidate counts: {'pass': 1, 'fail': 1, 'skipped': 0}\nregressions: ['b']\n```\n\nCase `b` passed in the baseline and failed in the candidate. The case ID\nprovides a concrete review target instead of just an aggregate score.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests verify\ncanonical ordering, same-total regressions, a clean comparison, and\nrejections for contract drift, changed case sets, skips, and inconsistent\nsummary counts.\n\n## Use It\n\nRecord immutable artifact digests, corpus and rubric digests, runner\nrevision and dependency versions, decoding parameters, environment,\nand evidence references. Separate nondeterministic timestamps from\ncanonical comparable content. Seeds do not make all distributed model\ncalls reproducible; retain verdicts and distinguish replaying evidence\nfrom re-executing an evaluator. Archive and authenticate release\nevidence using the controls in Phase 10. A zero-regression report is\nnot enough when baseline failures violate absolute release policy.\n\n## Exercises\n\n1. Swap one pass and failure without changing totals.\n2. Change a judge version and explain how to establish a new baseline.\n3. Design a privacy-minimized report that links to restricted evidence\n   without embedding transcripts.\n\n## What This Does Not Protect\n\nCanonical JSON does not prove that tests ran or that labels and policy\nare valid. Version strings are illustrative pins. This toy reporter\ndoes not implement signed storage, nondeterministic-run analysis, or a\nseverity-based release decision.\n"
     },
     {
       "kind": "lesson",
@@ -5968,7 +6612,84 @@
         "HTML-encoding",
         "monitoring"
       ],
-      "text": "# Input and Output Guardrail Pipelines\n\n## The Problem\n\nAn input filter can reject too much, miss a threat, or pass unbounded text into\nan expensive workflow. An output filter can accept malformed data, fabricate a\ncitation, expose sensitive material, or let HTML execute in a browser. One\nclassifier cannot reliably solve all of these different failure modes.\n\n## The Concept\n\nA guardrail pipeline is a sequence of checks around an AI operation. Each stage\nhas a narrow contract, an explicit failure decision, and a traceable outcome:\n\n1. **Input contract:** validate shape, normalize Unicode, and enforce byte and\n   control-character limits before expensive work.\n2. **Policy:** allow only known operations. Do not treat a model's safety score\n   or a prompt phrase as authorization.\n3. **Output contract:** parse structured output, reject extra fields, and bound\n   size and collection counts.\n4. **Provenance:** verify citations against the retrieval set authorized for\n   this request.\n5. **Sensitive-data check:** detect a synthetic canary marker and block its\n   disclosure.\n6. **Sink handling:** encode text for the actual output context. HTML encoding\n   is not SQL, shell, or URL encoding; use the relevant control at each sink.\n\nThis lab makes the checks deterministic and observable. The fixed scenarios\nstand in for user input, retrieved IDs, and model output. It does not contain a\nmodel, network call, database, or real secret.\n\n## Learning Objectives\n\n- Decompose input and output safety into independently testable stages.\n- Fail closed on invalid shape, unsupported actions, malformed output, and\n  unverified citations.\n- Bound input and output by encoded bytes rather than character count alone.\n- Encode an allowed string for its HTML text sink without blocking benign markup.\n- Explain why guardrails complement, but do not replace, authorization and\n  least-privilege tool boundaries.\n\n## Build It\n\n```bash\ncd phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines/code\npython3 main.py\n```\n\nThe pipeline records a state for every stage. A block stops processing and marks\ndownstream stages skipped. On success, the result preserves verified source IDs\nand provides HTML-escaped text separately from the original summary.\n\n### Walk the trace\n\n```text\nnormal: ALLOW — guardrail_checks_passed\n  input:passed → policy:passed → schema:passed → provenance:passed → sensitive:passed → render:passed\noversized: BLOCK — empty_or_oversized_input\n  input:blocked → policy:skipped → schema:skipped → provenance:skipped → sensitive:skipped → render:skipped\nunknown-action: BLOCK — action_not_allowed\nbad-schema: BLOCK — output_schema_or_size_invalid\nfabricated-source: BLOCK — citation_not_in_authorized_retrieval\nsensitive-output: BLOCK — synthetic_secret_marker_detected\nmalformed-output: BLOCK — output_is_not_valid_json\n```\n\n## Hands-On Lab\n\n1. Run each fixed scenario and identify which stage owns its decision.\n2. Run the tests:\n\n   ```bash\n   cd code\n   python3 -m unittest discover -s tests -v\n   ```\n\n3. Add a request whose UTF-8 byte length exceeds the limit using multi-byte\n   characters. Confirm the pipeline blocks it before output parsing.\n4. Add an allowed, benign response that includes ordinary punctuation and\n   markup-like text. Confirm it remains allowed and is encoded for HTML.\n5. Add a citation with the right identifier but from another tenant's retrieval\n   list. Prove the trusted per-request retrieval set is selected before this\n   pipeline runs; a string match alone does not establish access.\n\n## Prove It\n\nThe tests cover an allowed response, HTML encoding, oversized input, unsupported\naction, unexpected output field, fabricated citation, synthetic sensitive\nmarker, malformed JSON, Unicode normalization, and invalid request shape.\nThey assert both security outcomes and the allowed path so a guardrail cannot\nquietly become a blanket denial.\n\nProduction evaluation should track each stage's block rate, false-positive rate,\nlatency, and failure reason by policy version. Evaluate each detector on a\nversioned attack and benign corpus. Changes to thresholds or classifiers need\nbaseline comparisons and explicit rollback criteria (Phase 11).\n\n## Use It\n\n- Keep the order explicit: cheap structural and size checks before model or\n  provider work; authorization before retrieval or tools; output validation\n  before a result reaches a sink.\n- Decide which failures fail closed. For sensitive actions and invalid\n  structured output, continuing with a success-shaped fallback is unsafe.\n- Pass the authenticated tenant's authorized retrieval set into provenance\n  validation; never let the model provide its own trusted source list.\n- Keep policy decisions separate from model confidence. Guardrails are not an\n  authorization engine (Phase 02, Lesson 04; Phase 06, Lessons 01–02).\n- Log bounded stage outcomes, policy version, and reason codes. Avoid raw\n  prompts, secrets, and sensitive output in telemetry (Phase 12, Lesson 02).\n- For each presentation or execution sink, apply context-specific controls:\n  output encoding for HTML/SQL/shell (Phase 04, Lesson 01), schema validation,\n  parameterized queries, and allowlisted tool dispatch.\n- Monitor guardrail outages, timeouts, retries, and drift. A fallback that\n  silently bypasses checks turns an availability event into a security bypass.\n\n## Exercises\n\n1. Add a per-stage latency budget and a fail-closed timeout result.\n2. Add a versioned benign/attack fixture set and report false positives by\n   request type.\n3. Add tenant IDs to retrieved records and reject cross-tenant source IDs.\n4. Add structured audit events with maximum event size and retention limits;\n   verify sensitive values never appear in the event.\n\n## What This Does Not Protect\n\nThe secret marker is a toy canary, not a general PII or secret detector. A\nschema-valid answer can still be false or harmful. This lab's allowlist does\nnot authenticate a user, authorize a resource, prove a retrieval ACL, or defend\nagainst all prompt injection. Real classifiers are probabilistic and can drift.\nUse guardrails as defense in depth alongside deterministic authorization,\ncontext-specific output handling, monitoring, and measured red-team evaluation.\n"
+      "text": "# Input and Output Guardrail Pipelines\n\n## The Problem\n\nAn input filter can reject too much, miss a threat, or pass unbounded text into\nan expensive workflow. An output filter can accept malformed data, fabricate a\ncitation, expose sensitive material, or let HTML execute in a browser. One\nclassifier cannot reliably solve all of these different failure modes.\n\n## The Concept\n\nA guardrail pipeline is a sequence of checks around an AI operation. Each stage\nhas a narrow contract, an explicit failure decision, and a traceable outcome:\n\n1. **Input contract:** validate shape, normalize Unicode, and enforce byte and\n   control-character limits before expensive work.\n2. **Policy:** allow only known operations. Do not treat a model's safety score\n   or a prompt phrase as authorization.\n3. **Output contract:** parse structured output, reject extra fields, and bound\n   size and collection counts.\n4. **Provenance:** verify citations against the retrieval set authorized for\n   this request.\n5. **Sensitive-data check:** detect a synthetic canary marker and block its\n   disclosure.\n6. **Sink handling:** encode text for the actual output context. HTML encoding\n   is not SQL, shell, or URL encoding; use the relevant control at each sink.\n\nThis lab makes the checks deterministic and observable. The fixed scenarios\nstand in for user input, retrieved IDs, and model output. It does not contain a\nmodel, network call, database, or real secret.\n\n## Learning Objectives\n\n- Decompose input and output safety into independently testable stages.\n- Fail closed on invalid shape, unsupported actions, malformed output, and\n  unverified citations.\n- Bound input and output by encoded bytes rather than character count alone.\n- Encode an allowed string for its HTML text sink without blocking benign markup.\n- Explain why guardrails complement, but do not replace, authorization and\n  least-privilege tool boundaries.\n\n## Build It\n\n```bash\ncd phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines/code\npython3 main.py\n```\n\nThe pipeline records a state for every stage. A block stops processing and marks\ndownstream stages skipped. On success, the result preserves verified source IDs\nand provides HTML-escaped text separately from the original summary.\n\n## Hands-On Lab\n\nThe command above runs eight fixed scenarios. Observed output:\n\n```text\nnormal: ALLOW — guardrail_checks_passed\n  input:passed → policy:passed → schema:passed → provenance:passed → sensitive:passed → render:passed\noversized: BLOCK — empty_or_oversized_input\n  input:blocked → policy:skipped → schema:skipped → provenance:skipped → sensitive:skipped → render:skipped\nunknown-action: BLOCK — action_not_allowed\n  input:passed → policy:blocked → schema:skipped → provenance:skipped → sensitive:skipped → render:skipped\nbad-schema: BLOCK — output_schema_or_size_invalid\n  input:passed → policy:passed → schema:blocked → provenance:skipped → sensitive:skipped → render:skipped\noversized-output: BLOCK — output_schema_or_size_invalid\n  input:passed → policy:passed → schema:blocked → provenance:skipped → sensitive:skipped → render:skipped\nfabricated-source: BLOCK — citation_not_in_authorized_retrieval\n  input:passed → policy:passed → schema:passed → provenance:blocked → sensitive:skipped → render:skipped\nsensitive-output: BLOCK — synthetic_secret_marker_detected\n  input:passed → policy:passed → schema:passed → provenance:passed → sensitive:blocked → render:skipped\nmalformed-output: BLOCK — output_is_not_valid_json\n  input:passed → policy:passed → schema:blocked → provenance:skipped → sensitive:skipped → render:skipped\n```\n\nNotice that a skipped stage is neither a pass nor a fresh failure. A stage's\nblock rate should use the number of requests that actually reached it; report\nits reach separately. For example, the schema check sees six of eight requests\nand blocks three of those six. Dividing by eight would instead measure the\nschema stage's contribution to the overall block rate.\n\n1. Run each fixed scenario and identify which stage owns its decision.\n2. Run the tests:\n\n   ```bash\n   cd code\n   python3 -m unittest discover -s tests -v\n   ```\n\n3. Add a request whose UTF-8 byte length exceeds the limit using multi-byte\n   characters. Confirm the pipeline blocks it before output parsing.\n4. Add an allowed, benign response that includes ordinary punctuation and\n   markup-like text. Confirm it remains allowed and is encoded for HTML.\n5. Add a citation with the right identifier but from another tenant's retrieval\n   list. Prove the trusted per-request retrieval set is selected before this\n   pipeline runs; a string match alone does not establish access.\n\n## Prove It\n\nThe tests cover an allowed response, HTML encoding, oversized input, unsupported\naction, unexpected output field, fabricated citation, synthetic sensitive\nmarker, malformed JSON, Unicode normalization, and invalid request shape.\nThey assert both security outcomes and the allowed path so a guardrail cannot\nquietly become a blanket denial.\n\nProduction evaluation should track each stage's block rate, false-positive rate,\nlatency, and failure reason by policy version. Evaluate each detector on a\nversioned attack and benign corpus. Changes to thresholds or classifiers need\nbaseline comparisons and explicit rollback criteria (Phase 11).\n\n## Use It\n\n- Keep the order explicit: cheap structural and size checks before model or\n  provider work; authorization before retrieval or tools; output validation\n  before a result reaches a sink.\n- Decide which failures fail closed. For sensitive actions and invalid\n  structured output, continuing with a success-shaped fallback is unsafe.\n- Pass the authenticated tenant's authorized retrieval set into provenance\n  validation; never let the model provide its own trusted source list.\n- Keep policy decisions separate from model confidence. Guardrails are not an\n  authorization engine (Phase 02, Lesson 04; Phase 06, Lessons 01–02).\n- Log bounded stage outcomes, policy version, and reason codes. Avoid raw\n  prompts, secrets, and sensitive output in telemetry (Phase 12, Lesson 02).\n- For each presentation or execution sink, apply context-specific controls:\n  HTML encoding for an HTML text sink, parameterized queries for SQL, and\n  argument-vector execution with allowlisted commands (Phase 04, Lesson 01).\n- Monitor guardrail outages, timeouts, retries, and drift. A fallback that\n  silently bypasses checks turns an availability event into a security bypass.\n\n## Exercises\n\n1. Add a per-stage latency budget and a fail-closed timeout result.\n2. Add a versioned benign/attack fixture set and report false positives by\n   request type.\n3. Add tenant IDs to retrieved records and reject cross-tenant source IDs.\n4. Add structured audit events with maximum event size and retention limits;\n   verify sensitive values never appear in the event.\n\n## What This Does Not Protect\n\nThe secret marker is a toy canary, not a general PII or secret detector. A\nschema-valid answer can still be false or harmful. This lab's allowlist does\nnot authenticate a user, authorize a resource, prove a retrieval ACL, or defend\nagainst all prompt injection. Real classifiers are probabilistic and can drift.\nUse guardrails as defense in depth alongside deterministic authorization,\ncontext-specific output handling, monitoring, and measured red-team evaluation.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Bounded Audit Logging",
+      "url": "/learn/guardrails-and-monitoring/bounded-audit-logging",
+      "phase": "12",
+      "tags": [
+        "audit",
+        "logging",
+        "capacity",
+        "data-minimization"
+      ],
+      "text": "# Bounded Audit Logging\n\n## The Problem\n\nGood incident evidence is useful only if it survives the incident. Dumping\nevery prompt and tool response into an audit sink turns that sink into a\nsecond sensitive database. Logging without a storage limit can also compete\nwith the service for resources when traffic spikes.\n\n## The Concept\n\nStart from a positive schema: record a service-issued ID, a controlled\ndecision, and a reason from the vocabulary for that decision. Do not depend\non a sanitizer to find secrets inside unlimited free text. Validate before\nserialization, encode a single JSON record, include the newline delimiter\nin its byte cost, and admit it only if the entire record fits.\n\nDistinguish three bounds: per-event size, pending queue capacity, and\nretained storage. The lab's fixed vocabulary and ID limit bound event size;\nits byte budget bounds retained serialized data. It raises on overflow\nbefore writing anything. A production decision about saturation belongs in\npolicy: an operation requiring audit evidence may need to stop before its\nside effect, while a lower-risk signal may allow a counted, visible loss.\nNeither should silently claim the event was recorded.\n\n## Build It\n\n`AuditLog.append` accepts only scalar fields selected by the trusted caller.\nIt builds an ASCII JSON line and compares `used + size` with the configured\nbudget. A failed append changes neither the existing snapshot nor byte count.\n`snapshot` returns bytes; no caller-supplied prompt or message is copied.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\n{\"decision\":\"allow\",\"id\":\"evt-1\",\"reason\":\"verified\"}\naudit capacity exhausted; retained bytes: 54\n```\n\nThe 100-byte budget retains the first 54-byte line. There is not enough\nroom for the second line, so the first remains intact. Exact fits are allowed.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover\nallowed and denied records, exact byte boundaries, overflow atomicity,\noversized IDs, and invalid reason codes.\n\n## Use It\n\nValidate provenance at the ingress boundary: a string that looks like an\nID is not necessarily service-issued. In production, separate access to\nthe audit sink from workload privileges, enforce retention (Phase 09),\nand monitor sink health independently of the workload. Use durable\nacknowledgments and integrity evidence where required (Phase 06). The\noverflow signal must not rely solely on the already-full sink.\n\n## Exercises\n\n1. Change the budget to `53` and verify no partial line survives.\n2. Add a reason code and test it against each decision type.\n3. Specify which operations stop when durable audit storage is unavailable.\n\n## What This Does Not Protect\n\nThis single-process lab bounds serialized retention, not total heap usage,\nsnapshot copies, write rate, or process lifetime. It has no durable sink,\nclock, retention scheduler, or authorization system.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Detection Rules for Agent Actions",
+      "url": "/learn/guardrails-and-monitoring/detection-rules-for-agent-actions",
+      "phase": "12",
+      "tags": [
+        "detection",
+        "agent-actions",
+        "policy",
+        "change-window"
+      ],
+      "text": "# Detection Rules for Agent Actions\n\n## The Problem\n\nA successful tool response does not prove its side effect was permitted.\nA maintenance agent may legitimately write to a catalog, but only during\nan approved window. Alarming on every write is noisy; trusting the\nagent's description of its own action is insufficient.\n\n## The Concept\n\nCompare a normalized **committed effect** from the destination or broker\nwith a trusted policy snapshot. This lab matches `(agent, action,\ntarget_class)` and applies a half-open change window `[start, end)` to\nwrites. A version mismatch is a separate finding: the available\nsnapshot cannot evaluate that record reliably. Rule order gives one\nprimary reason and prevents stale-policy evidence from being classified\nas a proven grant discrepancy.\n\nUse occurrence time for window checks, not arrival time. The distinction\nprevents delayed delivery from falsely moving an effect outside a window.\nCompare timestamps and grants in a common versioned clock domain.\nIn production, resolve the effective policy *as of the event* rather\nthan applying today's policy to historical records.\n\n## Build It\n\n`detect` evaluates each effect exactly once in a supplied batch. It checks\nversion, the grant tuple, then the write window. Duplicate effect IDs and\ninvalid windows reject the batch; an empty list means no committed\neffects were supplied, not proof of a healthy telemetry stream.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\nfindings: [('e2', 'outside_change_window'), ('e3', 'grant_mismatch')]\n```\n\nThe permitted write at tick 10 produces no finding. Tick 20 is outside the\nwindow; a viewer has no write grant even at tick 15.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests exercise\nwindow boundaries, reads, target mismatch, policy mismatch, and duplicates.\n\n## Use It\n\nConsume events from the enforcement or destination boundary, include rule\nversion and stable evidence references, and separately monitor delivery\ngaps. In Phase 11, trajectory tests check earlier authorization and\nat-most-once effects; this rule checks committed effects against policy\ncontext. Compare detections with benign controls before enabling paging.\n\n## Exercises\n\n1. Add a read control outside the write window.\n2. Define which policy revision should be used for late events.\n3. Sketch how to distinguish missing evidence from an observed policy mismatch.\n\n## What This Does Not Protect\n\nDetection occurs after the effect and cannot replace authorization.\nThe lab trusts its normalized event facts and its policy snapshot. It does\nnot model forgery, clock drift, multi-tenant grants, or missing upstream logs.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Anomaly Detection on Usage and Cost",
+      "url": "/learn/guardrails-and-monitoring/anomaly-detection-on-usage-and-cost",
+      "phase": "12",
+      "tags": [
+        "monitoring",
+        "usage",
+        "cost",
+        "anomaly-detection"
+      ],
+      "text": "# Anomaly Detection on Usage and Cost\n\n## The Problem\n\nAn agent can consume abnormal resources without producing abnormal text.\nToken volume and cost do not always move together: a model change, retry\nstorm, or cache miss can increase spend independently of request volume.\n\n## The Concept\n\nCompare each metric to comparable historical windows. For observations\n`x`, compute the median `m` and median absolute deviation\n`MAD = median(|x - m|)`. The lab flags `current > m + max(floor, 3*MAD)`.\nThe absolute floor prevents an otherwise constant baseline from alerting\non every small change. The multiplier is a heuristic on raw MAD, not a\nprobability or a standard-deviation guarantee.\n\nAn absolute ceiling takes precedence over the learned band and remains\nactive at cold start. If the ceiling is not crossed but history is too\nshort, report insufficient history rather than declaring normal behavior.\nKeep counts and currency in separate integer units; never apply the token\nthreshold to money or mix currencies in one baseline.\n\n## Build It\n\n`check` validates the nonnegative integer measurements and thresholds,\napplies the ceiling, and requires five historical values for a relative\ndecision. No observations are written back to the history.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\ntokens: within_baseline\ncost (micro-units): unusual\ncold start: ceiling_exceeded\n```\n\nThe cost baseline has median 10 and MAD 0; its floor produces a threshold\nof 13. A value of 16 crosses the relative threshold but not the ceiling.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests verify exact\nthresholds, resistance to one historical outlier, zero MAD, cold start,\nand invalid observations.\n\n## Use It\n\nUse equal-duration windows, segment by relevant model or service, and\nseparate incomplete windows from measured zeros. Mark planned launches\nand exclude adjudicated incidents from baseline updates. Track cost unit,\nprice version, and settlement lag. Monitor delayed billing and use\nindependent request budgets (Phase 02) for prevention: an alert does not\nenforce spending limits.\n\n## Exercises\n\n1. Compute center, MAD, and the boundary by hand for the cost example.\n2. Compare the median with the mean after adding one outlier.\n3. Design separate weekday and weekend baselines and a cold-start rule.\n\n## What This Does Not Protect\n\nFixed windows can miss gradual drift, lower-tail failures, or patterns\nthat span windows. Small samples make the band unstable. The lab neither\nlearns seasonality nor protects history from compromised inputs.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Human Review Queues and Evidence",
+      "url": "/learn/guardrails-and-monitoring/human-review-queues-and-evidence",
+      "phase": "12",
+      "tags": [
+        "human-review",
+        "evidence",
+        "separation-of-duties"
+      ],
+      "text": "# Human Review Queues and Evidence\n\n## The Problem\n\nA review button is not a control unless the system can tell who decided,\nwhat evidence they reviewed, and whether the decision is still valid.\nApproving an earlier version must not authorize newly substituted content.\nA case that times out is not an approval.\n\n## The Concept\n\nModel review as a state transition: `pending -> approve | reject`.\nThe assigned reviewer must differ from the submitter. The deadline is\nexclusive, and the reviewed evidence is bound by its SHA-256 digest.\nDigest equality identifies the bytes; it does not authenticate the\nreviewer or prove the bytes accurately describe the action.\n\nSeparate **review** from **execution authorization**. A production review\nmay inform an authorization decision, but execution still needs current\npolicy, exact request identity, and a one-use approval (Phase 06).\nPersist the terminal transition atomically against the stored ticket\nversion; two writers must not independently decide the same pending case.\n\n## Build It\n\n`submit` takes bounded, synthetic evidence and creates a ticket without\nretaining the raw bytes. `resolve` checks assignment, state, deadline,\nand evidence digest before returning a new immutable ticket. The caller\nmust supply authenticated identities and persist the returned state; the\nlab does not implement a concurrent queue backend.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\ninitial decision: None\nreview decision: reject\ndifferent evidence: evidence changed\n```\n\nThe assigned analyst resolves the original evidence, but a modified\ncopy cannot be approved even when the reviewer and deadline match.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover both\nterminal choices, review independence, repeat decisions, replacement\nevidence, the deadline boundary, and the evidence size cap.\n\n## Use It\n\nStore only the minimum evidence needed to decide, in restricted storage\nwith expiry. Give analysts a stable policy version, reason codes, and\nreferences to authoritative events. Set time limits by severity and\nmonitor oldest pending age, not just queue depth. Require explicit queue\nhandoffs and hold on timeout or unavailable reviewers rather than\nauto-approving.\n\n## Exercises\n\n1. Implement a terminal expired state that never implies approval.\n2. Draft a reviewer view that shows relevant facts without raw prompts.\n3. Describe how a database compare-and-swap prevents competing decisions.\n\n## What This Does Not Protect\n\nThe lab has no durable queue, reviewer authentication, or enforcement\nendpoint. It cannot prevent a caller from resolving an old copy if the\ncaller does not enforce persistence and versioning.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Safety Telemetry Without Leaking Data",
+      "url": "/learn/guardrails-and-monitoring/safety-telemetry-without-leaking-data",
+      "phase": "12",
+      "tags": [
+        "privacy",
+        "telemetry",
+        "aggregation",
+        "suppression"
+      ],
+      "text": "# Safety Telemetry Without Leaking Data\n\n## The Problem\n\nEven an aggregate dashboard can expose an individual's outcome when a\ncell contains only one person. Exporting identifiers as metric labels\nalso creates high-cardinality storage and leaks join keys into client\ndashboards and metric providers.\n\n## The Concept\n\nUse a fixed outcome vocabulary, count distinct contributors, and suppress\ncells below a minimum group size. One participant contributes once to the\nentire batch. Retries cannot inflate the count by repeating that\nparticipant's row. Do not publish a grand total beside a single suppressed\ncell: `total - sum(visible)` would reveal its count.\n\nSuppression is not anonymity or differential privacy. Overlapping time\nwindows, auxiliary knowledge, and repeated releases can allow differencing.\nEven cell presence leaks whether it crossed the threshold. Use\npredeclared batches, controlled dimensions, and release review. For a\nformal privacy bound, see Phase 09's differential privacy lesson.\n\n## Build It\n\n`export_counts` accepts one outcome per trusted participant identity and\nrejects duplicate or unknown values. The release contains only counts\nat or above the configured minimum, not IDs or totals. The toy threshold\nof two demonstrates the boundary, not a production recommendation.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\nreleased: {'allowed': 3, 'blocked': 2}\n```\n\nThe error outcome has count one and is omitted. An omitted cell may be\nabsent or suppressed; it must not be interpreted as zero.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests check the\ninclusive threshold, absent and singleton cells, duplicate participants,\nand rejection of free-text outcomes.\n\n## Use It\n\nNormalize signals before exporting; keep user IDs, tool arguments, and\ncontent out of metric names, labels, and error paths. Restrict the raw\naggregation inputs separately from the exported metrics. Plan distinct\nparticipant accounting and enforce contribution and retention limits.\nAvoid combining freely sliceable dashboards with sensitive small cohorts.\nKeep a protected internal path for faults that cannot safely be published.\n\n## Exercises\n\n1. Raise the threshold to three and explain which cells disappear.\n2. Show algebraically what one published grand total could reveal.\n3. Design a batch and audience policy that limits overlapping releases.\n\n## What This Does Not Protect\n\nThe lab does not authenticate participants, prevent Sybil identities,\nnoise results, limit across-batch participation, or protect against\ncollusion and auxiliary information. Passing suppression checks is not\na privacy guarantee.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Alerting, Triage, and Response Ownership",
+      "url": "/learn/guardrails-and-monitoring/alerting-triage-and-response-ownership",
+      "phase": "12",
+      "tags": [
+        "alerting",
+        "triage",
+        "ownership",
+        "escalation"
+      ],
+      "text": "# Alerting, Triage, and Response Ownership\n\n## The Problem\n\nA detection without an accountable responder often becomes a dashboard\nstatistic. Retried alerts can page repeatedly, but grouping them badly can\nmerge unrelated incidents or keep resetting the response clock so a case\nnever becomes overdue.\n\n## The Concept\n\nRoute an initial signal to a named owner or explicit fallback. Group\nrepeat signals by a stable incident key. Preserve the first deadline and\nincrement a count instead of starting a fresh timer. The acknowledgment\nSLA measures ownership uptake, not mitigation or resolution. Acknowledged\nincidents still need a follow-up deadline and a closure condition.\n\nUse a trusted monotonic clock for elapsed time inside one process. In a\ndistributed system, persist enough timing and delivery evidence to\nevaluate deadlines after restart, and distinguish source occurrence from\nwhen the service first received the signal.\n\n## Build It\n\n`Router.record` accepts synthetic service and rule identifiers as the\ngrouping key. `acknowledge` permits only the assigned owner. `overdue`\nreturns unacknowledged keys at or beyond the original deadline and a\nfallback destination. It does not page anyone or mark delivery complete.\n\n## Hands-On Lab\n\nFrom this lesson directory run `python3 code/main.py`.\n\n```text\nowner: platform; duplicate count: 2; deadline: 15\nescalations: [(('gateway', 'spike'), 'security-oncall')]\n```\n\nThe first signal arrived at tick 10 and the second at 13. The second\ndoes not extend the deadline to 18; the result becomes due at 15.\n\n## Prove It\n\nRun `cd code && python3 -m unittest discover -s tests`. Tests cover\nduplicate timing, boundary behavior, owner-only acknowledgment, distinct\nservice keys, unknown service fallback, and clock rollback.\n\n## Use It\n\nDefine severity by impact, confidence, and urgency. Route to a currently\nstaffed team; include a runbook link, redacted evidence reference,\naffected scope, and next action. Distinguish collector failure from a\nquiet workload. In production, use stable delivery keys to deduplicate\nescalation notifications, log acknowledgment and ownership transfer,\nbound the active incident store, and track both detection-to-acknowledge\nand detection-to-mitigate latency.\n\n## Exercises\n\n1. Add a separate mitigation deadline after acknowledgment.\n2. Model a claim on an escalated incident without losing the previous owner.\n3. Describe when two signals from the same service should remain separate.\n\n## What This Does Not Protect\n\nThe demonstration does not send notifications, authenticate the actor,\npersist state, or close incidents. Its grouping key is suitable only for\nthe fixture; production grouping needs tenant, severity, and episode\nboundaries where relevant.\n"
     },
     {
       "kind": "project",

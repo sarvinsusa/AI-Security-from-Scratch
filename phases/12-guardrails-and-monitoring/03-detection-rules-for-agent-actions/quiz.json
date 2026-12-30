@@ -1,0 +1,8 @@
+[
+  {"question":"Which source best establishes a committed effect?","options":["The destination or tool broker","The model's final message"],"answer":0},
+  {"question":"Is a write at tick 20 allowed by the window [10, 20)?","options":["Yes","No"],"answer":1},
+  {"question":"Which time should determine the window?","options":["Event occurrence","Collector arrival"],"answer":0},
+  {"question":"Why report policy-version mismatch separately?","options":["It proves the grant was denied","It means the snapshot cannot evaluate the grant reliably"],"answer":1},
+  {"question":"Does an empty effect batch prove the collector is healthy?","options":["No","Yes"],"answer":0},
+  {"question":"Can this detection rule prevent a committed effect?","options":["Yes","No"],"answer":1}
+]

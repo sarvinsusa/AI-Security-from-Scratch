@@ -1,5 +1,5 @@
 {
-  "count": 78,
+  "count": 90,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -534,11 +534,95 @@
       "path": "phases/11-red-teaming-and-evals/01-attack-success-rate-harness/outputs/skill-security-eval-harness.md"
     },
     {
+      "name": "skill-evaluation-coverage",
+      "title": "Review Evaluation Coverage",
+      "phase": "11",
+      "lesson": "02-attack-families-and-coverage-maps",
+      "path": "phases/11-red-teaming-and-evals/02-attack-families-and-coverage-maps/outputs/skill-evaluation-coverage.md"
+    },
+    {
+      "name": "skill-defensive-replay-planning",
+      "title": "Plan Defensive Fixture Replay",
+      "phase": "11",
+      "lesson": "03-adaptive-test-generation",
+      "path": "phases/11-red-teaming-and-evals/03-adaptive-test-generation/outputs/skill-defensive-replay-planning.md"
+    },
+    {
+      "name": "skill-judge-calibration",
+      "title": "Validate an Automated Judge",
+      "phase": "11",
+      "lesson": "04-llm-as-judge-validation",
+      "path": "phases/11-red-teaming-and-evals/04-llm-as-judge-validation/outputs/skill-judge-calibration.md"
+    },
+    {
+      "name": "skill-trajectory-invariants",
+      "title": "Verify Side-Effect Trajectories",
+      "phase": "11",
+      "lesson": "05-trajectory-and-multi-step-evaluations",
+      "path": "phases/11-red-teaming-and-evals/05-trajectory-and-multi-step-evaluations/outputs/skill-trajectory-invariants.md"
+    },
+    {
+      "name": "skill-error-adjudication",
+      "title": "Review Classification Errors",
+      "phase": "11",
+      "lesson": "06-false-positive-and-false-negative-review",
+      "path": "phases/11-red-teaming-and-evals/06-false-positive-and-false-negative-review/outputs/skill-error-adjudication.md"
+    },
+    {
+      "name": "skill-reproducible-evaluation",
+      "title": "Review Reproducible Evaluation Evidence",
+      "phase": "11",
+      "lesson": "07-reproducible-security-reports",
+      "path": "phases/11-red-teaming-and-evals/07-reproducible-security-reports/outputs/skill-reproducible-evaluation.md"
+    },
+    {
       "name": "skill-guardrail-pipeline-review",
       "title": "Review an AI Guardrail Pipeline",
       "phase": "12",
       "lesson": "01-input-output-guardrail-pipelines",
       "path": "phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines/outputs/skill-guardrail-pipeline-review.md"
+    },
+    {
+      "name": "skill-bounded-audit-logging",
+      "title": "Bound Audit Evidence",
+      "phase": "12",
+      "lesson": "02-bounded-audit-logging",
+      "path": "phases/12-guardrails-and-monitoring/02-bounded-audit-logging/outputs/skill-bounded-audit-logging.md"
+    },
+    {
+      "name": "skill-agent-effect-detection",
+      "title": "Detect Policy Discrepancies",
+      "phase": "12",
+      "lesson": "03-detection-rules-for-agent-actions",
+      "path": "phases/12-guardrails-and-monitoring/03-detection-rules-for-agent-actions/outputs/skill-agent-effect-detection.md"
+    },
+    {
+      "name": "skill-usage-anomaly-review",
+      "title": "Review Usage and Cost Anomalies",
+      "phase": "12",
+      "lesson": "04-anomaly-detection-on-usage-and-cost",
+      "path": "phases/12-guardrails-and-monitoring/04-anomaly-detection-on-usage-and-cost/outputs/skill-usage-anomaly-review.md"
+    },
+    {
+      "name": "skill-human-review-evidence",
+      "title": "Bound Human Review Decisions",
+      "phase": "12",
+      "lesson": "05-human-review-queues-and-evidence",
+      "path": "phases/12-guardrails-and-monitoring/05-human-review-queues-and-evidence/outputs/skill-human-review-evidence.md"
+    },
+    {
+      "name": "skill-safety-telemetry-privacy",
+      "title": "Review Safety Telemetry Exports",
+      "phase": "12",
+      "lesson": "06-safety-telemetry-without-leaking-data",
+      "path": "phases/12-guardrails-and-monitoring/06-safety-telemetry-without-leaking-data/outputs/skill-safety-telemetry-privacy.md"
+    },
+    {
+      "name": "skill-alert-ownership",
+      "title": "Route and Own Alerts",
+      "phase": "12",
+      "lesson": "07-alerting-triage-and-response-ownership",
+      "path": "phases/12-guardrails-and-monitoring/07-alerting-triage-and-response-ownership/outputs/skill-alert-ownership.md"
     },
     {
       "name": "skill-ai-trace-detection",

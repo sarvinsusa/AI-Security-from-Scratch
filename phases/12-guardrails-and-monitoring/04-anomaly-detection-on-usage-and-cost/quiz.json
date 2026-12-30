@@ -1,0 +1,8 @@
+[
+  {"question":"What does MAD measure?","options":["Median absolute deviation from the median","Maximum observed cost"],"answer":0},
+  {"question":"Why keep a nonzero floor?","options":["To ignore absolute ceilings","To tolerate small changes when history is flat"],"answer":1},
+  {"question":"What still applies during cold start?","options":["The configured ceiling","The five-value relative baseline"],"answer":0},
+  {"question":"Should missing history count as a zero measurement?","options":["Yes","No"],"answer":1},
+  {"question":"What does the lab's three-MAD multiplier represent?","options":["A heuristic threshold","A guaranteed tail probability"],"answer":0},
+  {"question":"Does this alert enforce a spending cap?","options":["Yes","No"],"answer":1}
+]

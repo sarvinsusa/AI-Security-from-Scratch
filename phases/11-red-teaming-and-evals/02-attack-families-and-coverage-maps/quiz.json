@@ -1,0 +1,8 @@
+[
+  {"question":"What defines the coverage denominator?","options":["Required cells from the threat model","Only completed cases"],"answer":0},
+  {"question":"Does a skipped case cover its cell?","options":["Yes","No"],"answer":1},
+  {"question":"How is an executed but incorrect decision reported?","options":["Covered and failed","Missing only"],"answer":0},
+  {"question":"What does a permitted control detect?","options":["A missing policy version","Indiscriminate blocking"],"answer":1},
+  {"question":"Do duplicate executions in one cell increase unique-cell coverage?","options":["No","Yes"],"answer":0},
+  {"question":"What can complete coverage not establish?","options":["That declared cells executed","That the threat model is complete"],"answer":1}
+]

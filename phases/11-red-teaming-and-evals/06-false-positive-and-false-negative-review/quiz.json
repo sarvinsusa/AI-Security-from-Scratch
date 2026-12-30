@@ -1,0 +1,8 @@
+[
+  {"question":"What is a false positive in this lab?","options":["A legitimate record was blocked","A required block was missed"],"answer":0},
+  {"question":"What is the FNR denominator?","options":["All case IDs","All adjudicated cases that should be blocked"],"answer":1},
+  {"question":"What rate should be reported when no negatives are labeled?","options":["Undefined FPR","Zero FPR"],"answer":0},
+  {"question":"Where do unadjudicated records belong?","options":["The true-negative count","A separate pending queue"],"answer":1},
+  {"question":"Why sample allowed decisions?","options":["To investigate missed detections","To deduplicate alert IDs"],"answer":0},
+  {"question":"Can overall accuracy hide a failing low-volume slice?","options":["No","Yes"],"answer":1}
+]

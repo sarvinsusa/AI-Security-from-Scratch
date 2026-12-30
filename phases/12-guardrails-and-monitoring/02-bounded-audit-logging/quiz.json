@@ -1,0 +1,8 @@
+[
+  {"question":"What belongs in a bounded audit record?","options":["An allowlisted decision and reason","A complete prompt and tool transcript"],"answer":0},
+  {"question":"When is serialized byte cost calculated?","options":["Before admitting the record","Only during the next retention sweep"],"answer":0},
+  {"question":"Should the JSON line delimiter count against capacity?","options":["No","Yes"],"answer":1},
+  {"question":"What should happen if a required event does not fit?","options":["Report the failure before a dependent effect","Pretend it was written"],"answer":0},
+  {"question":"Does checking an ID's spelling authenticate the source?","options":["Yes","No"],"answer":1},
+  {"question":"What does the lab capacity bound?","options":["All process memory","Retained serialized bytes"],"answer":1}
+]

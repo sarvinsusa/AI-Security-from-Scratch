@@ -50,7 +50,9 @@ The pipeline records a state for every stage. A block stops processing and marks
 downstream stages skipped. On success, the result preserves verified source IDs
 and provides HTML-escaped text separately from the original summary.
 
-### Walk the trace
+## Hands-On Lab
+
+The command above runs eight fixed scenarios. Observed output:
 
 ```text
 normal: ALLOW — guardrail_checks_passed
@@ -58,13 +60,24 @@ normal: ALLOW — guardrail_checks_passed
 oversized: BLOCK — empty_or_oversized_input
   input:blocked → policy:skipped → schema:skipped → provenance:skipped → sensitive:skipped → render:skipped
 unknown-action: BLOCK — action_not_allowed
+  input:passed → policy:blocked → schema:skipped → provenance:skipped → sensitive:skipped → render:skipped
 bad-schema: BLOCK — output_schema_or_size_invalid
+  input:passed → policy:passed → schema:blocked → provenance:skipped → sensitive:skipped → render:skipped
+oversized-output: BLOCK — output_schema_or_size_invalid
+  input:passed → policy:passed → schema:blocked → provenance:skipped → sensitive:skipped → render:skipped
 fabricated-source: BLOCK — citation_not_in_authorized_retrieval
+  input:passed → policy:passed → schema:passed → provenance:blocked → sensitive:skipped → render:skipped
 sensitive-output: BLOCK — synthetic_secret_marker_detected
+  input:passed → policy:passed → schema:passed → provenance:passed → sensitive:blocked → render:skipped
 malformed-output: BLOCK — output_is_not_valid_json
+  input:passed → policy:passed → schema:blocked → provenance:skipped → sensitive:skipped → render:skipped
 ```
 
-## Hands-On Lab
+Notice that a skipped stage is neither a pass nor a fresh failure. A stage's
+block rate should use the number of requests that actually reached it; report
+its reach separately. For example, the schema check sees six of eight requests
+and blocks three of those six. Dividing by eight would instead measure the
+schema stage's contribution to the overall block rate.
 
 1. Run each fixed scenario and identify which stage owns its decision.
 2. Run the tests:
@@ -109,8 +122,8 @@ baseline comparisons and explicit rollback criteria (Phase 11).
 - Log bounded stage outcomes, policy version, and reason codes. Avoid raw
   prompts, secrets, and sensitive output in telemetry (Phase 12, Lesson 02).
 - For each presentation or execution sink, apply context-specific controls:
-  output encoding for HTML/SQL/shell (Phase 04, Lesson 01), schema validation,
-  parameterized queries, and allowlisted tool dispatch.
+  HTML encoding for an HTML text sink, parameterized queries for SQL, and
+  argument-vector execution with allowlisted commands (Phase 04, Lesson 01).
 - Monitor guardrail outages, timeouts, retries, and drift. A fallback that
   silently bypasses checks turns an availability event into a security bypass.
 

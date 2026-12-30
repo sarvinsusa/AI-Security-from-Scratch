@@ -104,21 +104,21 @@ code, passing tests, a quiz, and a reusable output artifact.
 
 ## Phase 11 · Red Teaming & Evals
 - ✅ 01 Attack success rate harness
-- ⬜ 02 Attack families and coverage maps
-- ⬜ 03 Adaptive test generation
-- ⬜ 04 LLM-as-judge validation
-- ⬜ 05 Trajectory and multi-step evaluations
-- ⬜ 06 False-positive and false-negative review
-- ⬜ 07 Reproducible security reports
+- ✅ 02 Attack families and coverage maps
+- ✅ 03 Adaptive test generation
+- ✅ 04 LLM-as-judge validation
+- ✅ 05 Trajectory and multi-step evaluations
+- ✅ 06 False-positive and false-negative review
+- ✅ 07 Reproducible security reports
 
 ## Phase 12 · Guardrails & Monitoring
 - ✅ 01 Input and output guardrail pipelines
-- ⬜ 02 Bounded audit logging
-- ⬜ 03 Detection rules for agent actions
-- ⬜ 04 Anomaly detection on usage and cost
-- ⬜ 05 Human review queues and evidence
-- ⬜ 06 Safety telemetry without leaking data
-- ⬜ 07 Alerting, triage, and response ownership
+- ✅ 02 Bounded audit logging
+- ✅ 03 Detection rules for agent actions
+- ✅ 04 Anomaly detection on usage and cost
+- ✅ 05 Human review queues and evidence
+- ✅ 06 Safety telemetry without leaking data
+- ✅ 07 Alerting, triage, and response ownership
 
 ## Phase 13 · Governance & Compliance
 - ⬜ 01 AI system inventory and risk tiers

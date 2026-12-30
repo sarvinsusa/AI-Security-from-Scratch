@@ -1,0 +1,8 @@
+[
+  {"question":"What happens to the deadline on a duplicate signal?","options":["It stays at the original deadline","It resets"],"answer":0},
+  {"question":"What happens when the service has no route?","options":["The signal is discarded","The fallback becomes the owner"],"answer":1},
+  {"question":"What does acknowledgment mean?","options":["An owner accepted responsibility","Mitigation is complete"],"answer":0},
+  {"question":"When does an unacknowledged case become overdue?","options":["Only after a duplicate","At the deadline"],"answer":1},
+  {"question":"Why use a stable delivery key?","options":["To deduplicate repeated escalation notifications","To lengthen response time"],"answer":0},
+  {"question":"Is a quiet dashboard sufficient evidence that the collector works?","options":["Yes","No"],"answer":1}
+]

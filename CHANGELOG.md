@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Complete Phase 12 with expanded guardrail traces, bounded auditing,
+  agent-effect detection, usage and cost baselines, evidence-bound review,
+  privacy-conscious telemetry, and alert ownership.
+- Complete Phase 11 with a deeper attack-success-rate walkthrough, coverage
+  matrices, bounded replay planning, judge validation, trajectory invariants,
+  classification error review, and reproducible security reports.
 - Complete Phase 10 with model release authentication, an AI-BOM, locked
   dependency/plugin provenance, training receipts, immutable hub snapshots,
   and safe static artifact triage.

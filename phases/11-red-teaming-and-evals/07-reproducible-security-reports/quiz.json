@@ -1,0 +1,8 @@
+[
+  {"question":"Which part of a paired comparison is expected to stay fixed?","options":["The evaluation contract","The candidate artifact"],"answer":0},
+  {"question":"Can equal pass totals mask a regression?","options":["No","Yes"],"answer":1},
+  {"question":"Why canonicalize JSON before hashing?","options":["To stabilize bytes across key order differences","To authenticate the signer"],"answer":0},
+  {"question":"How are skips treated in the lab's comparison?","options":["As passes","As incomplete evidence"],"answer":1},
+  {"question":"Does a seed alone guarantee deterministic model runs?","options":["No","Yes"],"answer":0},
+  {"question":"What else can a zero-regression candidate need before release?","options":["No further judgment","Evidence that absolute policy limits are met"],"answer":1}
+]

@@ -1,0 +1,8 @@
+[
+  {"question":"Who may decide the lab's ticket?","options":["The independently assigned reviewer","Any submitter"],"answer":0},
+  {"question":"What happens when the evidence changes?","options":["The old approval follows it","Require review of the new bytes"],"answer":1},
+  {"question":"What does the stored digest bind?","options":["The exact evidence bytes","The reviewer's authenticated identity"],"answer":0},
+  {"question":"Can the ticket be approved exactly at its exclusive deadline?","options":["Yes","No"],"answer":1},
+  {"question":"What prevents two durable writers from deciding the same version?","options":["An atomic state transition","A display-only pending badge"],"answer":0},
+  {"question":"Is an approved review equivalent to runtime authorization?","options":["Yes","No"],"answer":1}
+]

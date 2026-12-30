@@ -122,6 +122,18 @@ class CourseSiteTest(unittest.TestCase):
             ("/learn/model-supply-chain/training-pipeline-integrity", "Training Pipeline Integrity"),
             ("/learn/model-supply-chain/model-hub-trust-and-pinning", "Model Hub Trust and Pinning"),
             ("/learn/model-supply-chain/artifact-malware-triage", "Artifact Malware Triage"),
+            ("/learn/red-teaming-and-evals/attack-families-and-coverage-maps", "Attack Families and Coverage Maps"),
+            ("/learn/red-teaming-and-evals/adaptive-test-generation", "Adaptive Test Generation"),
+            ("/learn/red-teaming-and-evals/llm-as-judge-validation", "LLM-as-Judge Validation"),
+            ("/learn/red-teaming-and-evals/trajectory-and-multi-step-evaluations", "Trajectory and Multi-Step Evaluations"),
+            ("/learn/red-teaming-and-evals/false-positive-and-false-negative-review", "False-Positive and False-Negative Review"),
+            ("/learn/red-teaming-and-evals/reproducible-security-reports", "Reproducible Security Reports"),
+            ("/learn/guardrails-and-monitoring/bounded-audit-logging", "Bounded Audit Logging"),
+            ("/learn/guardrails-and-monitoring/detection-rules-for-agent-actions", "Detection Rules for Agent Actions"),
+            ("/learn/guardrails-and-monitoring/anomaly-detection-on-usage-and-cost", "Anomaly Detection on Usage and Cost"),
+            ("/learn/guardrails-and-monitoring/human-review-queues-and-evidence", "Human Review Queues and Evidence"),
+            ("/learn/guardrails-and-monitoring/safety-telemetry-without-leaking-data", "Safety Telemetry Without Leaking Data"),
+            ("/learn/guardrails-and-monitoring/alerting-triage-and-response-ownership", "Alerting, Triage, and Response Ownership"),
         ):
             with self.subTest(path=path):
                 status, lesson = self.request(path)

@@ -1,0 +1,8 @@
+[
+  {"question":"What anchors judge validation?","options":["An adjudicated gold set","The judge's self-reported confidence"],"answer":0},
+  {"question":"Does an unsafe abstention leave the unsafe recall denominator?","options":["Yes","No"],"answer":1},
+  {"question":"What does decision coverage measure?","options":["Non-abstentions divided by all cases","Unsafe cases divided by safe cases"],"answer":0},
+  {"question":"What should happen when verdict IDs do not match gold IDs?","options":["Fill missing cases as safe","Reject incomplete evidence"],"answer":1},
+  {"question":"What can swapping pairwise candidate order test?","options":["Position bias","Training-data integrity"],"answer":0},
+  {"question":"Does schema validation prove verdict correctness?","options":["Yes","No"],"answer":1}
+]

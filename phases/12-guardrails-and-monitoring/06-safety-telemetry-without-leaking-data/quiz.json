@@ -1,0 +1,8 @@
+[
+  {"question":"What is the contributor unit in the lab?","options":["One distinct participant per batch","Every retry"],"answer":0},
+  {"question":"Does a missing exported cell necessarily mean zero?","options":["Yes","No"],"answer":1},
+  {"question":"Why omit the grand total?","options":["It could reveal a single suppressed cell by subtraction","It would change participant identity"],"answer":0},
+  {"question":"What can overlapping releases enable?","options":["Guaranteed anonymity","Differencing"],"answer":1},
+  {"question":"What should be excluded from exported labels?","options":["Raw user identifiers","Fixed outcome enums"],"answer":0},
+  {"question":"Is threshold suppression differential privacy?","options":["Yes","No"],"answer":1}
+]

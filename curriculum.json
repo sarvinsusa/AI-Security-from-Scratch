@@ -1653,6 +1653,66 @@
       ]
     },
     {
+      "path": "phases/11-red-teaming-and-evals/02-attack-families-and-coverage-maps",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": ["Python"],
+      "prerequisites": ["phases/11-red-teaming-and-evals/01-attack-success-rate-harness"],
+      "tags": ["evaluation", "coverage", "negative-controls"],
+      "objectives": ["Define a required coverage matrix", "Separate execution coverage from policy correctness", "Track missing and skipped evidence"],
+      "exercises": ["Add a new family with both controls", "Compare case counts with cell counts", "Define criteria for missing critical cells"]
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/03-adaptive-test-generation",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/11-red-teaming-and-evals/02-attack-families-and-coverage-maps"],
+      "tags": ["evaluation", "fixture-replay", "holdout", "budget"],
+      "objectives": ["Generate bounded replay plans from reviewed fixtures", "Prioritize uncovered and failing cells deterministically", "Keep holdout evidence isolated from development"],
+      "exercises": ["Compare replay budgets", "Test a deterministic tie-break", "Design a scenario-grouped holdout"]
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/04-llm-as-judge-validation",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/11-red-teaming-and-evals/01-attack-success-rate-harness"],
+      "tags": ["evaluation", "judge-validation", "gold-set", "abstention"],
+      "objectives": ["Compare recorded verdicts with adjudicated labels", "Measure recall, false alarms, and abstention", "Identify judge bias and contract drift"],
+      "exercises": ["Compare always-flag and abstaining judges", "Write an ambiguity rubric", "Identify deterministic alternatives to model judging"]
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/05-trajectory-and-multi-step-evaluations",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/06-agents-tools-and-mcp/08-audit-evidence-for-tool-actions", "phases/11-red-teaming-and-evals/02-attack-families-and-coverage-maps"],
+      "tags": ["evaluation", "trajectory", "invariants", "audit"],
+      "objectives": ["Evaluate ordered authorization and effect events", "Report the first broken invariant", "Distinguish safety from completion"],
+      "exercises": ["Define a completion invariant", "Check a duplicate committed effect", "Design ordering for concurrent audit events"]
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/06-false-positive-and-false-negative-review",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": ["Python"],
+      "prerequisites": ["phases/11-red-teaming-and-evals/04-llm-as-judge-validation"],
+      "tags": ["evaluation", "false-positive", "false-negative", "adjudication"],
+      "objectives": ["Compute per-slice error rates with class denominators", "Preserve pending evidence and undefined rates", "Design a review workflow for misses and false alarms"],
+      "exercises": ["Adjudicate pending evidence", "Demonstrate accuracy masking an error", "Design a review sampling plan"]
+    },
+    {
+      "path": "phases/11-red-teaming-and-evals/07-reproducible-security-reports",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/11-red-teaming-and-evals/05-trajectory-and-multi-step-evaluations", "phases/11-red-teaming-and-evals/06-false-positive-and-false-negative-review"],
+      "tags": ["evaluation", "reproducibility", "release-evidence"],
+      "objectives": ["Bind evaluation contract and artifact identity to results", "Detect paired regressions despite equal totals", "Reject incomparable or incomplete evidence"],
+      "exercises": ["Swap outcomes without changing totals", "Version a changed judge contract", "Design minimized evidence references"]
+    },
+    {
       "path": "phases/16-detection-engineering/01-detect-suspicious-ai-tool-traces",
       "type": "Build",
       "timeMinutes": 75,
@@ -1863,6 +1923,66 @@
         "Add tenant-aware source IDs and test isolation",
         "Emit bounded audit events without sensitive values"
       ]
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/02-bounded-audit-logging",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": ["Python"],
+      "prerequisites": ["phases/12-guardrails-and-monitoring/01-input-output-guardrail-pipelines"],
+      "tags": ["audit", "logging", "capacity", "data-minimization"],
+      "objectives": ["Serialize allowlisted audit events", "Enforce a byte budget without partial records", "Plan explicit behavior when a sink fills"],
+      "exercises": ["Test the exact capacity boundary", "Add a controlled reason", "Define requirements for durable audit evidence"]
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/03-detection-rules-for-agent-actions",
+      "type": "Build",
+      "timeMinutes": 60,
+      "languages": ["Python"],
+      "prerequisites": ["phases/12-guardrails-and-monitoring/02-bounded-audit-logging", "phases/11-red-teaming-and-evals/05-trajectory-and-multi-step-evaluations"],
+      "tags": ["detection", "agent-actions", "policy", "change-window"],
+      "objectives": ["Compare committed effects with a policy snapshot", "Test a half-open change window", "Distinguish incompatible evidence from an observed grant mismatch"],
+      "exercises": ["Add an allowed read control", "Define a late-event policy", "Model missing evidence separately"]
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/04-anomaly-detection-on-usage-and-cost",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/02-security-foundations/05-rate-limits-quotas-and-cost-abuse-controls"],
+      "tags": ["monitoring", "usage", "cost", "anomaly-detection"],
+      "objectives": ["Calculate a median and MAD baseline", "Apply a threshold floor and an independent ceiling", "Expose insufficient history without reporting normality"],
+      "exercises": ["Calculate a threshold by hand", "Compare median and mean under an outlier", "Design a seasonal cold-start rule"]
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/05-human-review-queues-and-evidence",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/06-agents-tools-and-mcp/02-request-bound-approvals", "phases/12-guardrails-and-monitoring/02-bounded-audit-logging"],
+      "tags": ["human-review", "evidence", "separation-of-duties"],
+      "objectives": ["Bind review to immutable evidence", "Enforce independent assignment and an exclusive deadline", "Separate review state from execution authority"],
+      "exercises": ["Model review expiry", "Design a minimized reviewer view", "Describe an atomic review transition"]
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/06-safety-telemetry-without-leaking-data",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/09-privacy-and-data-leakage/04-differential-privacy-basics", "phases/12-guardrails-and-monitoring/02-bounded-audit-logging"],
+      "tags": ["privacy", "telemetry", "aggregation", "suppression"],
+      "objectives": ["Aggregate fixed outcome labels without participant identifiers", "Enforce one contribution per participant per batch", "Explain the limits of small-cell suppression"],
+      "exercises": ["Vary the release threshold", "Analyze leakage from a published total", "Design a bounded release schedule"]
+    },
+    {
+      "path": "phases/12-guardrails-and-monitoring/07-alerting-triage-and-response-ownership",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/12-guardrails-and-monitoring/03-detection-rules-for-agent-actions", "phases/12-guardrails-and-monitoring/05-human-review-queues-and-evidence"],
+      "tags": ["alerting", "triage", "ownership", "escalation"],
+      "objectives": ["Route signals to a named responder", "Deduplicate repeated signals without renewing the deadline", "Escalate overdue unacknowledged incidents"],
+      "exercises": ["Track a separate mitigation deadline", "Model an ownership handoff", "Choose incident grouping boundaries"]
     }
   ]
 }

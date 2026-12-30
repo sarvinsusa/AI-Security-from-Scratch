@@ -1,0 +1,8 @@
+[
+  {"question":"Which evidence best supports a committed-effect claim?","options":["Trusted destination or broker events","The model's final text"],"answer":0},
+  {"question":"Can late authorization repair an earlier effect?","options":["Yes","No"],"answer":1},
+  {"question":"What must match the earlier authorization in the lab?","options":["Action ID and resource","Only the final message"],"answer":0},
+  {"question":"What does a missing terminal marker indicate?","options":["The action was approved","Trace completeness is not established"],"answer":1},
+  {"question":"Which property checks whether an approved task eventually finishes?","options":["Liveness or completion","At-most-once authorization"],"answer":0},
+  {"question":"Does a correct trace evaluator replace runtime enforcement?","options":["Yes","No"],"answer":1}
+]
