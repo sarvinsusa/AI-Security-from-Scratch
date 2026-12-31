@@ -8,7 +8,7 @@ need the separate site packages.
 
 ```bash
 git clone https://github.com/sarvinsusa/AI-Security-from-Scratch.git
-cd AI-security-from-scratch
+cd AI-Security-from-Scratch
 python3 scripts/run_tests.py
 python3 scripts/quick_demo.py
 ```
@@ -45,6 +45,10 @@ python3 -m venv .venv
 Open `http://127.0.0.1:8765/`. Press **Ctrl+C** in the terminal to stop it.
 Quizzes and course progress stay in browser storage. The playgrounds run only
 fixed, synthetic Python scenarios and never call an AI model or external tool.
+On Learning paths, **Continue route** opens the first lesson whose quiz you
+haven't passed. After all its lesson quizzes pass, the route opens its final
+deliverable. Progress is separate for each browser and site origin, so local
+progress does not sync to GitHub Pages.
 The first browser challenge also stores its completion locally; it is a
 learning check, not a server-graded or tamper-resistant CTF.
 

@@ -87,6 +87,64 @@ class Project:
         return f"/projects/{self.id}"
 
 
+@dataclass(frozen=True)
+class LearningPath:
+    slug: str
+    title: str
+    summary: str
+    deliverable: str
+    lessons: tuple[str, ...]
+    project: str | None = None
+
+
+LEARNING_PATHS = (
+    LearningPath("secure-agents-and-tools", "Secure Agents and Tools",
+                 "Control what an agent may propose, approve, and execute.",
+                 "A locally graded support agent with scoped tools, approvals, and an audit trail.", (
+                     "/learn/agents-tools-and-mcp/tool-call-firewall",
+                     "/learn/agents-tools-and-mcp/request-bound-approvals",
+                     "/learn/detection-engineering/detect-suspicious-ai-tool-traces",
+                     "/learn/agents-tools-and-mcp/mcp-capability-boundaries",
+                     "/learn/agents-tools-and-mcp/cross-agent-delegation",
+                     "/learn/rag-security/permission-aware-retrieval",
+                     "/learn/red-teaming-and-evals/attack-success-rate-harness",
+                 ), "secure-agent-capstone"),
+    LearningPath("ai-engineering-foundations", "AI Engineering Foundations",
+                 "Build tokenizers, embeddings, a neural net, attention, RAG, and an agent loop.",
+                 "A runnable Python agent loop with a trace of one approved tool call.", (
+                     "/learn/ai-engineering-foundations/tokens-and-tokenizers",
+                     "/learn/ai-engineering-foundations/embeddings-and-vector-search",
+                     "/learn/ai-engineering-foundations/neural-networks-and-gradient-descent",
+                     "/learn/ai-engineering-foundations/attention-and-next-token-sampling",
+                     "/learn/ai-engineering-foundations/rag-pipeline-from-scratch",
+                     "/learn/ai-engineering-foundations/agent-loop-and-tool-calling",
+                 )),
+    LearningPath("secure-llm-applications", "Secure LLM Applications",
+                 "Build trustworthy input, retrieval, and output boundaries.",
+                 "A locally graded retrieval gateway with tenant filtering and citation integrity.", (
+                     "/learn/setup-and-threat-modeling/threat-model-an-ai-app",
+                     "/learn/prompt-injection/anatomy-of-prompt-injection",
+                     "/learn/jailbreaks-and-output-safety/output-encoding-across-sinks",
+                     "/learn/rag-security/permission-aware-retrieval",
+                 ), "secure-rag-gateway"),
+    LearningPath("ml-and-data-security", "ML and Data Security",
+                 "Study training risks, model robustness, and artifact integrity using synthetic fixtures.",
+                 "A model artifact intake checklist with evidence for accepting or rejecting a bundle.", (
+                     "/learn/security-foundations/integrity-hashes-and-hmac",
+                     "/learn/data-poisoning-and-backdoors/label-flip-poisoning",
+                     "/learn/adversarial-ml/fgsm-from-scratch",
+                     "/learn/model-supply-chain/safe-model-loading",
+                 )),
+    LearningPath("red-team-and-assurance", "Red Team and Assurance",
+                 "Measure bypasses and false refusals before a release.",
+                 "A short detection report with a synthetic trace, rule verdicts, and evidence gaps.", (
+                     "/learn/prompt-injection/injection-detectors-and-their-limits",
+                     "/learn/red-teaming-and-evals/attack-success-rate-harness",
+                     "/learn/detection-engineering/detect-suspicious-ai-tool-traces",
+                 )),
+)
+
+
 def load_lessons():
     lessons = {}
     for doc in sorted(ROOT.glob("phases/*/*/docs/en.md")):
@@ -240,6 +298,11 @@ def catalog():
 
 
 def home():
+    route_links = "".join(
+        f'<a href="/learning-paths#{path.slug}"><strong>{escape(path.title)}</strong>'
+        f'<span>{escape(path.summary)}</span></a>'
+        for path in LEARNING_PATHS
+    )
     return page("Home", f"""
 <main class="landing" id="main">
   <section class="hero">
@@ -247,8 +310,8 @@ def home():
     <h1>AI Security<br><span>from Scratch</span></h1>
     <p>Map trust boundaries, build defenses in Python, and verify what they actually protect.</p>
     <div class="actions">
-      <a class="button primary" href="{THREAT_MODEL.url}">Start learning</a>
-      <a class="button" href="#curriculum">Browse curriculum</a>
+      <a class="button primary" href="#learning-paths">Choose a learning path</a>
+      <a class="button" href="#attack-demo-title">Try the demo</a>
     </div>
     <p class="eyebrow">{len(LESSONS)} available lessons · {len(PHASES)} phases on the roadmap · No API keys</p>
   </section>
@@ -279,6 +342,13 @@ def home():
     </div>
     <p class="eyebrow">Simulated data only · no model, files, network, or tools are called.</p>
   </section>
+  <section id="learning-paths" aria-labelledby="learning-paths-title">
+    <p class="eyebrow">Pick a route</p>
+    <h2 id="learning-paths-title">Learning paths</h2>
+    <p>Not sure where to begin? Start with Secure Agents and Tools to put the demo's policy boundary into practice.</p>
+    <div class="cards">{route_links}</div>
+    <p><a href="#curriculum">Browse the full curriculum instead</a></p>
+  </section>
   <section class="challenge panel" id="challenge" aria-labelledby="challenge-title">
     <div>
       <p class="eyebrow">First browser challenge · Phase 03</p>
@@ -298,77 +368,48 @@ def home():
     <p class="eyebrow challenge-note">Browser-only practice: flags and completion are stored locally, not securely graded or sent to a server.</p>
   </section>
   {catalog()}
-  <section id="learning-paths">
-    <p class="eyebrow">Pick a route</p>
-    <h2>Learning paths</h2>
-    <div class="cards">
-      <a href="/catalog#phase-01"><strong>AI engineering foundations</strong><span>Build the AI you will attack: tokens to agent loop.</span></a>
-      <a href="/catalog#phase-05"><strong>Secure LLM apps</strong><span>Start with document access control for retrieval.</span></a>
-      <a href="/catalog#phase-06"><strong>Secure agents and tools</strong><span>Put an authorization gate in front of tool calls.</span></a>
-      <a href="/catalog#phase-10"><strong>Secure the model supply chain</strong><span>Start by verifying model artifact integrity.</span></a>
-    </div>
-  </section>
 </main>""")
 
 
 def learning_paths_page():
-    paths = (
-        ("AI Engineering Foundations", "Build tokenizers, embeddings, a neural net, attention, RAG, and an agent loop.", (
-            "/learn/ai-engineering-foundations/tokens-and-tokenizers",
-            "/learn/ai-engineering-foundations/embeddings-and-vector-search",
-            "/learn/ai-engineering-foundations/neural-networks-and-gradient-descent",
-            "/learn/ai-engineering-foundations/attention-and-next-token-sampling",
-            "/learn/ai-engineering-foundations/rag-pipeline-from-scratch",
-            "/learn/ai-engineering-foundations/agent-loop-and-tool-calling",
-        )),
-        ("Secure LLM Applications", "Build trustworthy input, retrieval, and output boundaries.", (
-            "/learn/setup-and-threat-modeling/threat-model-an-ai-app",
-            "/learn/prompt-injection/anatomy-of-prompt-injection",
-            "/learn/jailbreaks-and-output-safety/output-encoding-across-sinks",
-            "/learn/rag-security/permission-aware-retrieval",
-            "/projects/secure-rag-gateway",
-        )),
-        ("Secure Agents and Tools", "Control what an agent may propose, approve, and execute.", (
-            "/learn/agents-tools-and-mcp/tool-call-firewall",
-            "/learn/agents-tools-and-mcp/request-bound-approvals",
-            "/learn/detection-engineering/detect-suspicious-ai-tool-traces",
-            "/learn/agents-tools-and-mcp/mcp-capability-boundaries",
-            "/learn/agents-tools-and-mcp/cross-agent-delegation",
-            "/projects/secure-agent-capstone",
-        )),
-        ("ML and Data Security", "Attack training, models, and artifacts with synthetic fixtures.", (
-            "/learn/security-foundations/integrity-hashes-and-hmac",
-            "/learn/data-poisoning-and-backdoors/label-flip-poisoning",
-            "/learn/adversarial-ml/fgsm-from-scratch",
-            "/learn/model-supply-chain/safe-model-loading",
-        )),
-        ("Red Team and Assurance", "Measure bypasses and false refusals before a release.", (
-            "/learn/prompt-injection/injection-detectors-and-their-limits",
-            "/learn/red-teaming-and-evals/attack-success-rate-harness",
-            "/learn/detection-engineering/detect-suspicious-ai-tool-traces",
-        )),
-    )
     cards = []
-    for title, summary, route in paths:
-        links = []
-        for url in route:
-            if url.startswith("/projects/"):
-                label = PROJECTS[url.rsplit("/", 1)[-1]].data["title"]
-            else:
-                label = LESSONS[url].title
-            links.append(f'<li><a href="{url}">{escape(label)}</a></li>')
+    for path in LEARNING_PATHS:
+        minutes = sum(LESSONS[url].metadata["timeMinutes"] for url in path.lessons)
+        hours, remainder = divmod(minutes, 60)
+        lesson_time = " ".join(f"{value}{unit}" for value, unit in ((hours, "h"), (remainder, "m")) if value)
+        if path.project:
+            project = PROJECTS[path.project]
+            delivery_url = project.url
+            delivery_label = escape(project.data["title"])
+            effort = f"~{lesson_time} of lessons + {project.data['hours']}h staged project"
+        else:
+            delivery_url = f"{path.lessons[-1]}#artifacts"
+            delivery_label = "Open final lesson resources"
+            effort = f"~{lesson_time} of lessons, plus time to prepare your deliverable"
+        links = "".join(
+            f'<li><a href="{url}" data-route-lesson="{url}">{escape(LESSONS[url].title)}</a></li>'
+            for url in path.lessons
+        )
+        eyebrow = "Recommended route" if path.slug == "secure-agents-and-tools" else "Guided route"
         cards.append(f"""
-<article class="path-card panel">
-  <p class="eyebrow">Guided route</p>
-  <h2>{escape(title)}</h2>
-  <p>{escape(summary)}</p>
-  <ol>{"".join(links)}</ol>
+<article class="path-card panel" id="{path.slug}" aria-labelledby="{path.slug}-title">
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 id="{path.slug}-title">{escape(path.title)}</h2>
+  <p>{escape(path.summary)}</p>
+  <p><strong>Estimated effort:</strong> {effort}</p>
+  <p><strong>Final deliverable:</strong> {escape(path.deliverable)}
+    <a href="{delivery_url}" data-route-deliverable>{delivery_label}</a></p>
+  <p><a class="button primary" href="{path.lessons[0]}" data-route-action aria-describedby="{path.slug}-title">Start route</a></p>
+  <p class="muted" data-route-progress></p>
+  <ol>{links}</ol>
 </article>""")
     return page("Learning Paths", f"""
 <main class="landing" id="main">
   <p class="eyebrow">Choose the work you want to secure</p>
   <h1>Learning paths</h1>
-  <p>Each route chains runnable lessons and one staged project. Complete lessons link directly; planned phases remain visible in the catalog.</p>
+  <p>Follow the lessons in order, then build the route's final deliverable. Two routes finish with a staged, locally graded project.</p>
+  <p>Pass a lesson's quiz to mark it complete for this route. Continue picks the first unfinished lesson using progress saved in this browser.</p>
+  <p id="storage-warning" role="status"></p>
   <div class="path-grid">{"".join(cards)}</div>
 </main>""")
 

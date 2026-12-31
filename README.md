@@ -28,6 +28,7 @@ library, and need no API keys, cloud accounts, or GPU.
 ## Run the interactive course locally
 
 - **[Open the interactive course online](https://sarvinsusa.github.io/AI-Security-from-Scratch/)** on GitHub Pages.
+- **[Choose a learning path](https://sarvinsusa.github.io/AI-Security-from-Scratch/learning-paths/)** to see the starting lesson, time estimate, and final deliverable. Start with **Secure Agents and Tools** if you want to build on the demo.
 - **[Run the course locally](docs/local-development.md)** to access lessons, quizzes, search, progress tracking, and interactive playgrounds.
 - **[Browse the 20-phase roadmap](assets/roadmap.svg)** — completed lesson counts and planned topics.
 

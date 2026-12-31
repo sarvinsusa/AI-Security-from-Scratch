@@ -56,6 +56,30 @@ class CourseSiteTest(unittest.TestCase):
         self.assertIn('id="challenge-form"', home)
         self.assertIn("stored locally, not securely graded", home)
 
+    def test_homepage_recommends_a_guided_route_before_the_catalog(self):
+        status, home = self.request("/")
+        self.assertEqual(status, 200)
+        route = 'href="/learning-paths#secure-agents-and-tools"'
+        self.assertIn('class="button primary" href="#learning-paths"', home)
+        self.assertIn(route, home)
+        self.assertLess(home.index(route), home.index('id="curriculum"'))
+
+    def test_route_details_separate_project_and_lesson_deliverables(self):
+        status, paths = self.request("/learning-paths")
+        self.assertEqual(status, 200)
+        agents = paths.split('id="secure-agents-and-tools"', 1)[1].split("</article>", 1)[0]
+        self.assertIn("Recommended route", agents)
+        self.assertIn("Estimated effort:", agents)
+        self.assertIn("12h staged project", agents)
+        self.assertIn('href="/learn/agents-tools-and-mcp/tool-call-firewall" data-route-action', agents)
+        self.assertIn('data-route-lesson="/learn/rag-security/permission-aware-retrieval"', agents)
+        self.assertIn('data-route-lesson="/learn/red-teaming-and-evals/attack-success-rate-harness"', agents)
+        self.assertIn('href="/projects/secure-agent-capstone" data-route-deliverable', agents)
+        foundations = paths.split('id="ai-engineering-foundations"', 1)[1].split("</article>", 1)[0]
+        self.assertIn("Final deliverable:", foundations)
+        self.assertIn("/agent-loop-and-tool-calling#artifacts", foundations)
+        self.assertNotIn("/projects/", foundations)
+
     def test_new_phase_lessons_render_from_curriculum(self):
         for path, title in (
             ("/learn/prompt-injection/quarantine-llm-and-capability-separation",

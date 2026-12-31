@@ -145,13 +145,38 @@ if (query) {
   query.addEventListener("input", filterCatalog);
 }
 
-for (const link of document.querySelectorAll("[data-lesson-link]")) {
+function quizPassed(lessonUrl) {
   try {
-    const state = JSON.parse(storage.read(`ai-security:progress:${link.dataset.lessonLink}`));
-    if (state?.passed) link.insertAdjacentText("beforeend", " — Quiz passed");
+    const state = JSON.parse(storage.read(`ai-security:progress:${lessonUrl}`));
+    return state?.passed === true;
   } catch (error) {
     showStorageWarning(error);
+    return false;
   }
+}
+
+for (const link of document.querySelectorAll("[data-lesson-link]")) {
+  if (quizPassed(link.dataset.lessonLink)) link.insertAdjacentText("beforeend", " — Quiz passed");
+}
+
+const routeCards = document.querySelectorAll(".path-card");
+if (routeCards.length) {
+  function updateRoutes() {
+    for (const card of routeCards) {
+      const steps = [...card.querySelectorAll("[data-route-lesson]")];
+      const unfinished = steps.filter((step) => !quizPassed(step.dataset.routeLesson));
+      const completed = steps.length - unfinished.length;
+      const action = card.querySelector("[data-route-action]");
+      const next = unfinished[0] ?? card.querySelector("[data-route-deliverable]");
+      action.href = next.href;
+      action.textContent = unfinished.length ? (completed ? "Continue route" : "Start route") : "Open deliverable";
+      card.querySelector("[data-route-progress]").textContent = `${completed} of ${steps.length} lesson quizzes passed`;
+    }
+  }
+
+  updateRoutes();
+  window.addEventListener("pageshow", updateRoutes);
+  window.addEventListener("storage", updateRoutes);
 }
 
 for (const pre of document.querySelectorAll("pre")) {

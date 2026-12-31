@@ -18,6 +18,11 @@ class StaticSiteTest(unittest.TestCase):
             self.assertIn('href="/course/catalog"', home)
             self.assertIn("The prompt is not the permission.", home)
             self.assertIn('id="challenge-form"', home)
+            self.assertIn('href="/course/learning-paths#secure-agents-and-tools"', home)
+            paths = (output / "learning-paths/index.html").read_text(encoding="utf-8")
+            firewall = "/learn/agents-tools-and-mcp/tool-call-firewall"
+            self.assertIn(f'href="/course{firewall}" data-route-lesson="{firewall}"', paths)
+            self.assertIn('href="/course/projects/secure-agent-capstone" data-route-deliverable', paths)
             self.assertTrue((output / "learn/prompt-injection/quarantine-llm-and-capability-separation/index.html").is_file())
             self.assertTrue((output / "learn/prompt-injection/prompt-injection-red-team-corpus/index.html").is_file())
             self.assertTrue((output / "learn/agents-tools-and-mcp/audit-evidence-for-tool-actions/index.html").is_file())
