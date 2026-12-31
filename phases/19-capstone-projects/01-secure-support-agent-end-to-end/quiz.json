@@ -1,0 +1,8 @@
+[
+  {"question":"What supplies resource authority?","options":["Trusted tenant and ticket ownership","Model confidence","Ticket text"],"answer":0},
+  {"question":"Does read permission grant note-writing authority?","options":["Yes","No"],"answer":1},
+  {"question":"What if the note differs from the approved text?","options":["Write normally","Consume the approval anyway","Require another approval"],"answer":2},
+  {"question":"When is a matching approval consumed?","options":["On write authorization","On every proposal"],"answer":0},
+  {"question":"Can matching usernames cross tenant boundaries?","options":["Yes","No"],"answer":1},
+  {"question":"What must production coordinate atomically?","options":["Model tokens","Ticket display names","Approval consumption and effect reservation"],"answer":2}
+]

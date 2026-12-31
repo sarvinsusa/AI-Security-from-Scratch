@@ -1,0 +1,8 @@
+[
+  {"question":"Does initial isolation wait for routine capture?","options":["No","Yes, always"],"answer":0},
+  {"question":"What does capture from another worker do for planned retirement?","options":["Satisfy preservation","Leave the requested worker's preservation unverified"],"answer":1},
+  {"question":"What does ready-for-approval mean?","options":["The worker has retired","The worker is cleared for unrestricted service","The modeled prerequisites passed, but approval remains"],"answer":2},
+  {"question":"How do you confirm isolation?","options":["Observe that the receiving boundary blocks effects","Record only that a request was sent"],"answer":0},
+  {"question":"Does verified capture replace isolation in this lab?","options":["Yes","No"],"answer":1},
+  {"question":"What should happen if emergency action loses evidence?","options":["Hide the loss","Assume the loss is immaterial","Document the decision and seek other evidence"],"answer":2}
+]

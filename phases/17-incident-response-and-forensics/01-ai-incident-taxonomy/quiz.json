@@ -1,0 +1,8 @@
+[
+  {"question":"What does verified context admission establish?","options":["Content reached model context","It always reached the user","No control failed"],"answer":0},
+  {"question":"Does an unverified disclosure report count as confirmed impact?","options":["Yes","No, it remains suspected"],"answer":1},
+  {"question":"What records a committed tool effect?","options":["The model proposal","The requested verb","A verified result at the receiving boundary"],"answer":2},
+  {"question":"Does prevention in one trace prove that all related traces were prevented?","options":["No, related traces must be scoped separately","Yes"],"answer":0},
+  {"question":"Can suspected impact justify urgent containment?","options":["No, wait for complete verification","Yes, urgency is independent of confidence"],"answer":1},
+  {"question":"What is the strongest conclusion from a verified denial?","options":["All future attempts are blocked","No incident happened anywhere","That attempt was prevented at that boundary"],"answer":2}
+]

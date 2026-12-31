@@ -1,5 +1,5 @@
 {
-  "count": 110,
+  "count": 142,
   "skills": [
     {
       "name": "skill-threat-model",
@@ -770,6 +770,230 @@
       "phase": "16",
       "lesson": "01-detect-suspicious-ai-tool-traces",
       "path": "phases/16-detection-engineering/01-detect-suspicious-ai-tool-traces/outputs/skill-ai-trace-detection.md"
+    },
+    {
+      "name": "skill-prompt-and-rag-detection",
+      "title": "# Review Prompt and Retrieval Detection",
+      "phase": "16",
+      "lesson": "02-build-rules-for-prompt-and-rag-abuse",
+      "path": "phases/16-detection-engineering/02-build-rules-for-prompt-and-rag-abuse/outputs/skill-prompt-and-rag-detection.md"
+    },
+    {
+      "name": "skill-agent-baseline-review",
+      "title": "# Review Agent Behavioral Baselines",
+      "phase": "16",
+      "lesson": "03-behavioral-baselines-for-agent-systems",
+      "path": "phases/16-detection-engineering/03-behavioral-baselines-for-agent-systems/outputs/skill-agent-baseline-review.md"
+    },
+    {
+      "name": "skill-detection-fixture-review",
+      "title": "# Review Detection Fixtures",
+      "phase": "16",
+      "lesson": "04-detection-testing-with-labeled-fixtures",
+      "path": "phases/16-detection-engineering/04-detection-testing-with-labeled-fixtures/outputs/skill-detection-fixture-review.md"
+    },
+    {
+      "name": "skill-siem-normalization-review",
+      "title": "# Review Audit Normalization",
+      "phase": "16",
+      "lesson": "05-siem-and-audit-event-normalization",
+      "path": "phases/16-detection-engineering/05-siem-and-audit-event-normalization/outputs/skill-siem-normalization-review.md"
+    },
+    {
+      "name": "skill-detection-tabletop-review",
+      "title": "# Review a Detection Tabletop",
+      "phase": "16",
+      "lesson": "06-purple-team-detection-exercises",
+      "path": "phases/16-detection-engineering/06-purple-team-detection-exercises/outputs/skill-detection-tabletop-review.md"
+    },
+    {
+      "name": "skill-alert-budget-review",
+      "title": "# Review Alert Quality and Paging Budgets",
+      "phase": "16",
+      "lesson": "07-detection-quality-and-alert-budgets",
+      "path": "phases/16-detection-engineering/07-detection-quality-and-alert-budgets/outputs/skill-alert-budget-review.md"
+    },
+    {
+      "name": "skill-ai-incident-triage",
+      "title": "# Triage an AI Incident",
+      "phase": "17",
+      "lesson": "01-ai-incident-taxonomy",
+      "path": "phases/17-incident-response-and-forensics/01-ai-incident-taxonomy/outputs/skill-ai-incident-triage.md"
+    },
+    {
+      "name": "skill-ai-evidence-collection",
+      "title": "# Collect AI Incident Evidence",
+      "phase": "17",
+      "lesson": "02-evidence-collection-from-prompts-tools-and-model-gateways",
+      "path": "phases/17-incident-response-and-forensics/02-evidence-collection-from-prompts-tools-and-model-gateways/outputs/skill-ai-evidence-collection.md"
+    },
+    {
+      "name": "skill-evidence-aware-containment",
+      "title": "# Review Evidence-Aware Containment",
+      "phase": "17",
+      "lesson": "03-containment-without-destroying-evidence",
+      "path": "phases/17-incident-response-and-forensics/03-containment-without-destroying-evidence/outputs/skill-evidence-aware-containment.md"
+    },
+    {
+      "name": "skill-causal-timeline-review",
+      "title": "# Review a Multi-Agent Timeline",
+      "phase": "17",
+      "lesson": "04-reconstruct-multi-agent-timelines",
+      "path": "phases/17-incident-response-and-forensics/04-reconstruct-multi-agent-timelines/outputs/skill-causal-timeline-review.md"
+    },
+    {
+      "name": "skill-private-investigation-views",
+      "title": "# Review Private Investigation Views",
+      "phase": "17",
+      "lesson": "05-preserve-privacy-during-investigations",
+      "path": "phases/17-incident-response-and-forensics/05-preserve-privacy-during-investigations/outputs/skill-private-investigation-views.md"
+    },
+    {
+      "name": "skill-ai-incident-cause-review",
+      "title": "# Review AI Incident Causes",
+      "phase": "17",
+      "lesson": "06-root-cause-analysis-for-model-and-control-failures",
+      "path": "phases/17-incident-response-and-forensics/06-root-cause-analysis-for-model-and-control-failures/outputs/skill-ai-incident-cause-review.md"
+    },
+    {
+      "name": "skill-incident-updates-and-closure",
+      "title": "# Review Incident Updates and Closure",
+      "phase": "17",
+      "lesson": "07-incident-communication-and-postmortems",
+      "path": "phases/17-incident-response-and-forensics/07-incident-communication-and-postmortems/outputs/skill-incident-updates-and-closure.md"
+    },
+    {
+      "name": "skill-security-acceptance-review",
+      "title": "# Review Security Acceptance Criteria",
+      "phase": "18",
+      "lesson": "01-security-acceptance-criteria-for-ai-features",
+      "path": "phases/18-secure-delivery-and-assurance/01-security-acceptance-criteria-for-ai-features/outputs/skill-security-acceptance-review.md"
+    },
+    {
+      "name": "skill-ci-security-evidence",
+      "title": "# Review CI Security Evidence",
+      "phase": "18",
+      "lesson": "02-security-tests-in-ci",
+      "path": "phases/18-secure-delivery-and-assurance/02-security-tests-in-ci/outputs/skill-ci-security-evidence.md"
+    },
+    {
+      "name": "skill-release-and-rollback-review",
+      "title": "# Review a Release and Rollback Plan",
+      "phase": "18",
+      "lesson": "03-release-gates-and-rollback-plans",
+      "path": "phases/18-secure-delivery-and-assurance/03-release-gates-and-rollback-plans/outputs/skill-release-and-rollback-review.md"
+    },
+    {
+      "name": "skill-threat-model-drift-review",
+      "title": "# Review Threat-Model Drift",
+      "phase": "18",
+      "lesson": "04-threat-model-drift-detection",
+      "path": "phases/18-secure-delivery-and-assurance/04-threat-model-drift-detection/outputs/skill-threat-model-drift-review.md"
+    },
+    {
+      "name": "skill-remediation-evidence-review",
+      "title": "# Review Remediation Evidence",
+      "phase": "18",
+      "lesson": "05-red-team-findings-and-remediation-evidence",
+      "path": "phases/18-secure-delivery-and-assurance/05-red-team-findings-and-remediation-evidence/outputs/skill-remediation-evidence-review.md"
+    },
+    {
+      "name": "skill-production-readiness-review",
+      "title": "# Review Production Readiness",
+      "phase": "18",
+      "lesson": "06-production-readiness-reviews",
+      "path": "phases/18-secure-delivery-and-assurance/06-production-readiness-reviews/outputs/skill-production-readiness-review.md"
+    },
+    {
+      "name": "skill-continuous-control-assurance",
+      "title": "# Review Continuous Control Assurance",
+      "phase": "18",
+      "lesson": "07-continuous-assurance-and-control-ownership",
+      "path": "phases/18-secure-delivery-and-assurance/07-continuous-assurance-and-control-ownership/outputs/skill-continuous-control-assurance.md"
+    },
+    {
+      "name": "skill-support-agent-review",
+      "title": "# Review an End-to-End Support Agent",
+      "phase": "19",
+      "lesson": "01-secure-support-agent-end-to-end",
+      "path": "phases/19-capstone-projects/01-secure-support-agent-end-to-end/outputs/skill-support-agent-review.md"
+    },
+    {
+      "name": "skill-rag-review-report",
+      "title": "# Report RAG Boundary Findings",
+      "phase": "19",
+      "lesson": "02-red-team-and-report-on-a-rag-app",
+      "path": "phases/19-capstone-projects/02-red-team-and-report-on-a-rag-app/outputs/skill-rag-review-report.md"
+    },
+    {
+      "name": "skill-model-admission-review",
+      "title": "# Review Model Admission",
+      "phase": "19",
+      "lesson": "03-build-a-model-supply-chain-gate",
+      "path": "phases/19-capstone-projects/03-build-a-model-supply-chain-gate/outputs/skill-model-admission-review.md"
+    },
+    {
+      "name": "skill-audited-approval-review",
+      "title": "# Review Audited Agent Approval",
+      "phase": "19",
+      "lesson": "04-build-an-agent-audit-and-approval-system",
+      "path": "phases/19-capstone-projects/04-build-an-agent-audit-and-approval-system/outputs/skill-audited-approval-review.md"
+    },
+    {
+      "name": "skill-purpose-gateway-review",
+      "title": "# Review Purpose-Limited Model Data",
+      "phase": "19",
+      "lesson": "05-build-a-privacy-preserving-model-gateway",
+      "path": "phases/19-capstone-projects/05-build-a-privacy-preserving-model-gateway/outputs/skill-purpose-gateway-review.md"
+    },
+    {
+      "name": "skill-incident-tabletop-capstone",
+      "title": "# Review an Incident Tabletop",
+      "phase": "19",
+      "lesson": "06-conduct-a-tabletop-ai-incident-exercise",
+      "path": "phases/19-capstone-projects/06-conduct-a-tabletop-ai-incident-exercise/outputs/skill-incident-tabletop-capstone.md"
+    },
+    {
+      "name": "skill-coding-workspace-review",
+      "title": "# Review a Coding Agent Workspace",
+      "phase": "19",
+      "lesson": "07-secure-an-ai-coding-agent-workspace",
+      "path": "phases/19-capstone-projects/07-secure-an-ai-coding-agent-workspace/outputs/skill-coding-workspace-review.md"
+    },
+    {
+      "name": "skill-rag-gateway-capstone-review",
+      "title": "# Review a Tenant-Scoped Retrieval Gateway",
+      "phase": "19",
+      "lesson": "08-build-a-multi-tenant-rag-security-gateway",
+      "path": "phases/19-capstone-projects/08-build-a-multi-tenant-rag-security-gateway/outputs/skill-rag-gateway-capstone-review.md"
+    },
+    {
+      "name": "skill-multimodal-evidence-review",
+      "title": "# Review Multimodal Boundary Evidence",
+      "phase": "19",
+      "lesson": "09-red-team-a-multimodal-assistant",
+      "path": "phases/19-capstone-projects/09-red-team-a-multimodal-assistant/outputs/skill-multimodal-evidence-review.md"
+    },
+    {
+      "name": "skill-model-lineage-incident-review",
+      "title": "# Review Model Incident Lineage",
+      "phase": "19",
+      "lesson": "10-investigate-a-poisoned-model-incident",
+      "path": "phases/19-capstone-projects/10-investigate-a-poisoned-model-incident/outputs/skill-model-lineage-incident-review.md"
+    },
+    {
+      "name": "skill-agent-detection-handoff",
+      "title": "# Review an Agent Containment Handoff",
+      "phase": "19",
+      "lesson": "11-detect-and-contain-an-abused-agent",
+      "path": "phases/19-capstone-projects/11-detect-and-contain-an-abused-agent/outputs/skill-agent-detection-handoff.md"
+    },
+    {
+      "name": "skill-publish-assurance-case",
+      "title": "# Review an AI Security Assurance Case",
+      "phase": "19",
+      "lesson": "12-publish-an-ai-security-assurance-case",
+      "path": "phases/19-capstone-projects/12-publish-an-ai-security-assurance-case/outputs/skill-publish-assurance-case.md"
     }
   ]
 }

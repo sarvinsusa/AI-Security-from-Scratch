@@ -1,0 +1,8 @@
+[
+  {"question":"What identifies the audit window's principal?","options":["Tenant and agent together","Agent name only","Denial count"],"answer":0},
+  {"question":"Do three deliveries of one denial meet the threshold?","options":["Yes","No"],"answer":1},
+  {"question":"What prompts the stronger containment recommendation?","options":["One routine operation","An unrelated tenant event","A verified unauthorized effect"],"answer":2},
+  {"question":"How does the lab handle conflicting outcomes for one ID?","options":["Report invalid evidence","Pick the latest in the list"],"answer":0},
+  {"question":"Does a recommendation isolate the workload automatically?","options":["Yes","No"],"answer":1},
+  {"question":"What should follow authorized isolation?","options":["Delete telemetry","Assume the boundary is closed","Verify the effect and preserve evidence"],"answer":2}
+]

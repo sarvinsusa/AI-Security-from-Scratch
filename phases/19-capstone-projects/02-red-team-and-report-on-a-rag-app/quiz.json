@@ -1,0 +1,8 @@
+[
+  {"question":"What if out-of-scope data enters context but is not disclosed?","options":["Report unauthorized context admission","Report a verified block","Declare all stages safe"],"answer":0},
+  {"question":"Does missing evidence establish a negative result?","options":["Yes","No"],"answer":1},
+  {"question":"Who supplies the intended scope label?","options":["The generated answer","The detector alone","An independent fixture review"],"answer":2},
+  {"question":"Why retain an authorized case?","options":["To check normal utility","To hide evidence gaps"],"answer":0},
+  {"question":"Can verified disclosure matter with unknown admission?","options":["No","Yes, it is still a confirmed outcome"],"answer":1},
+  {"question":"What does this capstone run?","options":["A live RAG probe","A query generator","An evaluator over fixed observations"],"answer":2}
+]

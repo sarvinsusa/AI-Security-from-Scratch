@@ -1,0 +1,8 @@
+[
+  {"question":"What is the center of the lab's baseline?","options":["The median","The maximum","The most recent value"],"answer":0},
+  {"question":"What does MAD summarize?","options":["Signed deviations averaged around zero","Median absolute distance from the median"],"answer":1},
+  {"question":"How are four prior windows classified?","options":["Normal","Anomalous","Insufficient history"],"answer":2},
+  {"question":"For history (2,2,2,2,20), does count 4 trigger?","options":["No, it equals the threshold","Yes, it exceeds the threshold"],"answer":0},
+  {"question":"Should a missing historical window count as observed zero?","options":["Yes","No"],"answer":1},
+  {"question":"What should a baseline supplement rather than replace?","options":["Workflow IDs","Historical window length","Fixed access and safety controls"],"answer":2}
+]

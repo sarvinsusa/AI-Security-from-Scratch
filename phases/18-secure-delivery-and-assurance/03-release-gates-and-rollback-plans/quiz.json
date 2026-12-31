@@ -1,0 +1,8 @@
+[
+  {"question":"What does a small clean canary mean in the lab?","options":["Keep observing","Promote immediately","Declare no risk"],"answer":0},
+  {"question":"Must a confirmed boundary failure wait for ten observations?","options":["Yes","No, stop criteria are independent"],"answer":1},
+  {"question":"What if the fallback is revoked after a boundary failure?","options":["Promote anyway","Automatically use that fallback","Contain and escalate"],"answer":2},
+  {"question":"What should canary evidence identify?","options":["Exact revision, cohort, and time window","Only the service name"],"answer":0},
+  {"question":"Do matching schema numbers prove recovery will succeed?","options":["Yes","No, restore compatibility needs separate evidence"],"answer":1},
+  {"question":"What does eligible-to-promote report here?","options":["Traffic moved","Rollback happened","The modeled prerequisites passed"],"answer":2}
+]

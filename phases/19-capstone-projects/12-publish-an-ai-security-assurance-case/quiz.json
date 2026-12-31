@@ -1,0 +1,8 @@
+[
+  {"question":"What is a defeater?","options":["Evidence or an assumption undermining a claim","Every passing test","A presentation template"],"answer":0},
+  {"question":"Can an expired result support the claim in this lab?","options":["Yes","No"],"answer":1},
+  {"question":"What if current positive evidence and a defeater both exist?","options":["Publish a pass","Ignore the defeater","Mark the claim contested"],"answer":2},
+  {"question":"What binds evidence to scope?","options":["The exact claim and bundle","Only the date"],"answer":0},
+  {"question":"Does a supported claim certify the release?","options":["Yes","No"],"answer":1},
+  {"question":"What belongs in a publishable case?","options":["Raw private evidence","Only supporting results","Evidence references, gaps, defeaters, ownership, and expiry"],"answer":2}
+]

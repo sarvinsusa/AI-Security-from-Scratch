@@ -1,0 +1,8 @@
+[
+  {"question":"What must a receipt match?","options":["The entire proposed call","Any publish target","Only the tool name"],"answer":0},
+  {"question":"Is a receipt valid at its expiry tick?","options":["Yes","No"],"answer":1},
+  {"question":"How do unsupported action strings appear in audit?","options":["Verbatim","As secrets","As a fixed unknown token"],"answer":2},
+  {"question":"Does changing the target consume the receipt?","options":["No","Yes"],"answer":0},
+  {"question":"Does approval replace object authorization in production?","options":["Yes","No"],"answer":1},
+  {"question":"What does an authorized result represent?","options":["A confirmed commit","A sent notification","A decision permitting an effect"],"answer":2}
+]

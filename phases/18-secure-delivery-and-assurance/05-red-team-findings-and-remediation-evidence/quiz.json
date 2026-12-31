@@ -1,0 +1,8 @@
+[
+  {"question":"What identifiers bind a retest to its scope?","options":["Finding and exact bundle","Only the fix owner's name","Only the test date"],"answer":0},
+  {"question":"Does this lab accept the fix owner's own review?","options":["Yes","No"],"answer":1},
+  {"question":"What must a successful retest show?","options":["Only a denial","Only permitted use","The forbidden effect was blocked and approved use works"],"answer":2},
+  {"question":"Does a partial mitigation automatically close the finding?","options":["No","Yes, regardless of residual risk"],"answer":0},
+  {"question":"Can the same reviewed record be reused after changing its verdict?","options":["Yes","No, the exact record was reviewed"],"answer":1},
+  {"question":"When might a verified finding need to reopen?","options":["When the issue title changes","When a reviewer takes leave","When relevant deployment evidence no longer matches"],"answer":2}
+]

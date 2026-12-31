@@ -1,0 +1,8 @@
+[
+  {"question":"Which target should control authorization?","options":["The effective opened resource","The original display label","The model's intent"],"answer":0},
+  {"question":"Can the lab write to docs?","options":["Yes","No, it grants read only"],"answer":1},
+  {"question":"Why does real filesystem resolution need more than strings?","options":["Only the filename extension matters","There is no such issue","Resolution and use can race"],"answer":2},
+  {"question":"What does the virtual lab do with execute?","options":["Reject the action","Run an approved command"],"answer":0},
+  {"question":"Is the reference a real sandbox?","options":["Yes","No"],"answer":1},
+  {"question":"What should enforce the filesystem boundary?","options":["Permission words in the prompt","A display path prefix","OS confinement and a scoped executor"],"answer":2}
+]

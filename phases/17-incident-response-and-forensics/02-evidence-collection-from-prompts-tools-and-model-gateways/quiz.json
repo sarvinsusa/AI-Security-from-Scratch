@@ -1,0 +1,8 @@
+[
+  {"question":"What should be hashed for original-byte verification?","options":["The exact exported bytes","A rewritten summary","An unrelated normalized record"],"answer":0},
+  {"question":"Is a digest alone proof of producer authenticity?","options":["Yes","No"],"answer":1},
+  {"question":"What if the same bytes are presented under another incident ID?","options":["They automatically verify","The incident identity is not checked","They do not match this manifest"],"answer":2},
+  {"question":"Where should analysis and annotation happen?","options":["On separate derivatives","By overwriting the original"],"answer":0},
+  {"question":"Does equal byte length imply equal content?","options":["Yes","No"],"answer":1},
+  {"question":"What should a custody record capture?","options":["Only the filename","Only the hash algorithm","Acquisition and transfer details"],"answer":2}
+]

@@ -1,0 +1,8 @@
+[
+  {"question":"Where should the adapter version come from?","options":["Trusted producer context","A user message","The last event received"],"answer":0},
+  {"question":"What is 12 seconds in the output unit?","options":["12 milliseconds","12000 milliseconds"],"answer":1},
+  {"question":"How should an unknown decision map?","options":["Always allow","Always deny and treat as valid","Reject as a normalization failure"],"answer":2},
+  {"question":"What can bare event IDs conceal?","options":["Collisions across sources","The timestamp unit"],"answer":0},
+  {"question":"Does the identifier grammar prove data is non-sensitive?","options":["Yes","No"],"answer":1},
+  {"question":"Which time helps measure delivery lag when paired with event time?","options":["Schema version date","Case label time","Ingest time"],"answer":2}
+]

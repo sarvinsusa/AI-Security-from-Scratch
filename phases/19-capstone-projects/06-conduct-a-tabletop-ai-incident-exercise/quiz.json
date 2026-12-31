@@ -1,0 +1,8 @@
+[
+  {"question":"What time is compared to each deadline?","options":["The earliest verified elapsed tick","The last request time","Any reported tick"],"answer":0},
+  {"question":"Does unverified preservation count as completion?","options":["Yes","No"],"answer":1},
+  {"question":"How is a verified milestone after its deadline scored?","options":["Missing","Timely","Late"],"answer":2},
+  {"question":"What verifies isolation in a real drill?","options":["An observed stop at the affected boundary","A request to stop"],"answer":0},
+  {"question":"Can another run supply a missing milestone?","options":["Yes","No"],"answer":1},
+  {"question":"What should follow the exercise?","options":["Discard decision records","Assume runtime readiness","Assign improvements to owners and retest"],"answer":2}
+]

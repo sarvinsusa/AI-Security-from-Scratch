@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Complete Phase 19 with 12 offline capstones covering secure agents and
+  retrieval, evidence-based red-team reporting, model admission, privacy,
+  incident response, and an assurance case. All 20 roadmap phases are complete.
+- Complete Phase 18 with acceptance criteria, revision-bound CI,
+  canary and rollback decisions, threat-model drift, remediation evidence,
+  readiness reviews, and continuous control verification.
+- Complete Phase 17 with incident triage, exhibit integrity, evidence-aware
+  containment, causal timelines, purpose-bound investigation views,
+  root-cause comparisons, and evidence-linked postmortems.
+- Complete Phase 16 with tenant-scoped tool trace correlation, prompt and
+  RAG telemetry rules, robust baselines, labeled detection fixtures, SIEM
+  normalization, fixed tabletop observations, and paging quality metrics.
 - Complete Phase 15 with sandbox profiles, egress controls, accelerator
   placement, cloud workload federation, connector admission, tested
   recovery objectives, and artifact-bound deployment policy.

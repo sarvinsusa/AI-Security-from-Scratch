@@ -1,0 +1,8 @@
+[
+  {"question":"What identifies a missing detection?","options":["Expected minus actual rule IDs","Actual minus expected rule IDs","The union of both sets"],"answer":0},
+  {"question":"Can an absent result stand in for an explicit quiet control?","options":["Yes","No"],"answer":1},
+  {"question":"Who should define expected results?","options":["The current detector alone","An automatically generated score","Independent fixture review"],"answer":2},
+  {"question":"What does this comparator ignore by design?","options":["Rule order and repeated occurrences","Fixture identity"],"answer":0},
+  {"question":"Is a different rule an acceptable substitute?","options":["Yes","No, the expected rule is still missing"],"answer":1},
+  {"question":"What does one passing corpus establish?","options":["Production prevalence is known","All future behavior is covered","The tested cases met their expectations"],"answer":2}
+]

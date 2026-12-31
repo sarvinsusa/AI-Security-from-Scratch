@@ -1,0 +1,8 @@
+[
+  {"question":"What revision should required results match?","options":["The candidate being evaluated","Any recently passing revision","The latest released revision"],"answer":0},
+  {"question":"Does a skipped required check count as passed?","options":["Yes","No"],"answer":1},
+  {"question":"How does the fixture classify two current results for one check?","options":["Passed","Skipped","Ambiguous"],"answer":2},
+  {"question":"What must production verify besides the check name?","options":["The trusted producing workflow and revision","Only the report color"],"answer":0},
+  {"question":"Can an unrelated check satisfy a missing required check?","options":["Yes","No"],"answer":1},
+  {"question":"What should determine which retry result is authoritative?","options":["The better verdict","The shorter runtime","Trusted attempt ordering"],"answer":2}
+]

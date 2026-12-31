@@ -1,0 +1,8 @@
+[
+  {"question":"What denominator is used for recall?","options":["Every positive case in the labeled population","Only cases that paged","Only cases that alerted"],"answer":0},
+  {"question":"What happens to precision when no cases are selected?","options":["It is automatically perfect","It is undefined"],"answer":1},
+  {"question":"When should alert deduplication occur?","options":["Only after paging","Only during metric reporting","Before charging page slots"],"answer":2},
+  {"question":"Can a page cap reduce both precision and recall?","options":["Yes, if a false alert ranks highest","No, fewer pages always improve quality"],"answer":0},
+  {"question":"Should unlabeled alerts be assumed false in this fixture?","options":["Yes","No, they are rejected"],"answer":1},
+  {"question":"What supports analysis of paging losses?","options":["Page count alone","Only detector precision","Pre-cap and post-cap evaluations on the same labels"],"answer":2}
+]

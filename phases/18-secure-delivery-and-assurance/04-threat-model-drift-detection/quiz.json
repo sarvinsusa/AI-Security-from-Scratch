@@ -1,0 +1,8 @@
+[
+  {"question":"What does changing read to write represent?","options":["A removed flow and an added flow","No change because the host matches","Only a formatting change"],"answer":0},
+  {"question":"Can removing an audit flow weaken the design?","options":["No","Yes"],"answer":1},
+  {"question":"What inventory should include feature flag and environment effects?","options":["An arbitrary previous deployment","Only a static hostname list","The effective deployment inventory"],"answer":2},
+  {"question":"How does the lab represent flow direction?","options":["Ordered source and destination fields","An unordered pair of names"],"answer":0},
+  {"question":"Can sensitivity change without an endpoint change?","options":["No","Yes"],"answer":1},
+  {"question":"What does no drift in this inventory establish?","options":["All behavior is unchanged","No omissions are possible","The recorded tuples are unchanged"],"answer":2}
+]

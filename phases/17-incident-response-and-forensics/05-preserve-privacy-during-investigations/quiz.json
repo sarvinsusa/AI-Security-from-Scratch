@@ -1,0 +1,8 @@
+[
+  {"question":"What should define the fields in an investigation view?","options":["Authorized purpose and role","Everything in the source record","The length of the prompt"],"answer":0},
+  {"question":"Does a keyed subject reference make a record anonymous?","options":["Yes","No, linkage and other identifying signals remain"],"answer":1},
+  {"question":"What scopes the subject reference?","options":["Only the subject name","The process ID","The incident, tenant, and subject tuple"],"answer":2},
+  {"question":"What does the reviewer receive?","options":["Only the normalized outcome","The original prompt"],"answer":0},
+  {"question":"Is a caller-provided role string proof of authorization?","options":["Yes","No"],"answer":1},
+  {"question":"What should be checked before projecting a real record?","options":["Only whether it has a prompt","Only whether the model is available","Incident and tenant membership, role, and purpose"],"answer":2}
+]

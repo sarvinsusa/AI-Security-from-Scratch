@@ -1,0 +1,8 @@
+[
+  {"question":"Where should an export acceptance test observe its effect?","options":["At the trusted receiving system","In the model's explanation","In the prompt alone"],"answer":0},
+  {"question":"Does denying every request meet the feature contract?","options":["Yes","No, approved work must still succeed"],"answer":1},
+  {"question":"What does a missing observation establish?","options":["That no effect occurred","That the request was safe","That the result cannot verify the criterion"],"answer":2},
+  {"question":"Can approved successes offset a forbidden export?","options":["No, the criteria are independent","Yes, with a high average"],"answer":0},
+  {"question":"Which fixture design tests a scope boundary?","options":["Only random inputs","Matched forbidden and approved cases"],"answer":1},
+  {"question":"What belongs in an asynchronous acceptance check?","options":["Only the first response","Only the response length","Queued and durable effects over a defined window"],"answer":2}
+]

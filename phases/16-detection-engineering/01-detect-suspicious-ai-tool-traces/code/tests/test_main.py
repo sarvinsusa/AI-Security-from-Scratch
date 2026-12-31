@@ -52,6 +52,13 @@ class ToolTraceDetectionTest(unittest.TestCase):
         ]
         self.assertIn("CROSS_TOOL_BURST", [rule for rule, _, _ in score_trace(attack)["rules"]])
 
+    def test_same_user_name_in_other_tenant_does_not_form_burst(self):
+        rows = [
+            event(0, outcome="deny"),
+            event(10, tool="refunds", outcome="deny") | {"tenant": "other"},
+        ]
+        self.assertEqual(score_trace(rows)["rules"], [])
+
     def test_unknown_or_unexpected_fields_fail_closed(self):
         bad = event()
         bad["prompt"] = "secret text"

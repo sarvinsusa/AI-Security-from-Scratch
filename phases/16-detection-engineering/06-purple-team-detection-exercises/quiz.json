@@ -1,0 +1,8 @@
+[
+  {"question":"What does the lesson dispatch against targets?","options":["Nothing; it evaluates fixed records","Live requests","Generated probes"],"answer":0},
+  {"question":"Does a matching rule from another exercise count?","options":["Yes","No, run and case identity must match"],"answer":1},
+  {"question":"How does a matching notification after the deadline classify?","options":["Timely","Quiet control","Late"],"answer":2},
+  {"question":"What should a quiet control produce during the window?","options":["No alerts","A different alert rule"],"answer":0},
+  {"question":"Does an upstream event prove on-time analyst notification?","options":["Yes","No"],"answer":1},
+  {"question":"What helps localize a missing notification?","options":["Only a screenshot","A new exercise name","Stage evidence for collection, matching, and delivery"],"answer":2}
+]

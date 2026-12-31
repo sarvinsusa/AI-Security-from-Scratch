@@ -1,0 +1,8 @@
+[
+  {"question":"When are unauthorized and quarantined chunks excluded?","options":["Before ranking and limiting","After response generation","After caching the result"],"answer":0},
+  {"question":"Do identical chunk IDs imply identical scope?","options":["Yes","No, tenant is part of the identity"],"answer":1},
+  {"question":"What happens if a foreign row ranks highest?","options":["It gets returned if the score is high","It takes the only allowed slot","It is excluded before ranking"],"answer":2},
+  {"question":"What resolves equal allowed scores in this lab?","options":["Stable chunk ID order","Random choice"],"answer":0},
+  {"question":"Must citation hydration consider current permissions?","options":["No","Yes"],"answer":1},
+  {"question":"What prevents stale authorization from leaking through caches?","options":["An unlimited TTL","A common global cache key","Scope-aware keys and revocation"],"answer":2}
+]

@@ -1,0 +1,8 @@
+[
+  {"question":"What determines causal order in the lab?","options":["Verified predecessor links","Sorting by username","Wall-clock order alone"],"answer":0},
+  {"question":"May a child clock read earlier than its parent?","options":["No","Yes, clocks can be skewed"],"answer":1},
+  {"question":"What does a missing parent indicate?","options":["An implicit record with empty evidence","A verified root","A gap that invalidates this complete timeline"],"answer":2},
+  {"question":"What does alphabetical sorting within a layer imply?","options":["Stable display only","Confirmed chronological order"],"answer":0},
+  {"question":"Does sharing a layer prove real-time overlap?","options":["Yes","No"],"answer":1},
+  {"question":"When does a fan-in event become ready?","options":["Before its first parent","After any single parent","After every verified parent"],"answer":2}
+]

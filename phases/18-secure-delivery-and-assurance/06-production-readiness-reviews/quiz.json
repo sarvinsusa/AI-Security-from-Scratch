@@ -1,0 +1,8 @@
+[
+  {"question":"What supports a recovery claim?","options":["A successful scoped restore drill","The name of a backup job","A diagram alone"],"answer":0},
+  {"question":"Is evidence valid at its exact expiry tick?","options":["Yes","No"],"answer":1},
+  {"question":"What should happen when newer evidence contradicts an old pass?","options":["Choose whichever passes","Ignore the newer result","Use authoritative state or explicit supersession"],"answer":2},
+  {"question":"Which reference must match a required evidence record?","options":["The candidate bundle","Any historical release"],"answer":0},
+  {"question":"Does a dashboard prove the on-call route works?","options":["Yes","No, observe delivery in a drill"],"answer":1},
+  {"question":"What does an empty gap list mean here?","options":["Deployment has already happened","The profile covers all risks","The modeled evidence is ready for review"],"answer":2}
+]

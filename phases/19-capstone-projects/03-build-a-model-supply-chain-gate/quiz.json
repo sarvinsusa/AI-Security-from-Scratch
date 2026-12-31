@@ -1,0 +1,8 @@
+[
+  {"question":"What must match the release digest?","options":["Exact artifact bytes","A display name","The prior release"],"answer":0},
+  {"question":"Can previous approval override revocation?","options":["Yes","No"],"answer":1},
+  {"question":"Does a matching digest prove who built the artifact?","options":["Yes on redeployment","Yes with an inventory alone","No, provenance is separate"],"answer":2},
+  {"question":"Which evidence must be checked before deployment?","options":["Accepted builder, inventory, and evaluation","Only the build timestamp"],"answer":0},
+  {"question":"Should candidate input generate its own approval?","options":["Yes","No"],"answer":1},
+  {"question":"What might differ between review and execution?","options":["Only the operator name","Only the environment label","The selected bytes or dependencies"],"answer":2}
+]

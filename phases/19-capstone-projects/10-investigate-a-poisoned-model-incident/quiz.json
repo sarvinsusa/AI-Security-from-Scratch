@@ -1,0 +1,8 @@
+[
+  {"question":"What identifies the affected artifact?","options":["An immutable deployment identity","A display name alone","The month it was released"],"answer":0},
+  {"question":"Does a clean evaluation override an active dataset hold?","options":["Yes","No"],"answer":1},
+  {"question":"What does a regression by itself show?","options":["That poisoning happened","Who caused it","A reason to investigate, not an attribution"],"answer":2},
+  {"question":"How is missing verified lineage handled?","options":["Hold pending verification","Approve normally"],"answer":0},
+  {"question":"Does no indicator in scope prove model integrity?","options":["Yes","No"],"answer":1},
+  {"question":"What must be established before using a fallback?","options":["It has an older date","It shares the candidate name","It has independently verified lineage and eligibility"],"answer":2}
+]

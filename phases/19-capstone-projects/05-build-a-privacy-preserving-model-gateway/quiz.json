@@ -1,0 +1,8 @@
+[
+  {"question":"What selects a projection?","options":["Purpose and provider together","The longest source field","A model-generated provider"],"answer":0},
+  {"question":"Does a field named summary guarantee safe content?","options":["Yes","No"],"answer":1},
+  {"question":"Which source field is never selected in the demo?","options":["Category","Summary","Account ID"],"answer":2},
+  {"question":"What happens to a selected oversized value?","options":["Reject the request","Send it and log the error"],"answer":0},
+  {"question":"Does the count purpose need a summary?","options":["Yes","No"],"answer":1},
+  {"question":"What other paths also need data minimization?","options":["Only UI labels","Only source comments","Retries, caches, and logging"],"answer":2}
+]

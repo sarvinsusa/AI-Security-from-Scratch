@@ -4,7 +4,7 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![No API keys](https://img.shields.io/badge/API%20keys-none-brightgreen)
-![110 complete lessons](https://img.shields.io/badge/lessons-110%20complete-2848ce)
+![142 complete lessons](https://img.shields.io/badge/lessons-142%20complete-2848ce)
 
 **Build the AI. Attack the boundaries. Prove the defenses.**
 
@@ -60,12 +60,13 @@ states what its defense does **not** protect.
 
 ## Curriculum
 
-There are **110 complete lessons** across a 20-phase roadmap, including a
+There are **142 complete lessons** across 20 phases, including a
 dedicated AI Engineering Foundations phase: tokenizers, embeddings, a neural
 network, attention, RAG, and an agent loop. Security topics span prompt
 injection, authorization, MCP and tool boundaries, RAG, poisoning, adversarial
-ML, privacy, supply chain, red teaming, and detection. Planned lessons are
-clearly marked in the [roadmap](ROADMAP.md).
+ML, privacy, supply chain, red teaming, detection, incident response, and
+secure delivery. The [capstone phase](phases/19-capstone-projects/) closes
+the [roadmap](ROADMAP.md) with 12 standalone projects and deliverables.
 
 ![Visual roadmap showing lesson implementation status](assets/roadmap.svg)
 

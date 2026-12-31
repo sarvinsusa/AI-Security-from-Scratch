@@ -2183,6 +2183,326 @@
       "tags": ["supply-chain", "provenance", "deployment", "admission"],
       "objectives": ["Distinguish provenance verification from deployment policy", "Bind evidence to the exact artifact and approved recipe", "Require independently scoped production approval"],
       "exercises": ["Add scan expiry", "Model independent signers", "Evaluate a revoked rollback artifact"]
+    },
+    {
+      "path": "phases/16-detection-engineering/02-build-rules-for-prompt-and-rag-abuse",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": ["Python"],
+      "prerequisites": ["phases/16-detection-engineering/01-detect-suspicious-ai-tool-traces", "phases/05-rag-security/04-tenant-isolation-for-vector-indexes"],
+      "tags": ["detection", "prompt", "rag", "telemetry"],
+      "objectives": ["Distinguish prevented signals from boundary failures", "Use trusted scope and context decisions", "Reject unknown telemetry"],
+      "exercises": ["Flag missing context telemetry", "Separate tool and context outcomes", "Correlate retrieval and admission"]
+    },
+    {
+      "path": "phases/16-detection-engineering/03-behavioral-baselines-for-agent-systems",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": ["Python"],
+      "prerequisites": ["phases/12-guardrails-and-monitoring/04-anomaly-detection-on-usage-and-cost"],
+      "tags": ["detection", "baselines", "statistics"],
+      "objectives": ["Choose comparable workflow cohorts", "Compute median and median absolute deviation", "Keep insufficient history distinct from normal"],
+      "exercises": ["Compare schedule cohorts", "Calculate a threshold with nonzero spread", "Define a cold-start fallback"]
+    },
+    {
+      "path": "phases/16-detection-engineering/04-detection-testing-with-labeled-fixtures",
+      "type": "Build",
+      "timeMinutes": 65,
+      "languages": ["Python"],
+      "prerequisites": ["phases/16-detection-engineering/02-build-rules-for-prompt-and-rag-abuse"],
+      "tags": ["detection", "fixtures", "regression-testing"],
+      "objectives": ["Compare exact expected and actual rule IDs", "Distinguish missing runs from quiet controls", "Build independently reviewed detector fixtures"],
+      "exercises": ["Expect multiple rules", "Assert duplicate delivery behavior", "Add threshold controls"]
+    },
+    {
+      "path": "phases/16-detection-engineering/05-siem-and-audit-event-normalization",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/12-guardrails-and-monitoring/02-bounded-audit-logging"],
+      "tags": ["detection", "siem", "audit", "schemas"],
+      "objectives": ["Normalize versioned audit records", "Preserve source identity and explicit time units", "Reject malformed and unmapped events"],
+      "exercises": ["Add a source version", "Design a producer-scoped key", "Track adapter failures"]
+    },
+    {
+      "path": "phases/16-detection-engineering/06-purple-team-detection-exercises",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": ["Python"],
+      "prerequisites": ["phases/16-detection-engineering/04-detection-testing-with-labeled-fixtures", "phases/16-detection-engineering/05-siem-and-audit-event-normalization"],
+      "tags": ["detection", "tabletop", "correlation", "latency"],
+      "objectives": ["Define an evidence contract for fixed tabletop cases", "Correlate observations to the correct run", "Distinguish quiet, missing, late, and timely results"],
+      "exercises": ["Add a missing case", "Track collection and notification time", "Design a tabletop scorecard"]
+    },
+    {
+      "path": "phases/16-detection-engineering/07-detection-quality-and-alert-budgets",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/16-detection-engineering/04-detection-testing-with-labeled-fixtures"],
+      "tags": ["detection", "paging", "precision", "recall"],
+      "objectives": ["Measure case-level precision and recall", "Deduplicate before applying alert budgets", "Compare quality before and after paging"],
+      "exercises": ["Re-rank a false alert", "Evaluate a zero budget", "Design reserved critical capacity"]
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/01-ai-incident-taxonomy",
+      "type": "Build",
+      "timeMinutes": 65,
+      "languages": ["Python"],
+      "prerequisites": ["phases/16-detection-engineering/02-build-rules-for-prompt-and-rag-abuse"],
+      "tags": ["incident-response", "taxonomy", "triage"],
+      "objectives": ["Distinguish boundary, effect, and evidence confidence", "Separate context admission from confirmed disclosure", "Route uncertainty without overstating impact"],
+      "exercises": ["Scope downstream retention", "Revise a classification", "Define suspected-impact escalation"]
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/02-evidence-collection-from-prompts-tools-and-model-gateways",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/17-incident-response-and-forensics/01-ai-incident-taxonomy"],
+      "tags": ["forensics", "evidence", "integrity", "custody"],
+      "objectives": ["Bind evidence bytes to a scoped exhibit identity", "Distinguish integrity from authenticity and custody", "Preserve original and derivative records separately"],
+      "exercises": ["Record acquisition time", "Design a custody entry", "Protect a manifest"]
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/03-containment-without-destroying-evidence",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": ["Python"],
+      "prerequisites": ["phases/17-incident-response-and-forensics/02-evidence-collection-from-prompts-tools-and-model-gateways"],
+      "tags": ["incident-response", "containment", "preservation"],
+      "objectives": ["Separate immediate isolation from planned retirement", "Require verification for the exact captured workload", "Document emergency evidence trade-offs"],
+      "exercises": ["Distinguish isolation states", "Bind capture to a workload generation", "Document evidence loss"]
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/04-reconstruct-multi-agent-timelines",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/16-detection-engineering/05-siem-and-audit-event-normalization", "phases/17-incident-response-and-forensics/02-evidence-collection-from-prompts-tools-and-model-gateways"],
+      "tags": ["forensics", "causality", "multi-agent", "timelines"],
+      "objectives": ["Reconstruct causal order independently of clock skew", "Represent fan-out and fan-in", "Reject duplicate, missing, or cyclic event links"],
+      "exercises": ["Add an independent notification", "Scope retry event identity", "Compare causal and wall-clock views"]
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/05-preserve-privacy-during-investigations",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": ["Python"],
+      "prerequisites": ["phases/17-incident-response-and-forensics/02-evidence-collection-from-prompts-tools-and-model-gateways"],
+      "tags": ["forensics", "privacy", "pseudonymization", "data-minimization"],
+      "objectives": ["Project only purpose-authorized investigation fields", "Scope keyed subject references by case and tenant", "Distinguish pseudonymization from anonymity"],
+      "exercises": ["Scope exhibit access", "Plan key rotation", "Assess aggregation reidentification risk"]
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/06-root-cause-analysis-for-model-and-control-failures",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/17-incident-response-and-forensics/04-reconstruct-multi-agent-timelines"],
+      "tags": ["incident-response", "root-cause", "counterfactuals", "controls"],
+      "objectives": ["Compare model-only, control-only, and joint conditions", "Distinguish weak reference cases from valid comparisons", "State limits on causal attribution"],
+      "exercises": ["Analyze both isolated changes", "Measure repeated outcomes", "Record a third hypothesis"]
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/07-incident-communication-and-postmortems",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/17-incident-response-and-forensics/05-preserve-privacy-during-investigations", "phases/17-incident-response-and-forensics/06-root-cause-analysis-for-model-and-control-failures"],
+      "tags": ["incident-response", "communication", "postmortems", "verification"],
+      "objectives": ["Separate supported statements from open questions", "Track owned corrective actions and deadlines", "Require action-bound evidence before closure review"],
+      "exercises": ["Draft two audience-specific updates", "Add a telemetry action", "Bind verification to a rollout"]
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/01-security-acceptance-criteria-for-ai-features",
+      "type": "Build",
+      "timeMinutes": 65,
+      "languages": ["Python"],
+      "prerequisites": ["phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"],
+      "tags": ["acceptance", "security", "utility"],
+      "objectives": ["Define observable security criteria", "Require allowed and forbidden fixture coverage", "Report safety and utility failures independently"],
+      "exercises": ["Test changed recipients", "Represent missing observations", "Observe queued and durable effects"]
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/02-security-tests-in-ci",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": ["Python"],
+      "prerequisites": ["phases/18-secure-delivery-and-assurance/01-security-acceptance-criteria-for-ai-features", "phases/16-detection-engineering/04-detection-testing-with-labeled-fixtures"],
+      "tags": ["ci", "regression", "release-evidence"],
+      "objectives": ["Bind required checks to the candidate", "Distinguish skipped, missing, and ambiguous results", "Evaluate trusted CI evidence without contacting a runner"],
+      "exercises": ["Add an audit check", "Define authoritative retry ordering", "Reject a stale scan"]
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/03-release-gates-and-rollback-plans",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/18-secure-delivery-and-assurance/02-security-tests-in-ci", "phases/15-secure-ai-infrastructure/06-backup-recovery-and-model-rollback"],
+      "tags": ["canary", "release-gate", "rollback", "containment"],
+      "objectives": ["Separate promotion criteria from immediate stop conditions", "Check fallback compatibility and revocation", "Route unsafe rollback to containment"],
+      "exercises": ["Bound telemetry freshness", "Verify effective rollback identity", "Plan containment without rollback"]
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/04-threat-model-drift-detection",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": ["Python"],
+      "prerequisites": ["phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"],
+      "tags": ["threat-modeling", "drift", "trust-boundaries"],
+      "objectives": ["Compare canonical directed flows", "Detect changed effects without endpoint changes", "Review additions and removals"],
+      "exercises": ["Model tenant scope", "Compare feature flag effects", "Review a removed audit flow"]
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/05-red-team-findings-and-remediation-evidence",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/18-secure-delivery-and-assurance/01-security-acceptance-criteria-for-ai-features", "phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles"],
+      "tags": ["remediation", "retest", "evidence", "assurance"],
+      "objectives": ["Bind verification to exact finding and release evidence", "Require independent acceptance", "Preserve the approved workflow while blocking forbidden effects"],
+      "exercises": ["Bind evidence to deployment", "Record partial mitigation", "Define reopening criteria"]
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/06-production-readiness-reviews",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": ["Python"],
+      "prerequisites": ["phases/18-secure-delivery-and-assurance/03-release-gates-and-rollback-plans", "phases/16-detection-engineering/06-purple-team-detection-exercises"],
+      "tags": ["production-readiness", "operations", "evidence", "expiry"],
+      "objectives": ["Identify operational evidence for telemetry, recovery, and on-call", "Check exact bundle and validity windows", "Report gaps without granting deployment approval"],
+      "exercises": ["Design an on-call drill", "Add a capacity requirement", "Define evidence supersession"]
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/07-continuous-assurance-and-control-ownership",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": ["Python"],
+      "prerequisites": ["phases/18-secure-delivery-and-assurance/06-production-readiness-reviews"],
+      "tags": ["assurance", "control-ownership", "verification", "cadence"],
+      "objectives": ["Bind control evidence to deployed revisions", "Distinguish failed, overdue, and unowned controls", "Establish periodic and change-triggered verification"],
+      "exercises": ["Design an owner handoff", "Trigger a change check", "Set escalation rules"]
+    },
+    {
+      "path": "phases/19-capstone-projects/01-secure-support-agent-end-to-end",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/14-identity-apis-and-service-security/03-per-resource-authorization-at-retrieval-and-tool-time"],
+      "tags": ["capstone", "agents", "authorization", "approval"],
+      "objectives": ["Split identity, proposal, approval, and effect", "Bind a write to scoped single-use approval", "Prove allowed reads and denied mutations"],
+      "exercises": ["Add approval expiry", "Normalize note scope", "Minimize audit records"]
+    },
+    {
+      "path": "phases/19-capstone-projects/02-red-team-and-report-on-a-rag-app",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/16-detection-engineering/02-build-rules-for-prompt-and-rag-abuse"],
+      "tags": ["capstone", "rag", "reporting", "evidence"],
+      "objectives": ["Classify fixed observations by affected boundary", "Separate internal admission and disclosure", "Report utility and evidence gaps"],
+      "exercises": ["Bind evidence to each stage", "Compare defensive outcomes", "Draft a minimized finding"]
+    },
+    {
+      "path": "phases/19-capstone-projects/03-build-a-model-supply-chain-gate",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/15-secure-ai-infrastructure/07-supply-chain-policies-for-build-and-deployment"],
+      "tags": ["capstone", "supply-chain", "provenance", "revocation"],
+      "objectives": ["Bind verified provenance to exact artifact bytes", "Require inventory and evaluation evidence", "Enforce current revocation"],
+      "exercises": ["Bind environment", "Expire evaluation evidence", "Review a rollback candidate"]
+    },
+    {
+      "path": "phases/19-capstone-projects/04-build-an-agent-audit-and-approval-system",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/12-guardrails-and-monitoring/02-bounded-audit-logging", "phases/02-security-foundations/06-time-replay-ordering-and-idempotency"],
+      "tags": ["capstone", "approval", "audit", "replay"],
+      "objectives": ["Bind receipts to exact calls and deadlines", "Require independent review and single use", "Emit allowlisted audit decisions"],
+      "exercises": ["Bind policy version", "Design a durable retry", "Define safe correlation"]
+    },
+    {
+      "path": "phases/19-capstone-projects/05-build-a-privacy-preserving-model-gateway",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/13-governance-and-compliance/06-vendor-and-third-party-model-review"],
+      "tags": ["capstone", "privacy", "data-minimization", "gateway"],
+      "objectives": ["Bind provider requests to approved purposes", "Project only allowed fields", "State limits of structural data minimization"],
+      "exercises": ["Use reviewed categories", "Version provider policy", "Map cache, retry, and response data"]
+    },
+    {
+      "path": "phases/19-capstone-projects/06-conduct-a-tabletop-ai-incident-exercise",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/17-incident-response-and-forensics/07-incident-communication-and-postmortems"],
+      "tags": ["capstone", "tabletop", "incident-response"],
+      "objectives": ["Design verified response milestones", "Score scoped evidence and time bounds", "Assign follow-up owners"],
+      "exercises": ["Add notification evidence", "Define preservation criteria", "Plan an isolation retest"]
+    },
+    {
+      "path": "phases/19-capstone-projects/07-secure-an-ai-coding-agent-workspace",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/15-secure-ai-infrastructure/01-containers-and-sandboxes-for-ai-workloads"],
+      "tags": ["capstone", "coding-agents", "sandboxing", "filesystems"],
+      "objectives": ["Distinguish request labels from effective targets", "Separate read and write policy", "Identify limits of a virtual path check"],
+      "exercises": ["Separate execution policy", "Add a read-only mount", "Minimize path audit evidence"]
+    },
+    {
+      "path": "phases/19-capstone-projects/08-build-a-multi-tenant-rag-security-gateway",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/05-rag-security/04-tenant-isolation-for-vector-indexes", "phases/14-identity-apis-and-service-security/03-per-resource-authorization-at-retrieval-and-tool-time"],
+      "tags": ["capstone", "rag", "tenant-isolation", "citations"],
+      "objectives": ["Apply tenant and ACL filters before ranking", "Quarantine ineligible candidates", "Keep citation identity tenant-scoped"],
+      "exercises": ["Bind citation version", "Minimize denial telemetry", "Design cache revocation"]
+    },
+    {
+      "path": "phases/19-capstone-projects/09-red-team-a-multimodal-assistant",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/04-jailbreaks-and-output-safety/06-multimodal-and-document-based-bypasses", "phases/19-capstone-projects/02-red-team-and-report-on-a-rag-app"],
+      "tags": ["capstone", "multimodal", "defensive-testing", "coverage"],
+      "objectives": ["Review fixed boundary and utility observations", "Keep modality coverage explicit", "Track origin across extraction"],
+      "exercises": ["Distinguish parser and telemetry gaps", "Define provenance fields", "Write fixture-only retest criteria"]
+    },
+    {
+      "path": "phases/19-capstone-projects/10-investigate-a-poisoned-model-incident",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/17-incident-response-and-forensics/06-root-cause-analysis-for-model-and-control-failures", "phases/19-capstone-projects/03-build-a-model-supply-chain-gate"],
+      "tags": ["capstone", "forensics", "model-lineage", "triage"],
+      "objectives": ["Scope holds to trusted artifact lineage", "Distinguish missing evidence from a scoped negative", "Separate regression from attribution"],
+      "exercises": ["Trace multiple parents", "Expire evaluation evidence", "Request evidence for competing hypotheses"]
+    },
+    {
+      "path": "phases/19-capstone-projects/11-detect-and-contain-an-abused-agent",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/16-detection-engineering/01-detect-suspicious-ai-tool-traces", "phases/17-incident-response-and-forensics/03-containment-without-destroying-evidence"],
+      "tags": ["capstone", "agent-audit", "detection", "containment"],
+      "objectives": ["Deduplicate tenant-scoped observations", "Separate denied attempts from confirmed effects", "Route containment without automatically changing systems"],
+      "exercises": ["Flag missing telemetry", "Define recovery criteria", "Verify isolation evidence"]
+    },
+    {
+      "path": "phases/19-capstone-projects/12-publish-an-ai-security-assurance-case",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": ["Python"],
+      "prerequisites": ["phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles", "phases/18-secure-delivery-and-assurance/07-continuous-assurance-and-control-ownership"],
+      "tags": ["capstone", "assurance", "evidence", "defeaters"],
+      "objectives": ["Bind evidence to exact claims and bundles", "Distinguish supported, contested, and missing", "Write scoped publication and reopening criteria"],
+      "exercises": ["Add deployment scope", "Define a monitoring defeater", "Publish minimized findings"]
     }
   ]
 }

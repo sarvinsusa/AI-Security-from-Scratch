@@ -148,41 +148,41 @@ code, passing tests, a quiz, and a reusable output artifact.
 
 ## Phase 16 · Detection Engineering
 - ✅ 01 Detect suspicious AI tool traces
-- ⬜ 02 Build rules for prompt and RAG abuse
-- ⬜ 03 Behavioral baselines for agent systems
-- ⬜ 04 Detection testing with labeled fixtures
-- ⬜ 05 SIEM and audit-event normalization
-- ⬜ 06 Purple-team detection exercises
-- ⬜ 07 Detection quality and alert budgets
+- ✅ 02 Build rules for prompt and RAG abuse
+- ✅ 03 Behavioral baselines for agent systems
+- ✅ 04 Detection testing with labeled fixtures
+- ✅ 05 SIEM and audit-event normalization
+- ✅ 06 Purple-team detection exercises
+- ✅ 07 Detection quality and alert budgets
 
 ## Phase 17 · Incident Response & Forensics
-- ⬜ 01 AI incident taxonomy
-- ⬜ 02 Evidence collection from prompts, tools, and model gateways
-- ⬜ 03 Containment without destroying evidence
-- ⬜ 04 Reconstruct multi-agent timelines
-- ⬜ 05 Preserve privacy during investigations
-- ⬜ 06 Root-cause analysis for model and control failures
-- ⬜ 07 Incident communication and postmortems
+- ✅ 01 AI incident taxonomy
+- ✅ 02 Evidence collection from prompts, tools, and model gateways
+- ✅ 03 Containment without destroying evidence
+- ✅ 04 Reconstruct multi-agent timelines
+- ✅ 05 Preserve privacy during investigations
+- ✅ 06 Root-cause analysis for model and control failures
+- ✅ 07 Incident communication and postmortems
 
 ## Phase 18 · Secure Delivery & Assurance
-- ⬜ 01 Security acceptance criteria for AI features
-- ⬜ 02 Security tests in CI
-- ⬜ 03 Release gates and rollback plans
-- ⬜ 04 Threat-model drift detection
-- ⬜ 05 Red-team findings and remediation evidence
-- ⬜ 06 Production readiness reviews
-- ⬜ 07 Continuous assurance and control ownership
+- ✅ 01 Security acceptance criteria for AI features
+- ✅ 02 Security tests in CI
+- ✅ 03 Release gates and rollback plans
+- ✅ 04 Threat-model drift detection
+- ✅ 05 Red-team findings and remediation evidence
+- ✅ 06 Production readiness reviews
+- ✅ 07 Continuous assurance and control ownership
 
 ## Phase 19 · Capstone Projects
-- ⬜ 01 Secure support agent end to end
-- ⬜ 02 Red-team and report on a RAG app
-- ⬜ 03 Build a model supply-chain gate
-- ⬜ 04 Build an agent audit and approval system
-- ⬜ 05 Build a privacy-preserving model gateway
-- ⬜ 06 Conduct a tabletop AI incident exercise
-- ⬜ 07 Secure an AI coding agent workspace
-- ⬜ 08 Build a multi-tenant RAG security gateway
-- ⬜ 09 Red-team a multimodal assistant
-- ⬜ 10 Investigate a poisoned model incident
-- ⬜ 11 Detect and contain an abused agent
-- ⬜ 12 Publish an AI security assurance case
+- ✅ 01 Secure support agent end to end
+- ✅ 02 Red-team and report on a RAG app
+- ✅ 03 Build a model supply-chain gate
+- ✅ 04 Build an agent audit and approval system
+- ✅ 05 Build a privacy-preserving model gateway
+- ✅ 06 Conduct a tabletop AI incident exercise
+- ✅ 07 Secure an AI coding agent workspace
+- ✅ 08 Build a multi-tenant RAG security gateway
+- ✅ 09 Red-team a multimodal assistant
+- ✅ 10 Investigate a poisoned model incident
+- ✅ 11 Detect and contain an abused agent
+- ✅ 12 Publish an AI security assurance case

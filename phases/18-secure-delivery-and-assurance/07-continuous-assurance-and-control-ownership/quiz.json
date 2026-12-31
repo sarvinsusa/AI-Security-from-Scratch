@@ -1,0 +1,8 @@
+[
+  {"question":"What must a recent verification match?","options":["The deployed control revision","Only the owner name","Only the local date"],"answer":0},
+  {"question":"Does the cadence make a recent failed result acceptable?","options":["Yes","No, failure is actionable now"],"answer":1},
+  {"question":"What happens when the evidence age reaches the cadence?","options":["The cadence resets itself","The control is current","The passing verification becomes overdue"],"answer":2},
+  {"question":"Which result should drive assurance state?","options":["The latest authoritative check","The latest successful check only"],"answer":0},
+  {"question":"Is the review complete when a control has no owner?","options":["Yes","No, ownership is a separate requirement"],"answer":1},
+  {"question":"What does sampled verification not establish?","options":["Which revision was measured","Whether the check passed","Continuous protection between observations"],"answer":2}
+]

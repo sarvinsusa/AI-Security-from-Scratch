@@ -1,0 +1,8 @@
+[
+  {"question":"What supplies instruction origin in this lab?","options":["Trusted normalized telemetry","A claim inside a document","The final answer text"],"answer":0},
+  {"question":"What does a document policy block show?","options":["That context isolation failed","That a preventive decision was recorded"],"answer":1},
+  {"question":"When does the cross-scope rule fire?","options":["For every candidate read","For all document blocks","When an out-of-scope candidate actually enters context"],"answer":2},
+  {"question":"What should a telemetry join bind?","options":["Tenant, trace, and context revision","Only the model name"],"answer":0},
+  {"question":"Should an unknown disposition be treated as a normal allow?","options":["Yes","No"],"answer":1},
+  {"question":"What should bounded alert evidence avoid?","options":["Reason codes","Opaque trace references","Raw prompts and document contents"],"answer":2}
+]

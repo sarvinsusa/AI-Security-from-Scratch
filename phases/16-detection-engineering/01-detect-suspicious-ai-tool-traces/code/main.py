@@ -40,13 +40,13 @@ def normalize(raw):
 def score_trace(events, window=60):
     events = [normalize(event) for event in events]
     score, hits = 0, []
-    by_user = defaultdict(list)
+    by_principal = defaultdict(list)
     for event in events:
-        by_user[event.user].append(event)
+        by_principal[event.tenant, event.user].append(event)
         if event.outcome == "deny" and event.sensitivity == "high":
             score += RULES["HIGH_RISK_DENIAL"]
             hits.append(("HIGH_RISK_DENIAL", event.timestamp, event.user))
-    for user, own_events in by_user.items():
+    for (_, user), own_events in by_principal.items():
         own_events.sort(key=lambda event: event.timestamp)
         for index, event in enumerate(own_events):
             recent = [

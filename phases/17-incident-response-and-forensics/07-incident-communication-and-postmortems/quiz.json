@@ -1,0 +1,8 @@
+[
+  {"question":"How should unconfirmed impact appear in an update?","options":["As an explicit unknown","As no impact","As confirmed compromise"],"answer":0},
+  {"question":"Can a verified citation support any statement?","options":["Yes","No, the exact claim and scope matter"],"answer":1},
+  {"question":"When is a pending action overdue in this lab?","options":["Only if the owner is blank","Only after the incident closes","At its due tick or later"],"answer":2},
+  {"question":"What should confirm action completion?","options":["Accepted verification tied to that action","A general ticket comment"],"answer":0},
+  {"question":"Does readiness for closure review close the incident?","options":["Yes","No, closure is a separate decision"],"answer":1},
+  {"question":"What makes a postmortem action accountable?","options":["A generic recommendation","A note naming whoever made a mistake","A scoped action, owner, deadline, and verification"],"answer":2}
+]

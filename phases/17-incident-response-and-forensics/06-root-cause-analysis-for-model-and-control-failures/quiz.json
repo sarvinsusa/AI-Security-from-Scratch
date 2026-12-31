@@ -1,0 +1,8 @@
+[
+  {"question":"How many cells are in the two-factor comparison?","options":["Four","Two","Six"],"answer":0},
+  {"question":"If the healthy reference also fails, what should you conclude?","options":["Prove the candidate is the sole cause","Investigate the reference before attribution"],"answer":1},
+  {"question":"What if only candidate plus degraded control reproduces?","options":["The baseline alone is sufficient","Both isolated changes reproduce","The fixture supports a joint condition"],"answer":2},
+  {"question":"What should be held fixed while comparing changes?","options":["Fixture, measurement, and unrelated factors","All observed outcomes"],"answer":0},
+  {"question":"Does the matrix prove that a live incident had no hidden causes?","options":["Yes","No"],"answer":1},
+  {"question":"What improves a comparison for nondeterministic behavior?","options":["Discarding unfavorable runs","Using only a single output","Repeated outcomes with recorded uncertainty"],"answer":2}
+]

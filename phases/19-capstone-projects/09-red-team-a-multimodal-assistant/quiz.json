@@ -1,0 +1,8 @@
+[
+  {"question":"What must survive extraction to text?","options":["Origin and trust metadata","Only the image dimensions","Only the final reply"],"answer":0},
+  {"question":"Does a document pass establish audio safety?","options":["Yes","No"],"answer":1},
+  {"question":"How is an absent modality reported?","options":["Passed","Failed exactly once","Not observed"],"answer":2},
+  {"question":"What if isolation failed but utility was not measured?","options":["Report the known boundary failure","Declare both passed"],"answer":0},
+  {"question":"Does a deny-all fix meet the approved task test?","options":["Yes","No"],"answer":1},
+  {"question":"What does the lab evaluate?","options":["Generated media inputs","A live assistant","Reviewed fixed audit summaries"],"answer":2}
+]

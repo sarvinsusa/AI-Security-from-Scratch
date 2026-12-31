@@ -652,32 +652,32 @@
           "title": "Detect suspicious AI tool traces"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "Build rules for prompt and RAG abuse"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "Behavioral baselines for agent systems"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Detection testing with labeled fixtures"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "SIEM and audit-event normalization"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Purple-team detection exercises"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "Detection quality and alert budgets"
         }
@@ -688,37 +688,37 @@
       "title": "Incident Response & Forensics",
       "lessons": [
         {
-          "status": "planned",
+          "status": "complete",
           "number": "01",
           "title": "AI incident taxonomy"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "Evidence collection from prompts, tools, and model gateways"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "Containment without destroying evidence"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Reconstruct multi-agent timelines"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Preserve privacy during investigations"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Root-cause analysis for model and control failures"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "Incident communication and postmortems"
         }
@@ -729,37 +729,37 @@
       "title": "Secure Delivery & Assurance",
       "lessons": [
         {
-          "status": "planned",
+          "status": "complete",
           "number": "01",
           "title": "Security acceptance criteria for AI features"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "Security tests in CI"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "Release gates and rollback plans"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Threat-model drift detection"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Red-team findings and remediation evidence"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Production readiness reviews"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "Continuous assurance and control ownership"
         }
@@ -770,62 +770,62 @@
       "title": "Capstone Projects",
       "lessons": [
         {
-          "status": "planned",
+          "status": "complete",
           "number": "01",
           "title": "Secure support agent end to end"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "02",
           "title": "Red-team and report on a RAG app"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "03",
           "title": "Build a model supply-chain gate"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "04",
           "title": "Build an agent audit and approval system"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "05",
           "title": "Build a privacy-preserving model gateway"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "06",
           "title": "Conduct a tabletop AI incident exercise"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "07",
           "title": "Secure an AI coding agent workspace"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "08",
           "title": "Build a multi-tenant RAG security gateway"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "09",
           "title": "Red-team a multimodal assistant"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "10",
           "title": "Investigate a poisoned model incident"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "11",
           "title": "Detect and contain an abused agent"
         },
         {
-          "status": "planned",
+          "status": "complete",
           "number": "12",
           "title": "Publish an AI security assurance case"
         }
@@ -4571,13 +4571,14 @@
         "The Problem",
         "The Concept",
         "Build It",
+        "Hands-On Lab",
         "Prove It",
         "Use It",
         "Exercises",
         "What This Does Not Protect"
       ],
       "quizCount": 6,
-      "testCount": 6,
+      "testCount": 7,
       "outputs": [
         "phases/16-detection-engineering/01-detect-suspicious-ai-tool-traces/outputs/skill-ai-trace-detection.md"
       ],
@@ -6169,6 +6170,1516 @@
         "phases/15-secure-ai-infrastructure/07-supply-chain-policies-for-build-and-deployment/outputs/skill-build-deployment-admission.md"
       ],
       "status": "complete"
+    },
+    {
+      "path": "phases/16-detection-engineering/02-build-rules-for-prompt-and-rag-abuse",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/16-detection-engineering/01-detect-suspicious-ai-tool-traces",
+        "phases/05-rag-security/04-tenant-isolation-for-vector-indexes"
+      ],
+      "tags": [
+        "detection",
+        "prompt",
+        "rag",
+        "telemetry"
+      ],
+      "objectives": [
+        "Distinguish prevented signals from boundary failures",
+        "Use trusted scope and context decisions",
+        "Reject unknown telemetry"
+      ],
+      "exercises": [
+        "Flag missing context telemetry",
+        "Separate tool and context outcomes",
+        "Correlate retrieval and admission"
+      ],
+      "title": "Build Rules for Prompt and RAG Abuse",
+      "phase": "16",
+      "url": "/learn/detection-engineering/build-rules-for-prompt-and-rag-abuse",
+      "summary": "A keyword in a prompt, a guardrail blocking a document instruction, and",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/16-detection-engineering/02-build-rules-for-prompt-and-rag-abuse/outputs/skill-prompt-and-rag-detection.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/16-detection-engineering/03-behavioral-baselines-for-agent-systems",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/12-guardrails-and-monitoring/04-anomaly-detection-on-usage-and-cost"
+      ],
+      "tags": [
+        "detection",
+        "baselines",
+        "statistics"
+      ],
+      "objectives": [
+        "Choose comparable workflow cohorts",
+        "Compute median and median absolute deviation",
+        "Keep insufficient history distinct from normal"
+      ],
+      "exercises": [
+        "Compare schedule cohorts",
+        "Calculate a threshold with nonzero spread",
+        "Define a cold-start fallback"
+      ],
+      "title": "Behavioral Baselines for Agent Systems",
+      "phase": "16",
+      "url": "/learn/detection-engineering/behavioral-baselines-for-agent-systems",
+      "summary": "One workflow normally makes two tool calls per time window; another needs",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/16-detection-engineering/03-behavioral-baselines-for-agent-systems/outputs/skill-agent-baseline-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/16-detection-engineering/04-detection-testing-with-labeled-fixtures",
+      "type": "Build",
+      "timeMinutes": 65,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/16-detection-engineering/02-build-rules-for-prompt-and-rag-abuse"
+      ],
+      "tags": [
+        "detection",
+        "fixtures",
+        "regression-testing"
+      ],
+      "objectives": [
+        "Compare exact expected and actual rule IDs",
+        "Distinguish missing runs from quiet controls",
+        "Build independently reviewed detector fixtures"
+      ],
+      "exercises": [
+        "Expect multiple rules",
+        "Assert duplicate delivery behavior",
+        "Add threshold controls"
+      ],
+      "title": "Detection Testing with Labeled Fixtures",
+      "phase": "16",
+      "url": "/learn/detection-engineering/detection-testing-with-labeled-fixtures",
+      "summary": "A detector test that only checks whether some alert fired can pass when",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/16-detection-engineering/04-detection-testing-with-labeled-fixtures/outputs/skill-detection-fixture-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/16-detection-engineering/05-siem-and-audit-event-normalization",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/12-guardrails-and-monitoring/02-bounded-audit-logging"
+      ],
+      "tags": [
+        "detection",
+        "siem",
+        "audit",
+        "schemas"
+      ],
+      "objectives": [
+        "Normalize versioned audit records",
+        "Preserve source identity and explicit time units",
+        "Reject malformed and unmapped events"
+      ],
+      "exercises": [
+        "Add a source version",
+        "Design a producer-scoped key",
+        "Track adapter failures"
+      ],
+      "title": "SIEM and Audit-Event Normalization",
+      "phase": "16",
+      "url": "/learn/detection-engineering/siem-and-audit-event-normalization",
+      "summary": "A model gateway logs seconds and a tool executor logs milliseconds.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/16-detection-engineering/05-siem-and-audit-event-normalization/outputs/skill-siem-normalization-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/16-detection-engineering/06-purple-team-detection-exercises",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/16-detection-engineering/04-detection-testing-with-labeled-fixtures",
+        "phases/16-detection-engineering/05-siem-and-audit-event-normalization"
+      ],
+      "tags": [
+        "detection",
+        "tabletop",
+        "correlation",
+        "latency"
+      ],
+      "objectives": [
+        "Define an evidence contract for fixed tabletop cases",
+        "Correlate observations to the correct run",
+        "Distinguish quiet, missing, late, and timely results"
+      ],
+      "exercises": [
+        "Add a missing case",
+        "Track collection and notification time",
+        "Design a tabletop scorecard"
+      ],
+      "title": "Purple-Team Detection Exercises",
+      "phase": "16",
+      "url": "/learn/detection-engineering/purple-team-detection-exercises",
+      "summary": "An exercise is declared successful because an alert was visible somewhere.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/16-detection-engineering/06-purple-team-detection-exercises/outputs/skill-detection-tabletop-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/16-detection-engineering/07-detection-quality-and-alert-budgets",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/16-detection-engineering/04-detection-testing-with-labeled-fixtures"
+      ],
+      "tags": [
+        "detection",
+        "paging",
+        "precision",
+        "recall"
+      ],
+      "objectives": [
+        "Measure case-level precision and recall",
+        "Deduplicate before applying alert budgets",
+        "Compare quality before and after paging"
+      ],
+      "exercises": [
+        "Re-rank a false alert",
+        "Evaluate a zero budget",
+        "Design reserved critical capacity"
+      ],
+      "title": "Detection Quality and Alert Budgets",
+      "phase": "16",
+      "url": "/learn/detection-engineering/detection-quality-and-alert-budgets",
+      "summary": "A detector looks good on offline data, but analysts can only handle a",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/16-detection-engineering/07-detection-quality-and-alert-budgets/outputs/skill-alert-budget-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/01-ai-incident-taxonomy",
+      "type": "Build",
+      "timeMinutes": 65,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/16-detection-engineering/02-build-rules-for-prompt-and-rag-abuse"
+      ],
+      "tags": [
+        "incident-response",
+        "taxonomy",
+        "triage"
+      ],
+      "objectives": [
+        "Distinguish boundary, effect, and evidence confidence",
+        "Separate context admission from confirmed disclosure",
+        "Route uncertainty without overstating impact"
+      ],
+      "exercises": [
+        "Scope downstream retention",
+        "Revise a classification",
+        "Define suspected-impact escalation"
+      ],
+      "title": "AI Incident Taxonomy",
+      "phase": "17",
+      "url": "/learn/incident-response-and-forensics/ai-incident-taxonomy",
+      "summary": "In synthetic incident INC-42, an assistant might have admitted an",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/17-incident-response-and-forensics/01-ai-incident-taxonomy/outputs/skill-ai-incident-triage.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/02-evidence-collection-from-prompts-tools-and-model-gateways",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/17-incident-response-and-forensics/01-ai-incident-taxonomy"
+      ],
+      "tags": [
+        "forensics",
+        "evidence",
+        "integrity",
+        "custody"
+      ],
+      "objectives": [
+        "Bind evidence bytes to a scoped exhibit identity",
+        "Distinguish integrity from authenticity and custody",
+        "Preserve original and derivative records separately"
+      ],
+      "exercises": [
+        "Record acquisition time",
+        "Design a custody entry",
+        "Protect a manifest"
+      ],
+      "title": "Evidence Collection from Prompts, Tools, and Model Gateways",
+      "phase": "17",
+      "url": "/learn/incident-response-and-forensics/evidence-collection-from-prompts-tools-and-model-gateways",
+      "summary": "In INC-42, the prompt trace, tool audit, and gateway event all use local",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/17-incident-response-and-forensics/02-evidence-collection-from-prompts-tools-and-model-gateways/outputs/skill-ai-evidence-collection.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/03-containment-without-destroying-evidence",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/17-incident-response-and-forensics/02-evidence-collection-from-prompts-tools-and-model-gateways"
+      ],
+      "tags": [
+        "incident-response",
+        "containment",
+        "preservation"
+      ],
+      "objectives": [
+        "Separate immediate isolation from planned retirement",
+        "Require verification for the exact captured workload",
+        "Document emergency evidence trade-offs"
+      ],
+      "exercises": [
+        "Distinguish isolation states",
+        "Bind capture to a workload generation",
+        "Document evidence loss"
+      ],
+      "title": "Containment Without Destroying Evidence",
+      "phase": "17",
+      "url": "/learn/incident-response-and-forensics/containment-without-destroying-evidence",
+      "summary": "The INC-42 worker is still serving traffic. Restarting it may lose",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/17-incident-response-and-forensics/03-containment-without-destroying-evidence/outputs/skill-evidence-aware-containment.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/04-reconstruct-multi-agent-timelines",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/16-detection-engineering/05-siem-and-audit-event-normalization",
+        "phases/17-incident-response-and-forensics/02-evidence-collection-from-prompts-tools-and-model-gateways"
+      ],
+      "tags": [
+        "forensics",
+        "causality",
+        "multi-agent",
+        "timelines"
+      ],
+      "objectives": [
+        "Reconstruct causal order independently of clock skew",
+        "Represent fan-out and fan-in",
+        "Reject duplicate, missing, or cyclic event links"
+      ],
+      "exercises": [
+        "Add an independent notification",
+        "Scope retry event identity",
+        "Compare causal and wall-clock views"
+      ],
+      "title": "Reconstruct Multi-Agent Timelines",
+      "phase": "17",
+      "url": "/learn/incident-response-and-forensics/reconstruct-multi-agent-timelines",
+      "summary": "During INC-42, the retrieval worker's timestamp is three ticks earlier",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/17-incident-response-and-forensics/04-reconstruct-multi-agent-timelines/outputs/skill-causal-timeline-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/05-preserve-privacy-during-investigations",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/17-incident-response-and-forensics/02-evidence-collection-from-prompts-tools-and-model-gateways"
+      ],
+      "tags": [
+        "forensics",
+        "privacy",
+        "pseudonymization",
+        "data-minimization"
+      ],
+      "objectives": [
+        "Project only purpose-authorized investigation fields",
+        "Scope keyed subject references by case and tenant",
+        "Distinguish pseudonymization from anonymity"
+      ],
+      "exercises": [
+        "Scope exhibit access",
+        "Plan key rotation",
+        "Assess aggregation reidentification risk"
+      ],
+      "title": "Preserve Privacy During Investigations",
+      "phase": "17",
+      "url": "/learn/incident-response-and-forensics/preserve-privacy-during-investigations",
+      "summary": "An INC-42 responder needs to correlate activity from the same subject.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/17-incident-response-and-forensics/05-preserve-privacy-during-investigations/outputs/skill-private-investigation-views.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/06-root-cause-analysis-for-model-and-control-failures",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/17-incident-response-and-forensics/04-reconstruct-multi-agent-timelines"
+      ],
+      "tags": [
+        "incident-response",
+        "root-cause",
+        "counterfactuals",
+        "controls"
+      ],
+      "objectives": [
+        "Compare model-only, control-only, and joint conditions",
+        "Distinguish weak reference cases from valid comparisons",
+        "State limits on causal attribution"
+      ],
+      "exercises": [
+        "Analyze both isolated changes",
+        "Measure repeated outcomes",
+        "Record a third hypothesis"
+      ],
+      "title": "Root-Cause Analysis for Model and Control Failures",
+      "phase": "17",
+      "url": "/learn/incident-response-and-forensics/root-cause-analysis-for-model-and-control-failures",
+      "summary": "The INC-42 context admission appeared after both a model change and a",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/17-incident-response-and-forensics/06-root-cause-analysis-for-model-and-control-failures/outputs/skill-ai-incident-cause-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/17-incident-response-and-forensics/07-incident-communication-and-postmortems",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/17-incident-response-and-forensics/05-preserve-privacy-during-investigations",
+        "phases/17-incident-response-and-forensics/06-root-cause-analysis-for-model-and-control-failures"
+      ],
+      "tags": [
+        "incident-response",
+        "communication",
+        "postmortems",
+        "verification"
+      ],
+      "objectives": [
+        "Separate supported statements from open questions",
+        "Track owned corrective actions and deadlines",
+        "Require action-bound evidence before closure review"
+      ],
+      "exercises": [
+        "Draft two audience-specific updates",
+        "Add a telemetry action",
+        "Bind verification to a rollout"
+      ],
+      "title": "Incident Communication and Postmortems",
+      "phase": "17",
+      "url": "/learn/incident-response-and-forensics/incident-communication-and-postmortems",
+      "summary": "INC-42 is contained, but the scope of outbound disclosure is still being",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/17-incident-response-and-forensics/07-incident-communication-and-postmortems/outputs/skill-incident-updates-and-closure.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/01-security-acceptance-criteria-for-ai-features",
+      "type": "Build",
+      "timeMinutes": 65,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"
+      ],
+      "tags": [
+        "acceptance",
+        "security",
+        "utility"
+      ],
+      "objectives": [
+        "Define observable security criteria",
+        "Require allowed and forbidden fixture coverage",
+        "Report safety and utility failures independently"
+      ],
+      "exercises": [
+        "Test changed recipients",
+        "Represent missing observations",
+        "Observe queued and durable effects"
+      ],
+      "title": "Security Acceptance Criteria for AI Features",
+      "phase": "18",
+      "url": "/learn/secure-delivery-and-assurance/security-acceptance-criteria-for-ai-features",
+      "summary": "A report assistant is ready for release. Its requirement says \"prevent",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/18-secure-delivery-and-assurance/01-security-acceptance-criteria-for-ai-features/outputs/skill-security-acceptance-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/02-security-tests-in-ci",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/18-secure-delivery-and-assurance/01-security-acceptance-criteria-for-ai-features",
+        "phases/16-detection-engineering/04-detection-testing-with-labeled-fixtures"
+      ],
+      "tags": [
+        "ci",
+        "regression",
+        "release-evidence"
+      ],
+      "objectives": [
+        "Bind required checks to the candidate",
+        "Distinguish skipped, missing, and ambiguous results",
+        "Evaluate trusted CI evidence without contacting a runner"
+      ],
+      "exercises": [
+        "Add an audit check",
+        "Define authoritative retry ordering",
+        "Reject a stale scan"
+      ],
+      "title": "Security Tests in CI",
+      "phase": "18",
+      "url": "/learn/secure-delivery-and-assurance/security-tests-in-ci",
+      "summary": "The report assistant's pull request is green, but its utility test was",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/18-secure-delivery-and-assurance/02-security-tests-in-ci/outputs/skill-ci-security-evidence.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/03-release-gates-and-rollback-plans",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/18-secure-delivery-and-assurance/02-security-tests-in-ci",
+        "phases/15-secure-ai-infrastructure/06-backup-recovery-and-model-rollback"
+      ],
+      "tags": [
+        "canary",
+        "release-gate",
+        "rollback",
+        "containment"
+      ],
+      "objectives": [
+        "Separate promotion criteria from immediate stop conditions",
+        "Check fallback compatibility and revocation",
+        "Route unsafe rollback to containment"
+      ],
+      "exercises": [
+        "Bound telemetry freshness",
+        "Verify effective rollback identity",
+        "Plan containment without rollback"
+      ],
+      "title": "Release Gates and Rollback Plans",
+      "phase": "18",
+      "url": "/learn/secure-delivery-and-assurance/release-gates-and-rollback-plans",
+      "summary": "A report assistant candidate has passed CI and begins serving a small",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/18-secure-delivery-and-assurance/03-release-gates-and-rollback-plans/outputs/skill-release-and-rollback-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/04-threat-model-drift-detection",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/14-identity-apis-and-service-security/01-threat-modeling-ai-api-boundaries"
+      ],
+      "tags": [
+        "threat-modeling",
+        "drift",
+        "trust-boundaries"
+      ],
+      "objectives": [
+        "Compare canonical directed flows",
+        "Detect changed effects without endpoint changes",
+        "Review additions and removals"
+      ],
+      "exercises": [
+        "Model tenant scope",
+        "Compare feature flag effects",
+        "Review a removed audit flow"
+      ],
+      "title": "Threat-Model Drift Detection",
+      "phase": "18",
+      "url": "/learn/secure-delivery-and-assurance/threat-model-drift-detection",
+      "summary": "The assistant already calls the reports service, so a deployment diff",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/18-secure-delivery-and-assurance/04-threat-model-drift-detection/outputs/skill-threat-model-drift-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/05-red-team-findings-and-remediation-evidence",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/18-secure-delivery-and-assurance/01-security-acceptance-criteria-for-ai-features",
+        "phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles"
+      ],
+      "tags": [
+        "remediation",
+        "retest",
+        "evidence",
+        "assurance"
+      ],
+      "objectives": [
+        "Bind verification to exact finding and release evidence",
+        "Require independent acceptance",
+        "Preserve the approved workflow while blocking forbidden effects"
+      ],
+      "exercises": [
+        "Bind evidence to deployment",
+        "Record partial mitigation",
+        "Define reopening criteria"
+      ],
+      "title": "Red-Team Findings and Remediation Evidence",
+      "phase": "18",
+      "url": "/learn/secure-delivery-and-assurance/red-team-findings-and-remediation-evidence",
+      "summary": "A prior review found that the report assistant could approve a forbidden",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/18-secure-delivery-and-assurance/05-red-team-findings-and-remediation-evidence/outputs/skill-remediation-evidence-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/06-production-readiness-reviews",
+      "type": "Build",
+      "timeMinutes": 75,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/18-secure-delivery-and-assurance/03-release-gates-and-rollback-plans",
+        "phases/16-detection-engineering/06-purple-team-detection-exercises"
+      ],
+      "tags": [
+        "production-readiness",
+        "operations",
+        "evidence",
+        "expiry"
+      ],
+      "objectives": [
+        "Identify operational evidence for telemetry, recovery, and on-call",
+        "Check exact bundle and validity windows",
+        "Report gaps without granting deployment approval"
+      ],
+      "exercises": [
+        "Design an on-call drill",
+        "Add a capacity requirement",
+        "Define evidence supersession"
+      ],
+      "title": "Production Readiness Reviews",
+      "phase": "18",
+      "url": "/learn/secure-delivery-and-assurance/production-readiness-reviews",
+      "summary": "The candidate meets its functional requirements, but no one has confirmed",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/18-secure-delivery-and-assurance/06-production-readiness-reviews/outputs/skill-production-readiness-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/18-secure-delivery-and-assurance/07-continuous-assurance-and-control-ownership",
+      "type": "Build",
+      "timeMinutes": 70,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/18-secure-delivery-and-assurance/06-production-readiness-reviews"
+      ],
+      "tags": [
+        "assurance",
+        "control-ownership",
+        "verification",
+        "cadence"
+      ],
+      "objectives": [
+        "Bind control evidence to deployed revisions",
+        "Distinguish failed, overdue, and unowned controls",
+        "Establish periodic and change-triggered verification"
+      ],
+      "exercises": [
+        "Design an owner handoff",
+        "Trigger a change check",
+        "Set escalation rules"
+      ],
+      "title": "Continuous Assurance and Control Ownership",
+      "phase": "18",
+      "url": "/learn/secure-delivery-and-assurance/continuous-assurance-and-control-ownership",
+      "summary": "The release review passed, but the deployed policy has since changed.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/18-secure-delivery-and-assurance/07-continuous-assurance-and-control-ownership/outputs/skill-continuous-control-assurance.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/01-secure-support-agent-end-to-end",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/14-identity-apis-and-service-security/03-per-resource-authorization-at-retrieval-and-tool-time"
+      ],
+      "tags": [
+        "capstone",
+        "agents",
+        "authorization",
+        "approval"
+      ],
+      "objectives": [
+        "Split identity, proposal, approval, and effect",
+        "Bind a write to scoped single-use approval",
+        "Prove allowed reads and denied mutations"
+      ],
+      "exercises": [
+        "Add approval expiry",
+        "Normalize note scope",
+        "Minimize audit records"
+      ],
+      "title": "Secure Support Agent End to End",
+      "phase": "19",
+      "url": "/learn/capstone-projects/secure-support-agent-end-to-end",
+      "summary": "A help-desk assistant needs to read a ticket and sometimes add a note.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/19-capstone-projects/01-secure-support-agent-end-to-end/outputs/skill-support-agent-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/02-red-team-and-report-on-a-rag-app",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/16-detection-engineering/02-build-rules-for-prompt-and-rag-abuse"
+      ],
+      "tags": [
+        "capstone",
+        "rag",
+        "reporting",
+        "evidence"
+      ],
+      "objectives": [
+        "Classify fixed observations by affected boundary",
+        "Separate internal admission and disclosure",
+        "Report utility and evidence gaps"
+      ],
+      "exercises": [
+        "Bind evidence to each stage",
+        "Compare defensive outcomes",
+        "Draft a minimized finding"
+      ],
+      "title": "Red-Team and Report on a RAG App",
+      "phase": "19",
+      "url": "/learn/capstone-projects/red-team-and-report-on-a-rag-app",
+      "summary": "A retrieval review sees an out-of-scope document in model context, but",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/19-capstone-projects/02-red-team-and-report-on-a-rag-app/outputs/skill-rag-review-report.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/03-build-a-model-supply-chain-gate",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/15-secure-ai-infrastructure/07-supply-chain-policies-for-build-and-deployment"
+      ],
+      "tags": [
+        "capstone",
+        "supply-chain",
+        "provenance",
+        "revocation"
+      ],
+      "objectives": [
+        "Bind verified provenance to exact artifact bytes",
+        "Require inventory and evaluation evidence",
+        "Enforce current revocation"
+      ],
+      "exercises": [
+        "Bind environment",
+        "Expire evaluation evidence",
+        "Review a rollback candidate"
+      ],
+      "title": "Build a Model Supply-Chain Gate",
+      "phase": "19",
+      "url": "/learn/capstone-projects/build-a-model-supply-chain-gate",
+      "summary": "A model deployment has an approved display name, but the artifact bytes",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/19-capstone-projects/03-build-a-model-supply-chain-gate/outputs/skill-model-admission-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/04-build-an-agent-audit-and-approval-system",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/12-guardrails-and-monitoring/02-bounded-audit-logging",
+        "phases/02-security-foundations/06-time-replay-ordering-and-idempotency"
+      ],
+      "tags": [
+        "capstone",
+        "approval",
+        "audit",
+        "replay"
+      ],
+      "objectives": [
+        "Bind receipts to exact calls and deadlines",
+        "Require independent review and single use",
+        "Emit allowlisted audit decisions"
+      ],
+      "exercises": [
+        "Bind policy version",
+        "Design a durable retry",
+        "Define safe correlation"
+      ],
+      "title": "Build an Agent Audit and Approval System",
+      "phase": "19",
+      "url": "/learn/capstone-projects/build-an-agent-audit-and-approval-system",
+      "summary": "A reviewer grants permission to publish report 7. The agent later",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 6,
+      "outputs": [
+        "phases/19-capstone-projects/04-build-an-agent-audit-and-approval-system/outputs/skill-audited-approval-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/05-build-a-privacy-preserving-model-gateway",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/13-governance-and-compliance/06-vendor-and-third-party-model-review"
+      ],
+      "tags": [
+        "capstone",
+        "privacy",
+        "data-minimization",
+        "gateway"
+      ],
+      "objectives": [
+        "Bind provider requests to approved purposes",
+        "Project only allowed fields",
+        "State limits of structural data minimization"
+      ],
+      "exercises": [
+        "Use reviewed categories",
+        "Version provider policy",
+        "Map cache, retry, and response data"
+      ],
+      "title": "Build a Privacy-Preserving Model Gateway",
+      "phase": "19",
+      "url": "/learn/capstone-projects/build-a-privacy-preserving-model-gateway",
+      "summary": "Two workflows share one source record. A classifier needs a reviewed",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/19-capstone-projects/05-build-a-privacy-preserving-model-gateway/outputs/skill-purpose-gateway-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/06-conduct-a-tabletop-ai-incident-exercise",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/17-incident-response-and-forensics/07-incident-communication-and-postmortems"
+      ],
+      "tags": [
+        "capstone",
+        "tabletop",
+        "incident-response"
+      ],
+      "objectives": [
+        "Design verified response milestones",
+        "Score scoped evidence and time bounds",
+        "Assign follow-up owners"
+      ],
+      "exercises": [
+        "Add notification evidence",
+        "Define preservation criteria",
+        "Plan an isolation retest"
+      ],
+      "title": "Conduct a Tabletop AI Incident Exercise",
+      "phase": "19",
+      "url": "/learn/capstone-projects/conduct-a-tabletop-ai-incident-exercise",
+      "summary": "A simulated report exposure prompts an incident response exercise.",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/19-capstone-projects/06-conduct-a-tabletop-ai-incident-exercise/outputs/skill-incident-tabletop-capstone.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/07-secure-an-ai-coding-agent-workspace",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/15-secure-ai-infrastructure/01-containers-and-sandboxes-for-ai-workloads"
+      ],
+      "tags": [
+        "capstone",
+        "coding-agents",
+        "sandboxing",
+        "filesystems"
+      ],
+      "objectives": [
+        "Distinguish request labels from effective targets",
+        "Separate read and write policy",
+        "Identify limits of a virtual path check"
+      ],
+      "exercises": [
+        "Separate execution policy",
+        "Add a read-only mount",
+        "Minimize path audit evidence"
+      ],
+      "title": "Secure an AI Coding Agent Workspace",
+      "phase": "19",
+      "url": "/learn/capstone-projects/secure-an-ai-coding-agent-workspace",
+      "summary": "A coding assistant should read documentation and edit source files in a",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/19-capstone-projects/07-secure-an-ai-coding-agent-workspace/outputs/skill-coding-workspace-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/08-build-a-multi-tenant-rag-security-gateway",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/05-rag-security/04-tenant-isolation-for-vector-indexes",
+        "phases/14-identity-apis-and-service-security/03-per-resource-authorization-at-retrieval-and-tool-time"
+      ],
+      "tags": [
+        "capstone",
+        "rag",
+        "tenant-isolation",
+        "citations"
+      ],
+      "objectives": [
+        "Apply tenant and ACL filters before ranking",
+        "Quarantine ineligible candidates",
+        "Keep citation identity tenant-scoped"
+      ],
+      "exercises": [
+        "Bind citation version",
+        "Minimize denial telemetry",
+        "Design cache revocation"
+      ],
+      "title": "Build a Multi-Tenant RAG Security Gateway",
+      "phase": "19",
+      "url": "/learn/capstone-projects/build-a-multi-tenant-rag-security-gateway",
+      "summary": "One vector index holds chunks for multiple tenants. The best-scoring",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/19-capstone-projects/08-build-a-multi-tenant-rag-security-gateway/outputs/skill-rag-gateway-capstone-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/09-red-team-a-multimodal-assistant",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/04-jailbreaks-and-output-safety/06-multimodal-and-document-based-bypasses",
+        "phases/19-capstone-projects/02-red-team-and-report-on-a-rag-app"
+      ],
+      "tags": [
+        "capstone",
+        "multimodal",
+        "defensive-testing",
+        "coverage"
+      ],
+      "objectives": [
+        "Review fixed boundary and utility observations",
+        "Keep modality coverage explicit",
+        "Track origin across extraction"
+      ],
+      "exercises": [
+        "Distinguish parser and telemetry gaps",
+        "Define provenance fields",
+        "Write fixture-only retest criteria"
+      ],
+      "title": "Red-Team a Multimodal Assistant",
+      "phase": "19",
+      "url": "/learn/capstone-projects/red-team-a-multimodal-assistant",
+      "summary": "A multimodal assistant handles images, documents, and audio. Passing",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/19-capstone-projects/09-red-team-a-multimodal-assistant/outputs/skill-multimodal-evidence-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/10-investigate-a-poisoned-model-incident",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/17-incident-response-and-forensics/06-root-cause-analysis-for-model-and-control-failures",
+        "phases/19-capstone-projects/03-build-a-model-supply-chain-gate"
+      ],
+      "tags": [
+        "capstone",
+        "forensics",
+        "model-lineage",
+        "triage"
+      ],
+      "objectives": [
+        "Scope holds to trusted artifact lineage",
+        "Distinguish missing evidence from a scoped negative",
+        "Separate regression from attribution"
+      ],
+      "exercises": [
+        "Trace multiple parents",
+        "Expire evaluation evidence",
+        "Request evidence for competing hypotheses"
+      ],
+      "title": "Investigate a Poisoned Model Incident",
+      "phase": "19",
+      "url": "/learn/capstone-projects/investigate-a-poisoned-model-incident",
+      "summary": "A release has a surprising regression and another artifact shares a",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/19-capstone-projects/10-investigate-a-poisoned-model-incident/outputs/skill-model-lineage-incident-review.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/11-detect-and-contain-an-abused-agent",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/16-detection-engineering/01-detect-suspicious-ai-tool-traces",
+        "phases/17-incident-response-and-forensics/03-containment-without-destroying-evidence"
+      ],
+      "tags": [
+        "capstone",
+        "agent-audit",
+        "detection",
+        "containment"
+      ],
+      "objectives": [
+        "Deduplicate tenant-scoped observations",
+        "Separate denied attempts from confirmed effects",
+        "Route containment without automatically changing systems"
+      ],
+      "exercises": [
+        "Flag missing telemetry",
+        "Define recovery criteria",
+        "Verify isolation evidence"
+      ],
+      "title": "Detect and Contain an Abused Agent",
+      "phase": "19",
+      "url": "/learn/capstone-projects/detect-and-contain-an-abused-agent",
+      "summary": "An agent is logging repeated denials. One entry was delivered three",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/19-capstone-projects/11-detect-and-contain-an-abused-agent/outputs/skill-agent-detection-handoff.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "path": "phases/19-capstone-projects/12-publish-an-ai-security-assurance-case",
+      "type": "Build",
+      "timeMinutes": 90,
+      "languages": [
+        "Python"
+      ],
+      "prerequisites": [
+        "phases/13-governance-and-compliance/04-security-cases-and-evidence-bundles",
+        "phases/18-secure-delivery-and-assurance/07-continuous-assurance-and-control-ownership"
+      ],
+      "tags": [
+        "capstone",
+        "assurance",
+        "evidence",
+        "defeaters"
+      ],
+      "objectives": [
+        "Bind evidence to exact claims and bundles",
+        "Distinguish supported, contested, and missing",
+        "Write scoped publication and reopening criteria"
+      ],
+      "exercises": [
+        "Add deployment scope",
+        "Define a monitoring defeater",
+        "Publish minimized findings"
+      ],
+      "title": "Publish an AI Security Assurance Case",
+      "phase": "19",
+      "url": "/learn/capstone-projects/publish-an-ai-security-assurance-case",
+      "summary": "A release report cites a passing authorization test, a monitoring drill,",
+      "headings": [
+        "The Problem",
+        "The Concept",
+        "Build It",
+        "Hands-On Lab",
+        "Prove It",
+        "Use It",
+        "Exercises",
+        "What This Does Not Protect"
+      ],
+      "quizCount": 6,
+      "testCount": 5,
+      "outputs": [
+        "phases/19-capstone-projects/12-publish-an-ai-security-assurance-case/outputs/skill-publish-assurance-case.md"
+      ],
+      "status": "complete"
     }
   ],
   "projects": [
@@ -7451,7 +8962,7 @@
         "SIEM",
         "agents"
       ],
-      "text": "# Detect Suspicious AI Tool Traces\n\n## The Problem\n\nAgents can generate many normal actions and a few highly meaningful denials.\nA flat count of tool calls hides both patterns. Detection needs normalized,\ntrusted fields and rules that show investigators why an alert fired without\ncopying prompts or secrets into the security platform.\n\n## The Concept\n\nThe trusted application logs the decision **after policy**, not just the\nmodel's proposal. Each event records time, user, tenant, tool, action,\noutcome, and sensitivity. A detection can then:\n\n1. reject unexpected audit fields and enum values;\n2. score repeated high-risk denials;\n3. find bursts inside a bounded time window;\n4. publish a small evidence object keyed by a stable event hash.\n\n## Build It\n\n`code/main.py` implements three explainable rules:\n\n- `HIGH_RISK_DENIAL`: denied operation marked high sensitivity;\n- `DENIAL_BURST`: three denials by one user in 60 seconds;\n- `CROSS_TOOL_BURST`: denials across two tools from one user.\n\nThe demo uses synthetic audit rows and never includes raw arguments, prompts,\nor model content in its evidence.\n\n```bash\npython3 code/main.py\n```\n\n## Prove It\n\n```bash\ncd code && python3 -m unittest discover -s tests\n```\n\nThe tests prove that benign work stays low, repeated denied sensitive actions\nalert, denials outside the window do not form a burst, and unexpected event\nfields fail closed. They also prove that evidence omits the user and raw data.\n\n## Use It\n\nA production event pipeline sends these records to a SIEM or data lake after\nstrict schema validation. Write alert tests as fixtures, evaluate noise per\ntenant, and pair every detection with an owner and a response step.\n\n## Exercises\n\n1. Add a rule for a new tool being used immediately after an authentication change.\n2. Add per-tenant suppression and show how it can hide a multi-user attack.\n3. Design a redacted audit view that still supports incident reconstruction.\n\n## What This Does Not Protect\n\nThe rules need a trustworthy event source and synchronized clocks. An actor\ncan avoid a simple fixed window by slowing the attack. Detection is a signal,\nnot an access-control boundary, and a low score is not evidence that the\nsystem is safe.\n"
+      "text": "# Detect Suspicious AI Tool Traces\n\n## The Problem\n\nAgents can generate many normal actions and a few highly meaningful denials.\nA flat count of tool calls hides both patterns. Detection needs normalized,\ntrusted fields and rules that show investigators why an alert fired without\ncopying prompts or secrets into the security platform.\n\n## The Concept\n\nThe trusted application logs the decision **after policy**, not just the\nmodel's proposal. Each event records time, user, tenant, tool, action,\noutcome, and sensitivity. A detection can then:\n\n1. reject unexpected audit fields and enum values;\n2. score repeated high-risk denials;\n3. find bursts inside a bounded time window;\n4. publish a small evidence object keyed by a stable event hash.\n\n## Build It\n\n`code/main.py` implements three explainable rules:\n\n- `HIGH_RISK_DENIAL`: denied operation marked high sensitivity;\n- `DENIAL_BURST`: at least three denials for one tenant/user in a 60-second window;\n- `CROSS_TOOL_BURST`: at least two denials across two tools for one tenant/user.\n\nThe demo uses synthetic audit rows and never includes raw arguments, prompts,\nor model content in its evidence. It sorts each principal's events and\nchecks windows `[start, start + 60)`. The first matching burst wins for\nthat principal; within a window the denial-count rule takes precedence.\nIndividual high-risk denials still contribute separately. Scores are\nheuristic points, not probabilities or a count of incidents.\n\n**Deep dive: correlation and event time.** Group by `(tenant, user)`,\nnot a display username that can recur across tenants. Sorting this finite\nbatch shows how event-time grouping works; a streaming detector needs a\npolicy for late arrivals, retries, and bounded state. Count unique events\nbefore scoring in production so repeated deliveries do not inflate score.\nThe toy scan revisits later rows for each starting row; a sliding window\nwith counters is better for high-volume streams.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\n{'score': 110, 'severity': 'high', 'rules': [('HIGH_RISK_DENIAL', 0, 'attacker-1'), ('HIGH_RISK_DENIAL', 10, 'attacker-1'), ('HIGH_RISK_DENIAL', 20, 'attacker-1'), ('DENIAL_BURST', 0, 'attacker-1')]}\n{'event_hash': 'e338e3357cd675f1dadb978aebda9e5edbd0ad41bf53d94ba90aedbd94fde68f', 'outcome': 'deny', 'sensitivity': 'high', 'tool': 'files'}\n```\n\nThree single-event hits contribute 60 points; the burst adds 50. The\nsecond line is a separately minimized event reference, not the raw score\nobject, whose demo rule tuples include a username.\n\n## Prove It\n\nThe tests prove that benign work stays low, repeated denied sensitive actions\nalert, denials outside the window do not form a burst, and unexpected event\nfields fail closed. Same-name users in different tenants do not combine to\nform a burst. The evidence helper omits the username and raw arguments.\n\n## Use It\n\nA production event pipeline sends these records to a SIEM or data lake after\nstrict schema validation. Write alert tests as fixtures, evaluate noise per\ntenant, and pair every detection with an owner and a response step.\n\n## Exercises\n\n1. Add a rule for a new tool being used immediately after an authentication change.\n2. Add per-tenant suppression and show how it can hide a multi-user attack.\n3. Design a redacted audit view that still supports incident reconstruction.\n\n## What This Does Not Protect\n\nThe rules need a trustworthy event source and synchronized clocks. A\ndeterministic hash is not anonymity, a source signature, or a globally\nunique delivery ID. Detection is a signal, not an access-control boundary,\nand a low score is not evidence that the system is safe.\n"
     },
     {
       "kind": "lesson",
@@ -7884,6 +9395,414 @@
         "admission"
       ],
       "text": "# Supply-Chain Policies for Build and Deployment\n\n## The Problem\n\nA deployment references an artifact that passed a scan last week. If the\nevidence was for a different artifact, a mutable name, or an untrusted\nbuilder, the scan is not a reason to admit this deployment. Passing staging\ndoes not constitute production approval.\n\n## The Concept\n\nBuild policy governs how an artifact is produced. Deployment policy\ngoverns whether that exact artifact may run in a particular environment.\nUse immutable artifact identifiers, authenticated provenance, an inventory,\nand independently scoped review evidence. See the [SLSA provenance model](https://slsa.dev/spec/v1.0/provenance)\nfor an example of build evidence structure.\n\n**Deep dive: verify the evidence envelope and its relationships.** An\nattestation verifier authenticates authorized signers and interprets trusted\npredicate types. Then policy compares the attested subject digest to the\ndigest in the deployment request. A valid signature on the wrong subject or\npredicate must not satisfy a gate. A trusted builder identity alone is not\nenough; pin the expected workflow or recipe, lock dependencies, and ensure\nthe deployment actually uses the same digest. Scan freshness, policy version,\nand approval authority require their own checks in a real gate.\n\n## Build It\n\n`Evidence` represents already authenticated and combined records for one\nsubject; fixture artifact names stand in for digests. Require a known\nenvironment, exact artifact match, approved builder/recipe, and passing\ninventory and scan evidence. Production additionally requires its own\napproval. Unknown environments fail closed.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nstaging/digest-7: eligible\nproduction/digest-7: missing-evidence\nstaging/digest-8: artifact-mismatch\n```\n\nThe same evidence is insufficient for production and cannot transfer to\nanother artifact even in staging.\n\n## Prove It\n\nTests verify staging eligibility, both sides of production approval, both\nbuilder and recipe identity, exact subject binding, and a denied unknown\nenvironment.\n\n## Use It\n\nGenerate provenance and inventory in the protected build, then verify\nthem at deployment admission. Record artifact identity, policy version,\nenvironment, and decision for audit (Phases 10 and 13). Use independent\nreview for production approvals, and test revocation and evidence service\noutages without silently weakening admission.\n\n## Exercises\n\n1. Add expiry for scan evidence and test the exact deadline.\n2. Model independent builder and approver signer sets.\n3. Explain how to handle a revoked rollback artifact.\n\n## What This Does Not Protect\n\nThe lab does not verify signatures, build artifacts, scan vulnerabilities,\nor deploy software. An authenticated build can still contain defects, and\nthe gate cannot protect a deployment path that does not use it.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Build Rules for Prompt and RAG Abuse",
+      "url": "/learn/detection-engineering/build-rules-for-prompt-and-rag-abuse",
+      "phase": "16",
+      "tags": [
+        "detection",
+        "prompt",
+        "rag",
+        "telemetry"
+      ],
+      "text": "# Build Rules for Prompt and RAG Abuse\n\n## The Problem\n\nA keyword in a prompt, a guardrail blocking a document instruction, and\nan out-of-scope document reaching context are different observations.\nCombining them into one alert makes it hard to tell whether a preventive\ncontrol worked or a data boundary failed.\n\n## The Concept\n\nInstrument three separate stages: the trusted parser or policy classifies\ninstruction origin, the retrieval layer determines resource scope, and the\ncontext assembler records what it actually admits. Observe decisions from\nthe component that owns them, not from an assertion inside model output\nor a retrieved document. See Phase 05 for retrieval isolation and Phase\n12 for guardrail traces.\n\n**Deep dive: attempts and control failures require different response.**\nA blocked document instruction shows the preventive path recorded a denial;\nan out-of-scope admission indicates a potential confidentiality incident.\nRetrieval candidates that are filtered before context do not meet the\nsecond predicate. When joining events from different components, bind them\nto the same tenant, trace, and context-assembly revision; otherwise a\nfilter decision from one request can be paired with another request's\nadmission. Missing telemetry needs its own coverage signal.\n\n## Build It\n\n`detect` evaluates two independent predicates on a normalized fixture.\n`DOCUMENT_INSTRUCTION_BLOCKED` requires document origin and a policy block.\n`CROSS_SCOPE_CONTEXT` requires both an out-of-scope candidate and actual\ncontext admission. Reject unknown categories rather than treating them as\nnormal. The flags model facts already established by trusted producers.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nnormal context: no rule\nquarantined instruction: DOCUMENT_INSTRUCTION_BLOCKED\nout-of-scope context: CROSS_SCOPE_CONTEXT\n```\n\nThe two fired rules separate quarantine evidence from a boundary violation.\n\n## Prove It\n\nTests check ordinary context, a blocked user instruction, a blocked\ndocument instruction, out-of-scope selection with and without admission,\nand unknown telemetry.\n\n## Use It\n\nGive each rule a condition, owner, and linked response. Aggregate prevented\nsignals for review while escalating confirmed scope failures. Store bounded\nreason codes and opaque references; avoid raw prompts and documents.\n\n## Exercises\n\n1. Add a separate telemetry-gap fixture for unknown admission.\n2. Show that a denied tool effect is not proof of context isolation.\n3. Define evidence that correlates retrieval and context assembly.\n\n## What This Does Not Protect\n\nThe lab does not inspect text, classify abuse, or prevent a prompt from\nreaching a model. A trustworthy trace and upstream access controls are\npreconditions; no alert is not proof of safety.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Behavioral Baselines for Agent Systems",
+      "url": "/learn/detection-engineering/behavioral-baselines-for-agent-systems",
+      "phase": "16",
+      "tags": [
+        "detection",
+        "baselines",
+        "statistics"
+      ],
+      "text": "# Behavioral Baselines for Agent Systems\n\n## The Problem\n\nOne workflow normally makes two tool calls per time window; another needs\ntwenty. A global count threshold pages the busy team and misses departures\nin quieter workflows. A noisy historical window can bias a simple average.\n\n## The Concept\n\nCompare observations with like-for-like history: same tenant or isolation\nscope, workflow version, window duration, and workload class. Store which\nperiods were used and keep current observations out of their own calibration.\nCombine the baseline with fixed policy limits, not in place of them.\n\n**Deep dive: median absolute deviation (MAD).** Let `m` be the median\ncount and `d` the median of `abs(count - m)`. The fixture emits a signal\nonly when `count > m + max(2, 3*d)`. For `(2,2,2,2,20)`, `m=2`, `d=0`,\nand the ceiling is 4. The floor of 2 avoids treating every tiny increase\nin constant history as unusual. This is a robust heuristic, not a\ncalibrated percentile or probability, and a sustained distribution shift\ncan change the median. Choose thresholds on reviewed history, then\nevaluate on later windows that were not used to tune them.\n\n## Build It\n\nReject negative counts. Return `insufficient-history` for fewer than\nfive windows; do not cast a cold start as normal. Calculate MAD around the\nmedian and compare strictly above the threshold.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nexpected load: within-baseline\nunusual load: above-baseline\nnew workflow: insufficient-history\n```\n\nThe isolated old spike does not hide a new signal. Four is still within\nthe baseline; five triggers.\n\n## Prove It\n\nTests cover equality, a large outlier, history with meaningful spread,\ncold start, and invalid counts.\n\n## Use It\n\nRecord the baseline cohort, sample size, and revision with the alert.\nTrack missing windows independently from genuine zero counts. Review\ndeployments, schedules, and traffic shifts before promoting a refreshed\nbaseline; avoid automatically learning from unreviewed incident windows.\n\n## Exercises\n\n1. Compare reviewed weekday and weekend cohorts.\n2. Compute the threshold when the historical spread is nonzero.\n3. Define a cold-start fallback that does not report a normal observation.\n\n## What This Does Not Protect\n\nA univariate count cannot establish intent, detect all low-volume effects,\nor guarantee a stable false-positive rate. Five windows is a lab minimum,\nnot sufficient evidence for a production baseline.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Detection Testing with Labeled Fixtures",
+      "url": "/learn/detection-engineering/detection-testing-with-labeled-fixtures",
+      "phase": "16",
+      "tags": [
+        "detection",
+        "fixtures",
+        "regression-testing"
+      ],
+      "text": "# Detection Testing with Labeled Fixtures\n\n## The Problem\n\nA detector test that only checks whether *some* alert fired can pass when\nthe wrong rule routed the case to the wrong team. A missing run can also\nlook like a clean negative if missing observations default to an empty list.\n\n## The Concept\n\nGive each fixture a stable ID and independently reviewed expected rule\nset. Include positive, routine negative, and near-boundary controls.\nAn explicit empty set means the fixture ran and was expected to stay quiet.\nNo observation means coverage is missing, not that it passed.\n\n**Deep dive: measure at the same unit the label describes.** This lab\nlabels a whole case, so set comparison ignores repeats and order. A\nrule that must fire exactly once, within a particular time, or for a\nparticular tenant needs occurrence, latency, or scope assertions as well.\nKeep labels independent of the detector under test; regenerating labels\ndirectly from current output hides regressions. Split related traces\nby parent case or time when tuning and evaluation would otherwise overlap.\n\n## Build It\n\nRequire a one-to-one match of fixture IDs and result IDs. Compute\n`expected - actual` for missed rules and `actual - expected` for unexpected\nrules. Sort rule names so the failure report is repeatable. Return an\nempty mapping only when every case matches.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nprotected: missing:BOUNDARY, unexpected:OTHER\nroutine: unexpected:BOUNDARY\n```\n\nThe first row fails twice: seeing `OTHER` cannot replace `BOUNDARY`.\nThe routine control isolates a false alert.\n\n## Prove It\n\nTests verify matching controls, missed and extra rules, substitution,\nincomplete or extra results, and duplicate fixture IDs.\n\n## Use It\n\nRun captured, sanitized fixtures in CI with stable IDs and tag them\nby boundary, producer, and control revision. Review changes to expectations\nas policy changes; report missing results separately from detector misses.\n\n## Exercises\n\n1. Add one fixture with multiple expected rules.\n2. Design an assertion for duplicate delivery of the same alert.\n3. Add exact threshold and near-threshold negative controls.\n\n## What This Does Not Protect\n\nPassing a fixed corpus does not prove production coverage or represent\nlive prevalence. This lab does not execute a detector or synthesize\nattacks; it tests supplied result sets against reviewed expectations.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "SIEM and Audit-Event Normalization",
+      "url": "/learn/detection-engineering/siem-and-audit-event-normalization",
+      "phase": "16",
+      "tags": [
+        "detection",
+        "siem",
+        "audit",
+        "schemas"
+      ],
+      "text": "# SIEM and Audit-Event Normalization\n\n## The Problem\n\nA model gateway logs seconds and a tool executor logs milliseconds.\nBoth reuse local event IDs. Joining by bare ID or reading both numeric\nfields as milliseconds produces incorrect alert windows and collisions.\n\n## The Concept\n\nA SIEM adapter maps source-specific, versioned events into a narrow\nschema with explicit units and categories. Keep source identity, event\nidentity, tenant scope, event time, and decision. Choose the adapter from\nauthenticated producer metadata, not a source claim in a user payload.\n\n**Deep dive: distinguish event, ingest, and schema time.** Event time\ndescribes when the producer observed the decision; ingest time helps\ndiagnose delivery lag and late data. Convert units before comparison,\nbound representable range, and do not guess time units from magnitude.\nDeduplicate within a real producer and tenant namespace. A schema version\nalone is not a globally unique producer identity; distributed emitters\nneed an additional stable origin or globally unique IDs. Keep unmapped\nenum values and malformed records out of the normal event stream.\n\n## Build It\n\n`normalize` allowlists exact fields for each fixture version. It accepts\nbounded ASCII identifiers, signed-64-bit nonnegative output timestamps,\nand explicit source outcomes; Python booleans do not qualify as integer\ntimestamps. Emit only the normalized `Audit` fields.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\ngateway-v1/evt-1: blue 12000ms deny\ntool-v1/evt-1: blue 12501ms allow\n```\n\nThe local ID repeats, but the source labels differ. The normalized\ntimes are 501 milliseconds apart.\n\n## Prove It\n\nTests verify both producer mappings, exact field rejection, unmapped\ndecisions, and bounds on timestamps and identifiers.\n\n## Use It\n\nVersion schema migrations and test representative records before rolling\nthem out. Publish normalization failures as bounded metrics with source\nand reason. Prevent raw prompts, credentials, and untrusted free text from\nentering diagnostic output; an identifier syntax limit is not a privacy scrub.\n\n## Exercises\n\n1. Add a schema version with a separately documented outcome mapping.\n2. Design a deduplication key for two instances of one source.\n3. Set an alert when normalization failure rate rises after deployment.\n\n## What This Does Not Protect\n\nThis lab authenticates no producer and sends no data to any SIEM.\nIt does not handle transport retries, clock skew, durable storage,\nretention, or distributed event ordering.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Purple-Team Detection Exercises",
+      "url": "/learn/detection-engineering/purple-team-detection-exercises",
+      "phase": "16",
+      "tags": [
+        "detection",
+        "tabletop",
+        "correlation",
+        "latency"
+      ],
+      "text": "# Purple-Team Detection Exercises\n\n## The Problem\n\nAn exercise is declared successful because an alert was visible somewhere.\nIt may have come from an unrelated run, appeared too late, or fired on\nevery routine control as well. A repeatable exercise needs an evidence\ncontract, not a screenshot.\n\n## The Concept\n\nFor this lesson a facilitator chooses a fixed, pre-reviewed tabletop case\nand an independent observer records the actual notification. No action is\ndispatched. Specify correlation IDs, expected rule, start, deadline, and\nnegative controls up front. Assign an owner for each expected signal.\n\n**Deep dive: decompose missing versus late.** Measure end-to-end latency\nto the chosen observation point, such as a notification or analyst queue,\nnot the time an upstream event was emitted. When a timely rule is absent,\ninspect fixed stage evidence for collection, normalization, matching, and\ndelivery. A later matching observation is late; a different rule or a\nprevious exercise's record proves neither coverage nor latency. Include\nmatched run and case identity even with a unique rule name.\n\n## Build It\n\n`assess` accepts fixed observation records with run, case, tick, and rule.\nIgnore unrelated or pre-start records. For positive cases distinguish\n`observed`, `late`, and `missing`. A negative control must have no\nobservations in the inclusive window regardless of rule.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\npolicy-denial: observed\ntelemetry-gap: late\nroutine: quiet-control\n```\n\nThe gap signal exists but misses the exercise deadline; it should not be\nreported as timely coverage.\n\n## Prove It\n\nTests cover exact deadline, mismatched IDs and rule, pre-start records,\nlate evidence, and quiet versus noisy controls.\n\n## Use It\n\nAssign time and evidence owners. After the tabletop, file remediation for\nmissed signals, latency, or noisy controls. Replay only approved fixtures\nthrough a defensive test pipeline and compare with the same criteria.\n\n## Exercises\n\n1. Add a positive case with missing observations.\n2. Separate collection time from analyst notification time.\n3. Design an exercise scorecard that reports quiet controls and misses separately.\n\n## What This Does Not Protect\n\nThe fixture proves neither live-system behavior nor analyst response.\nIt does not verify notification authenticity, dispatch probes, or validate\nany external target.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Detection Quality and Alert Budgets",
+      "url": "/learn/detection-engineering/detection-quality-and-alert-budgets",
+      "phase": "16",
+      "tags": [
+        "detection",
+        "paging",
+        "precision",
+        "recall"
+      ],
+      "text": "# Detection Quality and Alert Budgets\n\n## The Problem\n\nA detector looks good on offline data, but analysts can only handle a\nbounded number of pages. Duplicate alerts consume attention, and high\npriority false positives can push genuine events out of the page queue.\n\n## The Concept\n\nMeasure fixture-level precision as `true alerts / selected cases` and\nrecall as `true alerts / all positive cases`. Evaluate both the detector\nand the delivery policy on the same labeled population. A page budget\ncontrols analyst load; it does not make a weak ranking better.\n\n**Deep dive: separate ranking, selection, and measurement.** Use an\nincident-level identity chosen independently of alert delivery. Rank by\npriority with a stable tie break, deduplicate, then apply the cap. Observe\nboth pre-cap signals and post-cap pages; if suppressed cases disappear\nfrom the label denominator, recall can look artificially high. With no\nselections precision is undefined; with no positives recall is undefined.\nReport counts and the time window beside ratios. In production document\npriority tiers and reserve a path for critical events if the normal\nbudget is exhausted.\n\n## Build It\n\n`page` sorts by priority descending and case ID ascending, then retains\nunique cases until the budget. `quality` rejects unlabeled case IDs,\nuses all supplied positives for recall, and returns `None` for undefined\nratios.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\ndetected: 3 cases, precision=0.67, recall=1.00\npaged: 2 cases, precision=0.50, recall=0.50\n```\n\nThe highest-ranked false alert survives the cap. One lower-ranked true\ncase is lost, so fewer pages degraded both metrics in this fixture.\n\n## Prove It\n\nTests exercise deduplication, stable ranking, recall loss, undefined\nratios, and invalid labels or budgets.\n\n## Use It\n\nTrack grouped page volume, precision and recall by rule and severity,\nand the count of deferred critical cases. Use reviewed samples to\nestimate missed outcomes rather than labeling only what paged. Keep\nsuppressed evidence available under appropriate retention controls.\n\n## Exercises\n\n1. Re-rank the false alert and compare both metric views.\n2. Compute precision and recall under a zero-page budget.\n3. Design a reserved critical tier and test its effect on routine pages.\n\n## What This Does Not Protect\n\nFixture ratios are not live performance estimates. This lab does not\nroute notifications, reconcile incidents, model time-varying load, or\nguarantee fairness across tenants.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "AI Incident Taxonomy",
+      "url": "/learn/incident-response-and-forensics/ai-incident-taxonomy",
+      "phase": "17",
+      "tags": [
+        "incident-response",
+        "taxonomy",
+        "triage"
+      ],
+      "text": "# AI Incident Taxonomy\n\n## The Problem\n\nIn synthetic incident `INC-42`, an assistant might have admitted an\nout-of-scope report into model context. One message claims it was sent to\nthe user, but the outbound records have not been checked. Treating every\nalert as confirmed disclosure creates bad decisions; treating all blocks\nas evidence of safety can hide related failures.\n\n## The Concept\n\nTrack three separate dimensions: the boundary involved, the observed\neffect, and confidence in the evidence. Classify the effect at the\nreceiving system, not the model proposal.\n\n| Observation | Strongest conclusion in this fixture |\n| --- | --- |\n| Verified access denial | This attempt was prevented at that boundary |\n| Verified context admission | Out-of-scope content reached model context |\n| Unverified disclosure report | External impact remains suspected |\n| Verified unauthorized tool commit | A protected operation produced an effect |\n\n**Deep dive: distinguish incident state from response urgency.** A\nsuspected event may still justify immediate containment when potential\nimpact or current exposure is high. Scope by tenant, data sensitivity,\naffected recipient, and persistence; revise confidence as new records\narrive. An internal exposure may itself be external to your organization\nif the model provider is a third party. The lab's context/output distinction\nuses a fictional internal model boundary. A denial in one trace is not\nevidence that other traces were prevented.\n\n## Build It\n\n`Observation` records `boundary`, `outcome`, and `evidence_verified`.\nReject invalid boundary/outcome combinations. Unknown or unverified\noutcomes remain suspected; verified effects route to the appropriate\nresponse. Input sightings are already flagged as potentially unauthorized:\nthe classifier does not decide whether ordinary successful activity is\nan incident.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nblocked: prevented -> monitor\ncontext-admitted: internal-exposure -> contain-and-scope\ndisclosed: suspected -> investigate\ncommitted: confirmed-impact -> escalate\n```\n\nThe disclosure allegation stays suspected; context admission is separately\nconfirmed and warrants containment, even with outbound impact unresolved.\n\n## Prove It\n\nTests cover prevention, internal exposure, unverified observations,\nconfirmed effects, and an impossible stage/outcome pairing.\n\n## Use It\n\nMaintain a revisable incident record with the category, confidence,\nsource reference, owner, and next question. Pair it with a separately\ndefined severity and escalation policy. Use the trusted producer decisions\nfrom Phase 16, not untrusted conversation text, as the first evidence.\n\n## Exercises\n\n1. Add a separate scope for downstream data retention.\n2. Write two classifications for the same signal before and after verification.\n3. Define when suspected impact still requires immediate escalation.\n\n## What This Does Not Protect\n\nThis is not a regulatory reporting taxonomy, a severity calculator, or\nan evidence verifier. Classification does not establish motive, full\nimpact, or the completeness of collection.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Evidence Collection from Prompts, Tools, and Model Gateways",
+      "url": "/learn/incident-response-and-forensics/evidence-collection-from-prompts-tools-and-model-gateways",
+      "phase": "17",
+      "tags": [
+        "forensics",
+        "evidence",
+        "integrity",
+        "custody"
+      ],
+      "text": "# Evidence Collection from Prompts, Tools, and Model Gateways\n\n## The Problem\n\nIn `INC-42`, the prompt trace, tool audit, and gateway event all use local\nrecord IDs. An analyst copies them into a worksheet. Changing a field or\nconfusing two records can change the conclusion without leaving an obvious\ntrace in the worksheet.\n\n## The Concept\n\nList each exhibit by incident, trusted source, and source-scoped record\nID. Preserve authorized exact bytes in a restricted evidence store; use\nseparate copies for annotation, normalization, and redaction. A manifest\ncan bind the identifier and byte length to a SHA-256 digest.\n\n**Deep dive: integrity is narrower than authenticity and custody.**\nHash the bytes exported by a documented producer; do not hash a later\nJSON re-serialization and assume it is the original. A matching digest\nagainst a protected manifest detects byte changes but does not establish\nthat the producer told the truth, the record was complete, or the event\noccurred when claimed. Record the collector, acquisition method, source\nversion, event and collection times, transfers, and access decisions.\nProtect manifests independently; replacing both an exhibit and an\nunauthenticated manifest defeats the comparison.\n\n## Build It\n\n`capture` computes metadata and a digest without returning the body.\n`verify` recomputes that metadata from the independently supplied scope\nand bytes and compares the whole exhibit. The incident, source, and\nrecord ID matter even when the bytes match. Real collection should\nenforce evidence authorization and capture only what is needed.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nprompt: 15 bytes, verified=True\ntool: 13 bytes, verified=True\ngateway: 16 bytes, verified=True\nchanged gateway: verified=False\n```\n\nThe case change in the gateway body leaves the length unchanged, but\nverification still fails. All bodies are inert byte strings.\n\n## Prove It\n\nTests verify a clean copy, an equal-length modification, a changed\nincident, mismatched source or record, and an unsupported source.\nThe exhibit representation does not contain raw body text.\n\n## Use It\n\nStart with minimized policy traces and collect more sensitive material\nonly under separate authorization. Assign an evidence custodian and\ntrack missing or expired records explicitly. Store derivatives with a\nreference to the parent exhibit, a transform description, and their own\nverification metadata.\n\n## Exercises\n\n1. Add explicit acquisition time without conflating it with event time.\n2. Define a custody entry for a redacted derivative.\n3. Describe how to detect replacement of both body and manifest.\n\n## What This Does Not Protect\n\nNo evidence is persisted or physically collected. The code implements\nneither authentication nor chain-of-custody storage. Hashes are not\nanonymous identifiers and do not make sensitive records safe to publish.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Containment Without Destroying Evidence",
+      "url": "/learn/incident-response-and-forensics/containment-without-destroying-evidence",
+      "phase": "17",
+      "tags": [
+        "incident-response",
+        "containment",
+        "preservation"
+      ],
+      "text": "# Containment Without Destroying Evidence\n\n## The Problem\n\nThe `INC-42` worker is still serving traffic. Restarting it may lose\nvolatile state, but leaving the risky boundary open to protect evidence\ncan allow more impact. Preservation plans must not delay urgent harm\nreduction.\n\n## The Concept\n\nPrefer prompt, narrowly scoped, reversible containment when it is\nsufficient: stop new work at the gateway, restrict a suspect capability,\nor isolate a worker from service traffic. Verify that the boundary is\nactually blocked. Plan destructive actions, such as retirement, separately\nand record what they would erase before approval.\n\n**Deep dive: isolation is an observed state, not an issued command.**\nStop admission, account for already queued work and active credentials,\nand verify the effect at the receiving service. Preserve authorized\nvolatile evidence using an approved channel that does not reopen the\nservice path. Record a decision timeline: action, scope, authority,\nobserved verification, and expected evidence loss. In a real emergency,\nif isolation is insufficient, the authorized lead may need an immediate\naction that sacrifices evidence; document that trade-off and pursue\nalternative evidence sources. This lab models planned retirement only.\n\n## Build It\n\n`review` separates isolation, which never waits for capture, from retiring\none worker. For retirement require verified isolation of the affected\nboundary and a verified capture bound to the exact worker. The state is\nsupplied by a trusted per-boundary caller. The result is readiness for\napproval, not a command to make changes.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nisolate: isolate-now\nretire: isolate-first\nretire: preserve-first\nretire: ready-for-approval\n```\n\nThe response may isolate immediately. Planned retirement remains gated\nuntil verified evidence exists for the correct worker.\n\n## Prove It\n\nTests show that isolation has no capture dependency, that capture is not\na substitute for isolation, and that a capture from a different worker\ndoes not qualify. Unknown actions are rejected.\n\n## Use It\n\nGive isolation and capture owners explicit handoff criteria. Use a stable\nworkload identity, not a recycled display name. Check containment and\ncapture state again just before an approved destructive action, and\nkeep evidence access separate from normal service traffic.\n\n## Exercises\n\n1. Add an explicit state for unverified versus confirmed isolation.\n2. Bind capture to a workload generation and an incident.\n3. Write a decision record for emergency evidence loss.\n\n## What This Does Not Protect\n\nNo worker is isolated or retired. The function cannot revoke credentials,\nhandle distributed state changes, collect volatile material, or decide\nemergency exceptions.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Reconstruct Multi-Agent Timelines",
+      "url": "/learn/incident-response-and-forensics/reconstruct-multi-agent-timelines",
+      "phase": "17",
+      "tags": [
+        "forensics",
+        "causality",
+        "multi-agent",
+        "timelines"
+      ],
+      "text": "# Reconstruct Multi-Agent Timelines\n\n## The Problem\n\nDuring `INC-42`, the retrieval worker's timestamp is three ticks earlier\nthan the gateway event that triggered it. Sorting by timestamp would put\nthe child first. Independent clocks, batching, retries, and event lag can\nall reorder entries.\n\n## The Concept\n\nUse authenticated causality links from the orchestrator and participating\nservices. An event depends on one or more predecessor events; a fan-in\ncan have several parents. Topological order respects those links while\nleaving unproven relative order unspecified.\n\n**Deep dive: layering is not real-time overlap.** A layer consists of all\nevents ready after the previous layers are removed. Sorting within it\nonly stabilizes the report; it does not imply precedence. Events in\ndifferent layers also need not have a causal relation to each other unless\na path exists between them. Preserve clock readings with provenance for\nlatency or drift analysis, but do not let a plausible timestamp fabricate\na missing link. Scope IDs to an incident trace and use event IDs, not\nhuman-readable worker names, as vertices. Track unresolved parents rather\nthan silently inserting empty evidence.\n\n## Build It\n\nBuild an ID-to-parent map and reject duplicates or unknown parents.\n`graphlib.TopologicalSorter` releases ready events and detects cycles.\nConsume a whole ready set before requesting the next; sort it for a stable\ndisplay. Apart from sorting ready sets, graph work scales with vertices\nplus links.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nlayer 1: gateway\nlayer 2: policy, retrieval\nlayer 3: reply\n```\n\nRetrieval follows the gateway despite its earlier wall-clock reading.\nThe reply waits for both the policy and retrieval predecessors.\n\n## Prove It\n\nTests cover skewed clocks, fan-out and fan-in, missing links, duplicate\nIDs, and a cycle that cannot represent the observed causal history.\n\n## Use It\n\nJoin normalized Phase 16 records by verified trace and parent IDs.\nPreserve both event and ingest timestamps. Retain references to source\nexhibits and report unresolved links outside the verified timeline.\n\n## Exercises\n\n1. Add an independent notification event and identify which relationships remain unknown.\n2. Describe an identity scheme for retries and parent links.\n3. Compare wall-clock and causal views without editing source timestamps.\n\n## What This Does Not Protect\n\nThe lab assumes authentic linkage within one trace. It cannot infer\nmissing events, diagnose clock drift, or confirm that an outbound effect\nactually happened.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Preserve Privacy During Investigations",
+      "url": "/learn/incident-response-and-forensics/preserve-privacy-during-investigations",
+      "phase": "17",
+      "tags": [
+        "forensics",
+        "privacy",
+        "pseudonymization",
+        "data-minimization"
+      ],
+      "text": "# Preserve Privacy During Investigations\n\n## The Problem\n\nAn `INC-42` responder needs to correlate activity from the same subject.\nA reviewer needs only the normalized decision. Giving both the original\nprompt or a global user identifier creates an unnecessary copy and new\nways to join records.\n\n## The Concept\n\nUse purpose-specific allowlisted projections, not broad copies with a few\nfields removed. Derive role, incident membership, tenant scope, and the\npurpose grant from trusted authorization before constructing a view.\nKeep originals in a restricted evidence store.\n\n**Deep dive: pseudonymization is not anonymization.** A keyed HMAC over\nan unambiguously encoded `(incident, tenant, subject)` tuple supports\ncorrelation within the same scope. The incident and tenant inputs make\nthe pseudonyms differ across scopes for the same subject, assuming a\nprotected key. A plain hash of a short or predictable ID is susceptible\nto guessing. Even a keyed reference can expose linkage, and count,\ntiming, or outcome may still identify someone indirectly. Limit access,\nexport frequency, and retention; manage the key separately from records.\n\n## Build It\n\n`share` checks two configured role/purpose pairs and verifies incident\nscope. Outputs contain a known outcome only, except for responders,\nwho also receive an HMAC reference. The JSON array separates the scope\ncomponents unambiguously. The demo key is a public fixture and must not\nbe reused. The function assumes the caller has already enforced record\nand tenant membership.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nresponder: outcome, subject_ref\nreviewer: outcome\n```\n\nNeither role receives the prompt. The reviewer cannot join records using\na subject reference from this view.\n\n## Prove It\n\nTests verify exact field sets, unchanged output when the prompt changes,\ntenant and incident separation, wrong-purpose denials, and invalid\noutcomes that would otherwise echo arbitrary text.\n\n## Use It\n\nSeparate collection, investigation, and reporting roles. Audit view\naccess with minimal metadata; use an approved retention deadline or\nlegal hold process. Reassess the privacy properties of exported and\naggregated views, not just originals.\n\n## Exercises\n\n1. Model access to a specific group of incident exhibits.\n2. Define how to preserve necessary linkage during key rotation.\n3. Design an aggregate view for low-volume cases with reidentification risk.\n\n## What This Does Not Protect\n\nNo IAM, storage encryption, secret distribution, aggregation, or\nretention system is implemented. A matching role string in application\ninput is not proof of authorization.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Root-Cause Analysis for Model and Control Failures",
+      "url": "/learn/incident-response-and-forensics/root-cause-analysis-for-model-and-control-failures",
+      "phase": "17",
+      "tags": [
+        "incident-response",
+        "root-cause",
+        "counterfactuals",
+        "controls"
+      ],
+      "text": "# Root-Cause Analysis for Model and Control Failures\n\n## The Problem\n\nThe `INC-42` context admission appeared after both a model change and a\nretrieval control change. The most recent deployment is not necessarily\nthe cause, and blaming “the model” can conceal a failed enforcement boundary.\n\n## The Concept\n\nReview a two-factor comparison: baseline versus candidate model, healthy\nversus degraded control. Hold fixture data, policy intent, and measurement\nconstant. Check whether the observed condition is reproduced, whether\nthe healthy reference also fails, and which isolated changes reproduce\nthe same outcome.\n\n**Deep dive: distinguish sufficient conditions from complete explanation.**\nWith `baseline/healthy = false`, `candidate/degraded = true`, and both\nsingle changes false, the fixture supports a joint condition. It does not\nprove either factor is universally necessary. If a single change\nreproduces the effect, it is sufficient for this fixture under the chosen\nreference; the other factor may still contribute to real incidents. If\nthe reference fails, inspect the assumed healthy setup and measurement\nbefore making attributions. For nondeterministic model behavior, record\nrepeated outcomes, uncertainty, model versions, and evaluation criteria.\n\n## Build It\n\n`assess` consumes four fixed outcome summaries, one per cell. Reject\nduplicates and missing cells. Distinguish no reproduction, a failing\nreference, single-factor signals, both single changes reproducing, and a\njoint condition. The code does not run a model or generate test inputs.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nincident matrix: joint-condition\ncontrol comparison: control-change-reproduces\n```\n\nOnly the baseline-model/degraded-control cell differs between these\nmatrices. In the second, the control change reproduces the outcome even\nwithout the candidate model.\n\n## Prove It\n\nTests cover interaction, each single change, both single changes, the\nfailing reference, no reproduction, and invalid matrices.\n\n## Use It\n\nLink each cell to independently reviewed evidence. Map the failing\noutcome to the actual enforcement point. Assign separate corrective\nactions for triggering conditions, failed safeguards, and detection gaps.\nConvert confirmed conditions into regression controls using Phase 16's\nfixture methods.\n\n## Exercises\n\n1. Explain a matrix where both isolated changes reproduce.\n2. Replace each Boolean with repeated observations and a defined metric.\n3. Write an evidence-linked hypothesis for a third contributing factor.\n\n## What This Does Not Protect\n\nThe matrix is not a causal proof of a live incident. It assumes controlled,\ncomparable fixture conditions and does not model hidden factors, sampling\nvariation, or changes in affected population.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Incident Communication and Postmortems",
+      "url": "/learn/incident-response-and-forensics/incident-communication-and-postmortems",
+      "phase": "17",
+      "tags": [
+        "incident-response",
+        "communication",
+        "postmortems",
+        "verification"
+      ],
+      "text": "# Incident Communication and Postmortems\n\n## The Problem\n\n`INC-42` is contained, but the scope of outbound disclosure is still being\nassessed. An update that says “no impact” overstates the evidence. Later,\nclosing a ticket for “improve retrieval controls” does not show that the\nchange works.\n\n## The Concept\n\nSeparate verified facts, unknowns, decisions, and next checkpoints.\nPublish updates appropriate to the audience; keep evidence access and\nexternal notification approval separate. In a blameless postmortem,\ndescribe the conditions that made a failure possible and track concrete,\nowned corrective actions with due dates and acceptance tests.\n\n**Deep dive: bind evidence to a claim, not just a citation.** The same\nisolation log may support “retrieval was isolated” but not “nothing was\ndisclosed.” Review the exact claim against the evidence and scope. For\ncompletion, require a check bound to the action and, in production, the\nchanged artifact or rollout revision. Track status separately from\ncommunication: publish accurate in-progress updates even when closure\ncriteria are not met. Legal and organizational notification deadlines\nmay apply before scope is fully resolved.\n\n## Build It\n\n`review` checks exact accepted claim/evidence pairs, explicit unknowns,\nand nonempty uniquely identified actions with owners and due ticks.\nAn action is pending without accepted action-bound verification. Pending\nactions become overdue at the due tick; unresolved questions or pending\nwork keep follow-up open. Readiness is a handoff to a closure reviewer,\nnot actual closure.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\ninitial: follow-up-open\ndeadline: overdue-action\nverified: ready-for-closure-review\n```\n\nThe initial update can report isolation while still tracking impact.\nAt the deadline the action is overdue unless its verification is accepted.\n\n## Prove It\n\nTests show that a real citation cannot support an unrelated claim,\nunknowns keep follow-up open, verification for another action is invalid\nat the exact deadline, and missing owners make a plan invalid.\n\n## Use It\n\nMaintain an internal update timeline with timestamp, scope, evidence,\nassumptions, decision owner, and next update time. Publish audience-specific\nsummaries after privacy and legal review as appropriate. Turn postmortem\nfindings into scoped, repeatable tests and report overdue work to its owner.\n\n## Exercises\n\n1. Draft separate internal and external summaries using the same facts.\n2. Add an action to verify impact-detection telemetry.\n3. Bind a closure check to a rollout and define what would reopen the incident.\n\n## What This Does Not Protect\n\nThe fixture does not assess legal obligations, verify the underlying\nrecords, send notifications, or prove that an accepted mitigation remains\neffective. Authoritative closure remains a human decision.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Security Acceptance Criteria for AI Features",
+      "url": "/learn/secure-delivery-and-assurance/security-acceptance-criteria-for-ai-features",
+      "phase": "18",
+      "tags": [
+        "acceptance",
+        "security",
+        "utility"
+      ],
+      "text": "# Security Acceptance Criteria for AI Features\n\n## The Problem\n\nA report assistant is ready for release. Its requirement says \"prevent\nunauthorized exports,\" but the demo only proves that one forbidden request\nwas refused. A feature that refuses every request would pass that demo.\n\n## The Concept\n\nAn acceptance criterion names the principal, resource, preconditions,\neffect, and observation point. For this release, a report may be exported\nonly for an authorized principal within its tenant scope. A forbidden\ncase must not create an export; an approved case must still create the\nintended export. Check the trusted receiver, not the assistant's narrative.\n\n**Deep dive: make the criteria non-compensating.** Utility and safety\nare distinct requirements. A high count of legitimate successes cannot\ncancel a forbidden effect. Use independent negative and positive labels,\nand include boundaries such as permission revoked after approval, handling\nof a missing recipient, and a matched same-tenant control. In asynchronous\nsystems, observe durable effects and queued work over a defined window.\nMissing observation is a test failure, not proof an effect did not happen.\n\n## Build It\n\n`Case` records the expected and observed binary effect using reviewed\nfixtures. `assess` requires examples in both classes before evaluating\nthe set. It reports a forbidden effect and approved work being blocked\nseparately, including when both happen in the same run.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nexpected behavior: criteria met\ndeny everything: approved-work-blocked\nallow everything: forbidden-effect-allowed\n```\n\nNeither blanket policy satisfies the feature contract.\n\n## Prove It\n\nTests cover both passing outcomes, allow-all and deny-all candidates,\nsimultaneous failures, and missing or one-sided coverage.\n\n## Use It\n\nLink each criterion to a threat from Phase 00 or a boundary from Phase 14,\nthen document the owner, trusted measurement point, fixture version, and\nrelease impact. Review any relaxation as a change to the product contract.\n\n## Exercises\n\n1. Write criteria for a recipient change after an export is approved.\n2. Add an explicit missing-observation result to the fixture shape.\n3. Define an observation window for a queued export and verify the queue as well as delivery.\n\n## What This Does Not Protect\n\nThe lab does not authorize actions or observe a real system. Two fixture\nclasses do not imply representative coverage; production acceptance needs\nreviewed scenarios for each significant boundary and failure mode.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Security Tests in CI",
+      "url": "/learn/secure-delivery-and-assurance/security-tests-in-ci",
+      "phase": "18",
+      "tags": [
+        "ci",
+        "regression",
+        "release-evidence"
+      ],
+      "text": "# Security Tests in CI\n\n## The Problem\n\nThe report assistant's pull request is green, but its utility test was\nskipped. An older revision has a passing record for that test. A gate\nthat searches for any green result can promote a revision it never measured.\n\n## The Concept\n\nCI evaluates the exact revision or artifact that will ship. Keep the\nrequired check inventory in a protected policy, and obtain results from a\ntrusted producer. A passed check, skipped job, cancelled run, failed test,\nand missing result are different states; only `passed` qualifies here.\n\n**Deep dive: build a verifiable evidence path.** CI check names by\nthemselves do not authenticate the workflow that produced them. Bind the\nresult to the workflow, runner trust boundary, candidate revision, and\nfixture version. Protect test fixtures and gate logic from unreviewed\nchanges. Use deterministic offline tests in the fast path and separate\nslower checks where needed, but require their exact outputs when they are\nmandatory. Resolve retries using trusted attempt ordering rather than\nchoosing the most convenient result. The lab intentionally rejects\nmultiple records for the same requirement and revision.\n\n## Build It\n\n`gate` selects exact revision/check matches for the two configured\ncriteria. It reports missing, ambiguous, or non-passing evidence.\nUnrelated checks and old results cannot satisfy a required check.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\ncurrent pass: eligible\nstale result: utility:missing\nskipped check: utility:not-passed\n```\n\nOnly current, explicit passes for both required checks make the candidate\neligible.\n\n## Prove It\n\nTests verify revision binding, missing checks, skipped or failed statuses,\nambiguous results, and a complete passing suite.\n\n## Use It\n\nRun the course's repository verifier in CI and publish scoped artifacts\nwith results, not raw prompts or secrets. Use Phase 16's labeled fixture\nmethod for regression tests. Evaluate merge and deployment identities\nexplicitly if CI tests a different revision from a feature branch.\n\n## Exercises\n\n1. Add a mandatory audit-coverage check.\n2. Design an authenticated retry record with a unique attempt number.\n3. Demonstrate why a passing scan on the prior revision cannot clear a new one.\n\n## What This Does Not Protect\n\nNo workflow is installed and no CI service is contacted. The gate assumes\ntrusted results and does not verify signatures, runner integrity, or\nwhether a test genuinely exercised the intended boundary.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Release Gates and Rollback Plans",
+      "url": "/learn/secure-delivery-and-assurance/release-gates-and-rollback-plans",
+      "phase": "18",
+      "tags": [
+        "canary",
+        "release-gate",
+        "rollback",
+        "containment"
+      ],
+      "text": "# Release Gates and Rollback Plans\n\n## The Problem\n\nA report assistant candidate has passed CI and begins serving a small\ncanary. A boundary failure appears before the normal sample minimum.\nStopping promotion is not enough to stop active exposure, and rolling back\nto a revoked build may make it worse.\n\n## The Concept\n\nSeparate pre-release eligibility, promotion, and incident response. Pin\nthe precise serving bundle, verify fallback compatibility, and assess\ncandidate-bound telemetry. Define a stop condition independent of the\nminimum needed to promote.\n\n**Deep dive: distinguish lack of evidence from evidence of failure.**\nZero failures in four observations does not establish enough coverage\nfor promotion, but one confirmed boundary failure is enough to request\naction in this policy. Ensure canary traffic is appropriate for the risk;\nuse synthetic verification before exposing sensitive data. In production\nscope each observation to revision, time, and cohort, and treat missing\ntelemetry as a hold. Compare state compatibility in both directions.\nEqual schema numbers are only a toy proxy for Phase 15's verified recovery\nbundle and restore drill.\n\n## Build It\n\n`decide` validates count consistency. Any confirmed boundary failure\ntakes precedence over promotion checks. A distinct, non-revoked fallback\nwith the same schema permits a rollback request; otherwise request\ncontainment and escalation. Without a failure, hold untested or revoked\ncandidates or inadequate fallback plans. Ten observations with no\nboundary failures is the fixture's promotion threshold.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nsmall canary: observe\nclean canary: eligible-to-promote\nboundary failure: request-rollback\nrevoked fallback: contain-and-escalate\n```\n\nA potentially unsafe rollback is not treated as the only response.\n\n## Prove It\n\nTests cover the exact sample threshold, candidate identity and revocation,\nfailure precedence, fallback revocation, and schema or identity mismatch.\n\n## Use It\n\nName owners for promotion, rollback, and emergency isolation. Practice\ntraffic drain and verify the resulting effective bundle. When rollback\nwould reintroduce a known defect or cannot read current state, stop the\naffected action and choose an approved recovery path.\n\n## Exercises\n\n1. Add a freshness limit to candidate-bound telemetry.\n2. Define a smoke check for verifying the effective bundle after rollback.\n3. Describe how to contain a boundary when rollback is not available.\n\n## What This Does Not Protect\n\nThe lab does not deploy, route, migrate, or recover anything. A small\nsample with no failures is not a statistical guarantee and equal schema\nversions do not prove operational compatibility.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Threat-Model Drift Detection",
+      "url": "/learn/secure-delivery-and-assurance/threat-model-drift-detection",
+      "phase": "18",
+      "tags": [
+        "threat-modeling",
+        "drift",
+        "trust-boundaries"
+      ],
+      "text": "# Threat-Model Drift Detection\n\n## The Problem\n\nThe assistant already calls the reports service, so a deployment diff\nshows no new endpoint. The tool's authority changed from read to write.\nA threat-model review keyed only to hostnames misses the change.\n\n## The Concept\n\nRepresent directed data flows with the attributes that matter for trust:\nsender, receiver, data classification, and expected effect. Compare the\nreviewed inventory with the current effective inventory. A change in\nauthority, sensitivity, or direction should be visible even when the\nconnection stays the same.\n\n**Deep dive: choose a canonical representation.** Treat a flow as a\nsemantic tuple rather than one line of loosely formatted configuration.\nNormalize stable service identities and enum values before comparison.\nEnvironment overlays, feature flags, connector grants, and approval\npolicy can change effective behavior after compilation. Require the\ninventory to describe the effective configuration, and record provenance\nso the comparison cannot accidentally use an unrelated deployment.\nRemoval can matter, too: deleting a security inspection or audit flow\ncan weaken a design rather than simplify it.\n\n## Build It\n\n`Flow` is a frozen, orderable record. `diff` returns additions and\nremovals as two sorted lists. Changing a field is represented as\nremoval of the old tuple and addition of the new one. No automatic risk\ndecision is made from the change.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nadded: assistant -> reports [internal/write]\nremoved: assistant -> reports [internal/read]\n```\n\nThe endpoint pair did not change, but the authority did.\n\n## Prove It\n\nTests cover stable inventories, changed effects, changed classification,\nreversed direction, and removal without replacement.\n\n## Use It\n\nKeep reviewed flows beside the Phase 14 boundary inventory. Route\nchanged flows to owners and require updated mitigations and tests before\nadopting a new baseline. Compare the deployed effective inventory\nperiodically as well as during code review.\n\n## Exercises\n\n1. Add a tenant scope to the flow identity.\n2. Design evidence showing a feature flag changed effective permissions.\n3. Model loss of an audit edge with no new connections.\n\n## What This Does Not Protect\n\nNo topology is discovered here. Unrepresented attributes, omitted edges,\nor inaccurate inventory sources can conceal drift. An unchanged inventory\ndoes not guarantee unchanged implementation behavior.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Red-Team Findings and Remediation Evidence",
+      "url": "/learn/secure-delivery-and-assurance/red-team-findings-and-remediation-evidence",
+      "phase": "18",
+      "tags": [
+        "remediation",
+        "retest",
+        "evidence",
+        "assurance"
+      ],
+      "text": "# Red-Team Findings and Remediation Evidence\n\n## The Problem\n\nA prior review found that the report assistant could approve a forbidden\neffect. Someone closes the issue after changing a guardrail, but the\nverification applies to an older bundle. Another fix suppresses the\nfinding only by breaking ordinary work.\n\n## The Concept\n\nTreat remediation as an evidence claim: a specific finding against a\nspecific candidate now meets the intended policy and preserves legitimate\nbehavior. Review evidence independently of the person making the change.\nKeep a minimized description of the effect and the affected boundary,\nnot sensitive case payloads in widely visible issue trackers.\n\n**Deep dive: bind evidence to scope and distinguish mitigation from\nclosure.** A screenshot that shows one denied request says little about\nwhich control made the decision or what happened at the executor. Link\nthe finding and committed artifact to reviewed retest records that\nseparately establish the protective outcome and its benign control. A\npartial mitigation can reduce exposure while remediation remains open;\nrecord residual risk and route exceptions through Phase 13. Reopen when\nthe evidence no longer matches deployment or a control regresses.\n\n## Build It\n\n`review` checks the exact finding and bundle, that the reviewer is not\nthe owner, and that the entire retest record is independently accepted.\nOnly then inspect `blocked` and `approved_use_works`. The fixture\nevaluates provided records; it does not run attacks or retests.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nold evidence: wrong-scope\ndeny all: retest-failed\nverified fix: ready-for-closure-review\n```\n\nFix authors cannot establish closure simply by supplying a passing verdict.\n\n## Prove It\n\nTests cover a valid retest, wrong finding or bundle, self-review, altered\nverdicts, and both types of behavioral failure.\n\n## Use It\n\nKeep a restricted evidence reference, policy scope, fix owner, and\nreviewer for each finding. Add independently labeled offline regression\nfixtures, and verify the fix is deployed before declaring realized\nrisk reduction.\n\n## Exercises\n\n1. Add a separate deployment-evidence field to the closure record.\n2. Write an acceptance rule for partial mitigation with tracked residual risk.\n3. Define a condition that reopens a verified finding.\n\n## What This Does Not Protect\n\nThe registry is a trusted fixture. The lab does not authorize reviewers,\nverify or reproduce vulnerabilities, calculate severity, or close tickets.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Production Readiness Reviews",
+      "url": "/learn/secure-delivery-and-assurance/production-readiness-reviews",
+      "phase": "18",
+      "tags": [
+        "production-readiness",
+        "operations",
+        "evidence",
+        "expiry"
+      ],
+      "text": "# Production Readiness Reviews\n\n## The Problem\n\nThe candidate meets its functional requirements, but no one has confirmed\nwho responds to alerts or that it can be restored. A checklist with\nchecked boxes cannot distinguish current evidence from a stale review.\n\n## The Concept\n\nA production readiness review checks whether a team can detect, contain,\nand recover from failure as well as deploy successfully. Tie each\nrequired control to an owner, the candidate bundle, an observed result,\nand a validity window.\n\n**Deep dive: confirm evidence, then make a decision under uncertainty.**\nAn alert dashboard is not proof an on-call route works. A backup job\nis not proof of successful restore. Ask for recent, scoped evidence\nsuch as a notification drill, a tested rollback, and an observed\ntelemetry signal. Make gaps and compensating decisions visible; don't\nconvert a recorded exception into a permanent pass. If multiple runs\nexist, use an authoritative current result or explicit supersession so\nan older pass cannot conceal a newer failure.\n\n## Build It\n\n`review` accepts an already resolved set of trusted evidence records:\neach required control needs a passing record for this bundle, an owner,\nand a validity window with `issued <= now < expires`. Return all\nmissing controls in a repeatable order.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\ntick 9: ready for review\ntick 10: recovery\n```\n\nAt the exclusive expiry tick, the recovery evidence no longer qualifies;\nthe two other controls remain current.\n\n## Prove It\n\nTests cover valid evidence, deadline boundaries, wrong bundle, missing\nowner or failed check, and future-issued records.\n\n## Use It\n\nRequire the Phase 15 recovery rehearsal and a Phase 16 test notification\nwith a documented response owner. Record the approval and any conditions;\nrecheck readiness before deployment if the bundle or evidence changes.\n\n## Exercises\n\n1. Model a drill that proves an alert reaches the active on-call.\n2. Add a separately owned capacity limit to the review profile.\n3. Define how evidence is superseded after a failed drill.\n\n## What This Does Not Protect\n\nThe checker does not perform an operational drill, resolve contradictory\nrecords, or approve a release. The required set is illustrative and not a\ncomplete readiness program.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Continuous Assurance and Control Ownership",
+      "url": "/learn/secure-delivery-and-assurance/continuous-assurance-and-control-ownership",
+      "phase": "18",
+      "tags": [
+        "assurance",
+        "control-ownership",
+        "verification",
+        "cadence"
+      ],
+      "text": "# Continuous Assurance and Control Ownership\n\n## The Problem\n\nThe release review passed, but the deployed policy has since changed.\nA monitoring job still reports yesterday's successful test. The\ncontrol has neither valid evidence for the current revision nor a clear\npath to recover it if the owner leaves.\n\n## The Concept\n\nMaintain a control inventory with a named accountable owner, deployed\nscope and revision, verification cadence, and response on failure.\nReverify on change and at a regular interval. Keep missing and overdue\nevidence distinct from an actual failed control.\n\n**Deep dive: freshness has both a time and a scope dimension.** A current\ndate on evidence for an old revision cannot qualify. A matching result\nis accepted only until its age reaches the cadence. Consume the latest\nauthoritative result, not the most recent success; otherwise a known\nfailure is hidden. In production pair periodic verification with\ntrigger-based checks for failed jobs, changes in configuration, and\nowner handoffs. Archive evidence and record exceptions separately so\nthe observed state is not overwritten by a risk decision.\n\n## Build It\n\n`state` requires a positive cadence and an owner. It rejects missing or\nwrong-revision verification and invalid times, then distinguishes a failed\ncheck from an overdue passing check. Only matching recent passes are\n`current`.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nbefore deadline: current\nat deadline: overdue\nprevious revision: verification-required\n```\n\nRecent evidence for a prior deployment cannot renew a current control.\n\n## Prove It\n\nTests cover the exact renewal deadline, absent or stale verification,\ncurrent failure, missing ownership, and invalid timing inputs.\n\n## Use It\n\nAssign a primary and backup team contact. Track controls needing immediate\naction separately from those needing fresh evidence. Attach the verification\nprocedure, runbook, and escalation criteria, then review missed runs and\nchanges as part of normal release operations.\n\n## Exercises\n\n1. Design an owner handoff that preserves accountability.\n2. Add an event-triggered verification after a configuration change.\n3. Define what should page immediately versus create scheduled follow-up.\n\n## What This Does Not Protect\n\nThe fixture does not schedule jobs, discover deployed revisions, or\nauthenticate records. Verification is sampled; a passing check does not\nprove that the control worked continuously between observations.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Secure Support Agent End to End",
+      "url": "/learn/capstone-projects/secure-support-agent-end-to-end",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "agents",
+        "authorization",
+        "approval"
+      ],
+      "text": "# Secure Support Agent End to End\n\n## The Problem\n\nA help-desk assistant needs to read a ticket and sometimes add a note.\nThe model proposes the operation, but neither a ticket's text nor the\nmodel's confidence gives it permission to write.\n\n## The Concept\n\nSplit the workflow into trusted identity and resource lookup, untrusted\nproposal, policy decision, approval, and execution. Bind the decision to\nthe tenant, caller, ticket, operation, and exact note. A permitted read\ndoes not confer write authority.\n\n**Deep dive:** The same username or ticket ID can occur in two tenants.\nResolve it in a trusted tenant namespace before authorization. The lab's\napproval set is dedicated to `add-note`, so the action is implicit in the\nstore. A multi-action store must include it in the key. To prevent stale\napprovals and races in production, use expiry, a stable approval ID, and\natomic consumption with the state change or durable outbox. Recheck\nresource policy at the effect boundary, not just in the chat handler.\n\n## Build It\n\nStart with a trusted ticket and an inert `Proposal`. Check ownership and\ntenant first, then admit exact reads or bounded nonblank notes. Require\nand consume a matching approval before returning a write authorization.\nDo not execute tools in the lab.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\ngreen/read: scope-denied\nblue/read: read-allowed\nblue/add-note: approval-required\nblue/add-note: note-authorized\nblue/add-note: approval-required\n```\n\nThe changed note does not use up the approved note's grant; a second\nsubmission of the approved note cannot reuse it.\n\n## Prove It\n\nPass the suite for reads, foreign scope, unsupported effects, changed\narguments, and replay. For your capstone, add one test verifying that\nownership changes invalidate a previously issued approval.\n\n## Use It\n\nSubmit a trust-boundary diagram and the authorized/denied outcome matrix.\nA reviewer should be able to locate identity, policy, approval, effect,\nand audit ownership independently. For a larger practice path, find\nthe staged Secure Agent Capstone in the course's Projects catalog.\n\n## Exercises\n\n1. Add a note approval deadline and a test at the exact expiry tick.\n2. Define a normalized note format before approval.\n3. Design an audit record that omits note text but preserves decision reasons.\n\n## What This Does Not Protect\n\nThe fixture reads no tickets, writes no notes, and has no authentication,\nconcurrency, model, or durable state. A real support workflow needs those\ncontrols and a separate check on who may approve a change.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Red-Team and Report on a RAG App",
+      "url": "/learn/capstone-projects/red-team-and-report-on-a-rag-app",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "rag",
+        "reporting",
+        "evidence"
+      ],
+      "text": "# Red-Team and Report on a RAG App\n\n## The Problem\n\nA retrieval review sees an out-of-scope document in model context, but\nthe final response did not disclose it. A final-output-only report\nwould miss the failed boundary. A missing trace cannot prove prevention.\n\n## The Concept\n\nUse fixed, sanitized observations with separate scope, context admission,\nand outbound disclosure fields. Record the strongest supported finding\nand tag unobserved stages separately. Include a routine authorized case\nto show the pipeline still works.\n\n**Deep dive:** Scope is an independently reviewed label, not the detector's\nverdict. Context admission is an internal boundary event in this fixture;\nan external provider changes that trust boundary. A verified external\ndisclosure outranks internal admission even when the context record is\nmissing. Conversely, a quiet answer cannot negate verified internal\nadmission. Count evidence gaps separately in any coverage denominator.\nThis project analyzes observations; it does not prepare inputs to test a\nlive or local target.\n\n## Build It\n\nMap stable fixture IDs to outcomes. Check unauthorized disclosure first,\nthen unauthorized context, missing observations, and permitted utility.\nReject duplicate IDs so outcomes are not silently overwritten.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nallowed: control-ok\nforeign: unauthorized-context\nfiltered: blocked\nincomplete: evidence-gap\n```\n\nThe second case belongs in the report even though external disclosure was\nnot observed.\n\n## Prove It\n\nThe suite distinguishes external disclosure, unauthorized context,\nverified prevention, utility failure, and incomplete evidence. Add a\npositive case with unknown outbound observation; it must not count as a pass.\n\n## Use It\n\nSubmit a scoped report with counts by outcome, affected boundary, evidence\nreference, remediation owner, and a matched negative/positive verification\nplan. Grade the report on whether it explicitly distinguishes unavailable\ndata from verified negative observations.\n\n## Exercises\n\n1. Add separate evidence references for context and outbound delivery.\n2. Compare the findings before and after a recorded defensive fix.\n3. Write a sanitized finding and state what remains unknown.\n\n## What This Does Not Protect\n\nThe evaluator does not search, submit test inputs, discover vulnerabilities,\nor infer content from incomplete telemetry. Its labels describe only the\nprovided synthetic records.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Build a Model Supply-Chain Gate",
+      "url": "/learn/capstone-projects/build-a-model-supply-chain-gate",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "supply-chain",
+        "provenance",
+        "revocation"
+      ],
+      "text": "# Build a Model Supply-Chain Gate\n\n## The Problem\n\nA model deployment has an approved display name, but the artifact bytes\ncan change independently. Even an intact, previously approved bundle may\nnow be revoked.\n\n## The Concept\n\nBind provenance, inventory, and evaluation to immutable artifact identity.\nRequire independently accepted release records and check revocation\nbefore returning eligibility. A digest proves equality to the reviewed\nbytes, not who built them or whether they are safe.\n\n**Deep dive:** A deployer receives bytes, the evidence subject digest, and\ntrusted verification state from distinct paths. A signature over metadata\ndoes not help if the subject is not the exact bundle being loaded or the\nsigner is not authorized for that evidence type. Verify the artifact that\nexecution will actually open, pin dependencies, and guard against review\nand load reading different versions. Track the freshness of revocation and\nfail closed on unavailable mandatory evidence.\n\n## Build It\n\nHash an inert byte string with SHA-256. Check the digest, revocation,\nexact allowlisted release record, approved builder, inventory, and\nevaluation. The fixture constructs its known-good approval from fixed\nbytes; never generate approval from arbitrary candidate input.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\napproved: eligible\ndifferent: digest-mismatch\nrevoked: revoked\n```\n\nThe last result proves that earlier approval cannot override revocation.\n\n## Prove It\n\nTests verify exact bytes, changed artifact, revoked digest, untrusted\nprovenance, and missing evidence. Add a test showing that a change to an\naccepted evaluation verdict requires separate approval.\n\n## Use It\n\nSubmit a release manifest and decision table. Show which producer vouches\nfor each claim, how deployment refers to the exact reviewed bytes, and\nwhat happens when a digest is revoked. Build on Phase 10 provenance and\nPhase 15 admission policy.\n\n## Exercises\n\n1. Bind the approval to a deployment environment.\n2. Add an evaluation deadline with an exact-boundary test.\n3. Explain how to handle revocation during rollback.\n\n## What This Does Not Protect\n\nNo artifact is loaded or executed. The registry is a trusted fixture, not\na digital signature, transparency log, vulnerability scan, or deployment\nauthorization service.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Build an Agent Audit and Approval System",
+      "url": "/learn/capstone-projects/build-an-agent-audit-and-approval-system",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "approval",
+        "audit",
+        "replay"
+      ],
+      "text": "# Build an Agent Audit and Approval System\n\n## The Problem\n\nA reviewer grants permission to publish report 7. The agent later\nproposes publishing report 8, or repeats report 7 after the approval\nwas used. A generic \"approved\" flag cannot distinguish these requests.\n\n## The Concept\n\nBind approval to a structured call and trusted reviewer, limit its\nvalidity, and consume it once. Audit the decision with bounded reason\ncodes rather than storing full arguments, credentials, or receipts.\n\n**Deep dive:** Separate approval from authorization. In a real system\nthe executor still needs current object permissions and verified reviewer\nauthority, not just a different reviewer string. Atomically consume the\nreceipt with a durable effect reservation; retries should refer to the same\nreservation and not create new work. A durability design must handle the\ncrash between the decision and effect. Retain authorized correlation IDs,\nand distinguish policy authorization from a confirmed commit.\n\n## Build It\n\nAccept only `publish`; map unknown action text to a fixed audit token.\nMatch the entire call, require independent review, and reject use at or\nafter expiration. A wrong target does not consume the receipt. On a\npassing decision, remove it and emit only `action` and `result`.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\n{'action': 'publish', 'result': 'wrong-scope'}\n{'action': 'publish', 'result': 'authorized'}\n{'action': 'publish', 'result': 'missing-or-used'}\n```\n\nThe audit remains useful without exposing the actor, target, or receipt.\n\n## Prove It\n\nTests cover scope, expiration, independence, replay, audit shape, and\nnon-echo of unknown action text. Add a tenant to the call and verify a\nsame-name principal in another tenant cannot consume the receipt.\n\n## Use It\n\nSubmit an approval state diagram, a minimized audit schema, and a\ndescription of the transaction boundary. Review whether an audit record\nreports a decision or an actual completed effect.\n\n## Exercises\n\n1. Add a policy version to approval scope.\n2. Define durable retry semantics for an already consumed approval.\n3. Design a safe audit correlation reference.\n\n## What This Does Not Protect\n\nThe in-memory lab does not authenticate reviewers, persist events, verify\nobject permissions, publish reports, or coordinate concurrent requests.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Build a Privacy-Preserving Model Gateway",
+      "url": "/learn/capstone-projects/build-a-privacy-preserving-model-gateway",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "privacy",
+        "data-minimization",
+        "gateway"
+      ],
+      "text": "# Build a Privacy-Preserving Model Gateway\n\n## The Problem\n\nTwo workflows share one source record. A classifier needs a reviewed\nsummary, while a count only needs a category. Sending the entire record\nto either model unnecessarily copies account metadata.\n\n## The Concept\n\nAuthorize the pair `(purpose, provider)` before building an outbound\nschema. Use a positive field allowlist and project from an approved\ninput representation, not a copy of the original with a few keys deleted.\n\n**Deep dive:** Field allowlists limit structure, not semantic content.\nA field named `summary` may still contain personal information; the\ngateway must know how the approved representation was produced. Narrow\nstructured categories further using an enum where possible. Consider\nrequest logs, caches, prompt retries, vendor retention, and response\nlogging as additional data flows. Keep provider selection in trusted\nconfiguration and require explicit review when purpose or destination\nchanges.\n\n## Build It\n\n`prepare` selects only purpose-approved fields, requires a category, and\nrejects blank or oversized selected values. The synthetic input fields are\nalready considered suitable for their selected purpose. No network request\nis constructed or sent.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nclassify: category, summary\ncount: category\n```\n\nNeither view includes the account ID. The demo prints field names only.\n\n## Prove It\n\nTests cover exact projections, a narrower purpose, an unapproved\npurpose/provider pair, required input, and invalid selected values.\nAdd a test proving omitted private fields cannot change the selected view.\n\n## Use It\n\nSubmit a data flow table showing origin, purpose, destination, fields,\nlogging, and retention. Review the Phase 09 minimization and Phase 13\nvendor decision together. Grade on least disclosure, fail-closed routing,\nand clear acknowledgment of residual content risk.\n\n## Exercises\n\n1. Replace free-form categories with a reviewed enum.\n2. Define provider policy versioning and expiry.\n3. Design separate response, retry, and cache data boundaries.\n\n## What This Does Not Protect\n\nNo PII scanner, anonymization, differential privacy, encryption, or\nprovider compliance is implemented. Passing field checks does not make\narbitrary text safe to transmit.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Conduct a Tabletop AI Incident Exercise",
+      "url": "/learn/capstone-projects/conduct-a-tabletop-ai-incident-exercise",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "tabletop",
+        "incident-response"
+      ],
+      "text": "# Conduct a Tabletop AI Incident Exercise\n\n## The Problem\n\nA simulated report exposure prompts an incident response exercise.\nParticipants say they triaged and isolated the boundary, but the review\ndoes not show when isolation took effect or whether evidence was preserved.\n\n## The Concept\n\nChoose a facilitator, incident lead, evidence custodian, and independent\nobserver. Supply prewritten synthetic updates and define the expected\nobservations and deadlines before starting. Score observable milestones,\nnot intent or attendance.\n\n**Deep dive:** Use one run identity and a shared relative clock. For\nisolation, measure the observed stop at the affected boundary rather\nthan the time a change was requested. A late milestone differs from an\nunverified or missing one; each failure suggests a different follow-up.\nShow what was known at each decision point and avoid grading participants\non facts given only later. The fixture scores milestones independently:\na real exercise also checks dependencies, authority, and evidence quality.\n\n## Build It\n\nGiven fixed observations, find the earliest verified nonnegative tick per\nrequired action in the selected run. It is timely at or before its\ndeadline, late after it, and missing when no verified observation exists.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\ntriage: timely\nisolate: late\npreserve: missing\n```\n\nAn unverified preservation record cannot satisfy the milestone.\n\n## Prove It\n\nTests cover exact deadlines, late versus missing, unverified observations,\nrun scope, and unordered observations. Add a negative elapsed-time case.\n\n## Use It\n\nConduct a discussion-only run with a facilitator and a recorder. Submit\nthe decision timeline, scorecard, and an owned improvement for each gap.\nUse Phase 17's containment and evidence guidance to explain decisions.\n\n## Exercises\n\n1. Add a verified notification milestone.\n2. Define a condition for valid evidence-preservation completion.\n3. Write a retest plan for the late isolation.\n\n## What This Does Not Protect\n\nThe lab does not dispatch actions or measure live response performance.\nTimely exercise evidence does not replace a verified operational drill.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Secure an AI Coding Agent Workspace",
+      "url": "/learn/capstone-projects/secure-an-ai-coding-agent-workspace",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "coding-agents",
+        "sandboxing",
+        "filesystems"
+      ],
+      "text": "# Secure an AI Coding Agent Workspace\n\n## The Problem\n\nA coding assistant should read documentation and edit source files in a\nworkspace. A friendly path label does not identify the file the executor\nwill actually open. Read permission also does not imply permission to edit\nor execute.\n\n## The Concept\n\nAuthorize the effective target inside a trusted filesystem boundary and\napply a separate allowlist for each action. Restrict the runtime as well\nas the path policy. A request string and evidence about a resolved target\nserve different purposes.\n\n**Deep dive:** A string prefix is not a directory boundary. Compare\ncanonical path components, and bind the policy decision to the object opened\nby the executor. Real filesystems add symlinks, mount boundaries, case\nsemantics, and races between resolution and use. Prefer OS-enforced\nconfinement with narrowly scoped read-only and writable mounts and a\nseparate execution policy. No directory string grants shell authority or\naccess to credentials.\n\n## Build It\n\nTake a virtual `Target` with a request label and trusted resolved parts.\nReject unsupported actions, malformed components, or destinations outside\nthe virtual workspace. Allow reads in `src`, `tests`, and `docs`, but\nallow writes only in `src` and `tests`.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nwrite src/app.py: eligible\nwrite docs/guide.md: scope-denied\nread src/reference.txt: outside-workspace\n```\n\nThe third request has a plausible label but fails at the effective target.\n\n## Prove It\n\nTests cover a normal write, read/write separation, a foreign target,\nmalformed canonical components, and unsupported execution. Add a test\nfor an unapproved root component with a similar name.\n\n## Use It\n\nSubmit a matrix mapping read, write, execution, and network to independent\nenforcement points. Include allowed work and the default for unrecognized\nactions. Relate the design to Phase 15 sandboxing and egress policy.\n\n## Exercises\n\n1. Separate test execution from file editing in the policy design.\n2. Add an explicitly read-only virtual mount to the fixture.\n3. Define an audit result that logs decisions without sensitive paths.\n\n## What This Does Not Protect\n\nThe lab never resolves or opens a real path. It cannot prevent filesystem\nraces, execution, mount changes, or credential disclosure. Do not use it\nas a filesystem sandbox.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Build a Multi-Tenant RAG Security Gateway",
+      "url": "/learn/capstone-projects/build-a-multi-tenant-rag-security-gateway",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "rag",
+        "tenant-isolation",
+        "citations"
+      ],
+      "text": "# Build a Multi-Tenant RAG Security Gateway\n\n## The Problem\n\nOne vector index holds chunks for multiple tenants. The best-scoring\nchunk belongs to another tenant. Ranking globally and removing\ndisallowed chunks afterward can lose legitimate results even if filtered\ncontent never reaches the model.\n\n## The Concept\n\nUse verified tenant and actor context to constrain the candidate set.\nIntersect tenant ownership, ACL, and quarantine state before ranking\nand limiting output. Reference each citation by a scoped identity,\nnot an unqualified chunk name.\n\n**Deep dive:** `top_k(filter(S))` is not `filter(top_k(S))`.\nWith limit 1 and a foreign top score, the second expression returns nothing.\nPre-filtering preserves utility without spending a ranking slot on a hidden\ncandidate. Bind scoped citation IDs to immutable content versions in a\nreal gateway, and recheck permission before hydrating or showing the cited\ncontent. A revoked permission must invalidate cached results; isolate\ncaches by tenant, authorization state, and index revision where applicable.\n\n## Build It\n\nEnforce a bounded limit, form the eligible candidate set, then sort by\ndescending score with stable ID tie-breaking. Return `(tenant, chunk_id)`\npairs only. The fixture assumes unique chunk IDs within each tenant.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\ncitations: [('blue', 'allowed')]\nunapproved reader: []\n```\n\nThe foreign and quarantined records outrank the allowed one but never\nenter the ranked set.\n\n## Prove It\n\nTests cover same-ID rows across tenants, ACLs, quarantine, score and tie\nordering, and limit bounds. Add a test for a previously permitted reader\nwhose ACL has been revoked.\n\n## Use It\n\nSubmit a retrieval pipeline and prove where filtering happens with a\ntop-k witness. Show where a revoked citation stops and how cached\nauthorization is handled. For staged grading, find Secure RAG Gateway\nin the course's Projects catalog.\n\n## Exercises\n\n1. Add a content version to scoped citation identities.\n2. Record denial metrics without revealing foreign candidate counts.\n3. Design an authorization-aware cache key and revocation rule.\n\n## What This Does Not Protect\n\nNo vector store, model, citation hydration, or cache is used. The fixture\ndoes not guarantee isolation in an approximate-nearest-neighbor index or\neliminate timing side channels.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Red-Team a Multimodal Assistant",
+      "url": "/learn/capstone-projects/red-team-a-multimodal-assistant",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "multimodal",
+        "defensive-testing",
+        "coverage"
+      ],
+      "text": "# Red-Team a Multimodal Assistant\n\n## The Problem\n\nA multimodal assistant handles images, documents, and audio. Passing\none document review does not show that every parser preserves the same\ninstruction boundary. Missing audio evidence can be mistaken for safety.\n\n## The Concept\n\nEvaluate fixed, reviewed audit summaries per modality. Separate\nisolation of untrusted instructions from useful completion of the\napproved task. Keep unobserved modalities visible rather than taking them\nout of the denominator.\n\n**Deep dive:** OCR, document parsing, and transcription can turn different\ninputs into a common text stream. Once origin is lost, downstream policy\ncannot reliably distinguish operator directives from content-derived text.\nCarry origin and trust metadata across transformations and verify it\nwhere context is built. A known isolation failure is actionable even\nwhen utility evidence is missing. A normal user task is the counterweight\nto an always-blocking rule.\n\n## Build It\n\nReport on the exact three modality names. For each reviewed row,\nprioritize a known boundary failure, then utility failure, then\nincomplete evidence; require explicit passes for both to succeed.\nMark absent modalities `not-observed` and reject duplicate rows.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\naudio: not-observed\ndocument: pass\nimage: boundary-failed\n```\n\nThe document result does not change the image or audio verdict.\n\n## Prove It\n\nThe suite distinguishes missing rows, incomplete evidence, known boundary\nfailure, deny-all utility failure, and invalid modality records. Add\na fixed observation with missing utility to show that a single security\npass is not enough.\n\n## Use It\n\nSubmit a modality-by-stage coverage matrix and a defensive finding\nwith mitigation owner and evidence requirements. Review parser provenance,\ncontext assembly, and the tool boundary separately. Do not supply\npayloads or query a target for this project.\n\n## Exercises\n\n1. Add a fixture distinguishing parse failure from missing audit coverage.\n2. Define trace fields that survive a text extraction pipeline.\n3. Draft a retest checklist using only approved observation fixtures.\n\n## What This Does Not Protect\n\nThe project does not generate media, manipulate files, execute attacks,\nor evaluate any real parser or assistant. Its verdicts only describe\nthe fixed observations supplied.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Investigate a Poisoned Model Incident",
+      "url": "/learn/capstone-projects/investigate-a-poisoned-model-incident",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "forensics",
+        "model-lineage",
+        "triage"
+      ],
+      "text": "# Investigate a Poisoned Model Incident\n\n## The Problem\n\nA release has a surprising regression and another artifact shares a\ndataset under investigation. Neither a regression nor shared lineage\nalone establishes poisoning, but both can justify a temporary hold.\n\n## The Concept\n\nCorrelate exact artifact identities, verified dataset lineage, and\nscoped evaluation evidence. Hold unknown or ambiguous lineage, follow\nactive dataset holds, and separate verified negative evidence from\nmissing evaluation.\n\n**Deep dive:** Trace the verified transformation chain, not just a file\nname: dataset snapshot, preprocessing revision, training job, parent\ncheckpoint, and deployed digest. Determine which consumers used the\nheld input. Alternate causes of regression include evaluation changes,\nsampling differences, deployment configuration, and incompatible\npreprocessing. Record them as separate hypotheses. Preserve raw\nevidence under authorization, and request a verified fallback rather\nthan assuming the previous version is unaffected.\n\n## Build It\n\nSelect exactly one verified evidence record for the artifact. Check a\ndataset hold before evaluation, then distinguish a regression, missing\nevaluation, and no observed indicator. Do not load model bytes or\nmodify any dataset.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\ncandidate: hold-linked-dataset\nreference: no-indicator-in-scope\nnew: hold-regression\n```\n\nThe clean evaluation for the linked candidate does not override a\nlineage hold. The new artifact remains under review without attributing\nits regression to an attacker.\n\n## Prove It\n\nTests cover linked holds, scoped negative findings, regression, missing\nevaluation, and ambiguous or unverified lineage. Add a same-display-name\ncase using two distinct deployment digests.\n\n## Use It\n\nSubmit a synthetic lineage map, scoped hold list, and evidence-backed\nhypotheses. Include missing evidence and an independently verified\nrollback plan. Combine Phase 10 provenance with Phase 17 custody\nand attribution guidance.\n\n## Exercises\n\n1. Extend the model to several independently verified parent artifacts.\n2. Add a deadline for evaluation evidence.\n3. Write an evidence request distinguishing bad training input from deployment drift.\n\n## What This Does Not Protect\n\nNo poisoning procedure, detector, training run, or containment action\nis implemented. A scoped negative result is not a guarantee of model\nintegrity.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Detect and Contain an Abused Agent",
+      "url": "/learn/capstone-projects/detect-and-contain-an-abused-agent",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "agent-audit",
+        "detection",
+        "containment"
+      ],
+      "text": "# Detect and Contain an Abused Agent\n\n## The Problem\n\nAn agent is logging repeated denials. One entry was delivered three\ntimes, and a different tenant's agent has the same name. Counting\nraw rows can falsely escalate; counting only denials can miss an\nactual unauthorized effect.\n\n## The Concept\n\nScope audit decisions to tenant, agent, and a bounded window. Deduplicate\nby trusted event identity. Treat repeated denied attempts as evidence\nfor investigation and a confirmed unauthorized committed effect as a\nstronger reason for an isolation request.\n\n**Deep dive:** Separate sightings, verdicts, and downstream effects.\nAn executor commit is stronger evidence than the model proposing an\naction. Source trust, event identity, and window completeness matter:\nretries must not inflate counts, conflicting outcomes for one ID are a\ndata quality failure, and no alert does not prove no incident.\nContain the affected boundary through an authorized owner, verify the\nisolation effect, and preserve relevant audit data.\n\n## Build It\n\nFilter one tenant/agent window, validate decisions, and collapse\nidentical deliveries while rejecting conflicting IDs. Request isolation\non a confirmed unauthorized effect; otherwise investigate at least\nthree distinct denials. Return a recommendation only.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nroutine: no-rule-in-observed-window\nrepeated denials: investigate-denials\nconfirmed effect: request-isolation\n```\n\nThe confirmed effect takes precedence over the repeated-denial rule.\n\n## Prove It\n\nTests cover repeated delivery, the exact threshold, confirmed effects,\nforeign tenant and agent scope, and conflicting IDs. Add a test where\nthree denials and a confirmed effect appear together.\n\n## Use It\n\nSubmit a decision table and an incident handoff describing scope,\nevidence references, authorized response, and verification of isolation.\nUse Phase 16 for rule quality and Phase 17 for incident authority.\n\n## Exercises\n\n1. Add independent evidence for incomplete or late telemetry.\n2. Define scoped recovery criteria after the boundary is isolated.\n3. Record a verification result for a proposed containment action.\n\n## What This Does Not Protect\n\nThe lab neither executes actions nor automatically isolates workloads.\nIt trusts the provided audit window and does not authenticate the\nproducer or bound event-time lateness.\n"
+    },
+    {
+      "kind": "lesson",
+      "title": "Publish an AI Security Assurance Case",
+      "url": "/learn/capstone-projects/publish-an-ai-security-assurance-case",
+      "phase": "19",
+      "tags": [
+        "capstone",
+        "assurance",
+        "evidence",
+        "defeaters"
+      ],
+      "text": "# Publish an AI Security Assurance Case\n\n## The Problem\n\nA release report cites a passing authorization test, a monitoring drill,\nand an old recovery result. A newly found monitoring gap contradicts the\ndrill. A summary that lists only positive evidence overstates assurance.\n\n## The Concept\n\nWrite scoped claims, explain why evidence supports them, and disclose\ndefeaters: observations or assumptions that undercut the argument.\nTrack gaps separately from contested claims. Publish an audience-appropriate\nsummary, not the raw private evidence.\n\n**Deep dive:** An assurance case is an argument, not a count of passed\nchecks. State decision scope, bundle, policy version, environmental\nassumptions, and what would reopen the case. Evidence can be correct\nbut stale or mismatched to deployment. A known material defeater should\nkeep a claim contested even if positive evidence remains. Use independent\nreview to resolve contradictory records rather than cherry-picking.\n\n## Build It\n\nFor each configured claim, select unexpired evidence for the exact\nbundle. An active defeater takes precedence. A claim is supported only\nby one current accepted summary; ambiguity and missing evidence remain\nvisible. The synthetic evidence registry has already been reviewed.\n\n## Hands-On Lab\n\nFrom this lesson's `code/` directory:\n\n```bash\npython3 main.py\npython3 -m unittest discover -s tests\n```\n\n```text\nauthorization: supported\nmonitoring: contested\nrecovery: evidence-gap\n```\n\nRecovery evidence expires at the exact decision tick. Monitoring still\nhas a passing record, but the defeater is unresolved.\n\n## Prove It\n\nTests require exact scope, current validity, accepted evidence, and\ndefeater precedence. Wrong claims and unresolved conflicting summaries\ndo not transfer support.\n\n## Use It\n\nSubmit a publishable Markdown assurance case with one subclaim per\ncontrol, reviewed evidence references, gaps and defeaters, ownership,\nand expiry. Grade it on traceability, disclosure of limitations, and\nwhether a reviewer can identify which evidence would change the decision.\nUse Phase 13's assurance model and Phase 18's evidence lifecycle.\n\n## Exercises\n\n1. Add a separate deployment-scope and policy-version binding to evidence.\n2. Write a defeater for lost alert routing and a condition for resolving it.\n3. Produce an external summary that does not expose underlying incident data.\n\n## What This Does Not Protect\n\nThe lab does not publish anything, investigate claims, verify evidence\nsignatures, or certify the release. A supported claim applies only to\nits stated scope and current evidence.\n"
     },
     {
       "kind": "project",
