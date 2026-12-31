@@ -237,7 +237,10 @@ pre th, pre td { border: 1px solid var(--line); padding: .5rem .7rem; text-align
 pre th { background: var(--soft); }
 pre fieldset { min-width: 0; border: 0; margin: 0 0 1rem; padding: 0; }
 pre legend { font-weight: bold; }
-pre .lesson-footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; justify-content: space-between; }
+.lesson-footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; justify-content: space-between; }
+.lesson-footer[hidden] { display: none; }
+.quiz-rationale:not([hidden]) { padding: .5rem .75rem; border-left: 3px solid var(--line); }
+.quiz-rationale[data-correct="true"] { border-color: var(--accent); }
 
 .playground {
   --flow-pass: #1a6948;

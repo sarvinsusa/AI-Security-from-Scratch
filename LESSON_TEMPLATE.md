@@ -40,6 +40,12 @@ Build the mental model before the code.
 Implement the smallest safe version. Separate attacker input from
 application-owned policy and use deterministic fixtures.
 
+## Hands-On Lab
+
+Ask the learner to predict an outcome. Give the working directory and a
+copyable command, then show an observed result and explain what it means.
+Label browser previews separately from commands run in a local clone.
+
 ## Prove It
 
 Run the tests and explain what the denied and allowed cases establish.
@@ -69,5 +75,6 @@ State the boundary honestly.
 
 ## Quiz
 
-Use a JSON array of `{question, options, answer}`. Prefer questions that
-distinguish a correct security property from a convincing shortcut.
+Use a JSON array of `{question, options, answer}` with an optional
+`explanation` shown after submission. Prefer short trace-based questions
+that distinguish a correct security property from a convincing shortcut.

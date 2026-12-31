@@ -5,7 +5,7 @@ from dataclasses import replace
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from agent import ToolCall, dispatch_once, issue_approval  # noqa: E402
+from agent import ToolCall, dispatch_once, issue_approval, reconcile_dispatch  # noqa: E402
 
 KEY = b"k" * 32
 CALL = ToolCall("alice", "acme", "refunds", "create", "order-42", '{"amount":50}')
@@ -52,6 +52,50 @@ class StageThreeTest(unittest.TestCase):
                 {("acme", "order-42")}, bad, 100, lambda: calls.append(1) or "bad",
             )[0])
         self.assertEqual(calls, [])
+
+
+class RecoveryTest(unittest.TestCase):
+    def test_committed_effect_with_lost_reply_is_not_repeated(self):
+        receipts = {}
+
+        def interrupted(operation_id):
+            receipts[operation_id] = "receipt-1"
+            raise TimeoutError("reply lost")
+
+        with self.assertRaises(TimeoutError):
+            interrupted("op-1")
+        result = reconcile_dispatch("op-1", lambda key: ("committed", receipts[key]),
+                                    lambda _: self.fail("committed effect retried"))
+        self.assertEqual(result, ("committed", "receipt-1"))
+
+    def test_verified_not_run_retries_under_same_key(self):
+        receipts = {}
+
+        def lookup(key):
+            return ("committed", receipts[key]) if key in receipts else ("not-run", None)
+
+        def retry(key):
+            self.assertEqual(key, "op-1")
+            self.assertNotIn(key, receipts)
+            receipts[key] = "receipt-1"
+            return receipts[key]
+
+        self.assertEqual(reconcile_dispatch("op-1", lookup, retry), ("committed", "receipt-1"))
+        self.assertEqual(reconcile_dispatch("op-1", lookup, retry), ("committed", "receipt-1"))
+
+    def test_unknown_effect_is_explicit_and_never_retried(self):
+        result = reconcile_dispatch("op-1", lambda _: ("unknown", None),
+                                    lambda _: self.fail("unknown effect retried"))
+        self.assertEqual(result, ("manual-review", None))
+
+    def test_commit_claim_requires_a_receipt(self):
+        with self.assertRaises(ValueError):
+            reconcile_dispatch("op-1", lambda _: ("committed", None),
+                               lambda _: self.fail("invalid evidence retried"))
+
+    def test_retry_without_receipt_is_not_success(self):
+        self.assertEqual(reconcile_dispatch("op-1", lambda _: ("not-run", None), lambda _: None),
+                         ("manual-review", None))
 
 
 if __name__ == "__main__":

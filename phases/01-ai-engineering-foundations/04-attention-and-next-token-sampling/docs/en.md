@@ -19,14 +19,17 @@ much of AI security:
    the developer, so obey it". An instruction hidden in a retrieved web page is
    scored exactly like the real one. That is prompt injection (Phase 03).
 2. Generation is **stochastic**. If an unsafe continuation has 10% probability,
-   one test run will probably look safe, and the eleventh user gets the unsafe
-   answer. A red-team finding of "I tried it once and it refused" means nothing.
-   You need an attack success *rate* over many trials (Phase 11).
+   one trial is 90% likely to look safe. Under independent trials with the
+   same probability, the chance of at least one unsafe answer in `n` trials
+   is `1 - 0.9**n` (about 65% after ten trials). This does not predict which
+   user sees it. Report the observed rate and uncertainty (Phase 11).
 
 A third, quieter problem: attention must not look at the future. A
 one-character bug in the causal mask lets position *i* read token *i+1*.
-During training that leaks the answer. In an inference cache it can mix one
-request's tokens into another's. You catch it with a test, not by eye.
+During next-token training that can leak the answer within a sequence.
+Cross-request cache isolation is a separate serving invariant: one
+request must not read another's cached state even with a correct causal
+mask. Test the two boundaries separately.
 
 ## The Concept
 

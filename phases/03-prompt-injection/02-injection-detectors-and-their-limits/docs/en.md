@@ -16,9 +16,18 @@ single aggregate score can hide a completely unhandled attack family.
 
 It then scores both on a labeled set of attacks (plain, homoglyph, zero-width, punctuation, paraphrase, base64) and benign lookalikes. Results are reported as **precision** and **recall**.
 
+## Hands-On Lab
+
+Predict whether improved detection also eliminates false alarms. Run
+locally from this lesson directory:
+
 ```bash
 python3 code/main.py
 ```
+
+On this fixture, recall rises from `0.38` to `0.75`, while both detectors
+have `fp: 2`. Better recall is not evidence that the detector can grant
+or revoke tool permissions.
 
 ## Prove It
 ```bash

@@ -25,9 +25,20 @@ exceptions, and retention schedule clearly.
 
 ## Build It
 
+Make the tombstone authoritative for serving independently of async purge.
+
+## Hands-On Lab
+
+Predict which changes first: visibility or physical removal of derivatives.
+Run locally from this lesson directory:
+
 ```bash
 python3 code/main.py
 ```
+
+Expect `Immediately after tombstone retrieval: ()` and
+`Other tenant unaffected: ('doc-1',)`. This distinguishes scoped serving
+denial from eventual deletion.
 
 The local store tracks a source, chunk, vector reference, tenant-scoped cache,
 tombstone, pending purge, and minimal audit events. The demo shows immediate

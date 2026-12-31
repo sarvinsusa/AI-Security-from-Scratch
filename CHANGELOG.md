@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Keep guided lesson navigation in route order; add mobile lab shortcuts,
+  quiz rationales, linked stage guides, and graded dispatch recovery.
+- Standardize lab handoffs and add a worked release-gate comparison.
 - Complete Phase 19 with 12 offline capstones covering secure agents and
   retrieval, evidence-based red-team reporting, model admission, privacy,
   incident response, and an assurance case. All 20 roadmap phases are complete.

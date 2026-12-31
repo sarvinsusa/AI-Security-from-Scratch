@@ -387,7 +387,7 @@ def learning_paths_page():
             delivery_label = "Open final lesson resources"
             effort = f"~{lesson_time} of lessons, plus time to prepare your deliverable"
         links = "".join(
-            f'<li><a href="{url}" data-route-lesson="{url}">{escape(LESSONS[url].title)}</a></li>'
+            f'<li><a href="{url}?path={path.slug}" data-route-lesson="{url}">{escape(LESSONS[url].title)}</a></li>'
             for url in path.lessons
         )
         eyebrow = "Recommended route" if path.slug == "secure-agents-and-tools" else "Guided route"
@@ -399,7 +399,7 @@ def learning_paths_page():
   <p><strong>Estimated effort:</strong> {effort}</p>
   <p><strong>Final deliverable:</strong> {escape(path.deliverable)}
     <a href="{delivery_url}" data-route-deliverable>{delivery_label}</a></p>
-  <p><a class="button primary" href="{path.lessons[0]}" data-route-action aria-describedby="{path.slug}-title">Start route</a></p>
+  <p><a class="button primary" href="{path.lessons[0]}?path={path.slug}" data-route-action aria-describedby="{path.slug}-title">Start route</a></p>
   <p class="muted" data-route-progress></p>
   <ol>{links}</ol>
 </article>""")
@@ -432,10 +432,27 @@ def projects_page():
 
 
 def project_page(project):
-    stages = "".join(
-        f'<li><strong>{escape(stage["title"])}</strong><p>{escape(stage["summary"])}</p></li>'
-        for stage in project.data["stages"]
-    )
+    stages = []
+    stage_guides = []
+    for number, stage in enumerate(project.data["stages"], 1):
+        anchor = f'stage-{stage["id"]}'
+        title = escape(stage["title"])
+        summary = escape(stage["summary"])
+        source = project.folder / "stages" / stage["id"] / "docs" / "en.md"
+        body = source.read_text(encoding="utf-8").partition("\n")[2]
+        guide = MARKDOWN.render(body)
+        command = (f"python3 scripts/project_test.py {project.id} --stage {number} "
+                   f"--path learning-artifacts/{project.id}")
+        grading = (f"<p>Run from the repository root after initializing your workspace:</p>"
+                   f'{highlight_code(command, "bash", "")}') if command not in body else ""
+        stages.append(f'<li><a href="#{anchor}">{title}</a><p>{summary}</p></li>')
+        stage_guides.append(f"""
+<section id="{anchor}" class="panel">
+  <h3>Stage {number}: {title}</h3>
+  <p><strong>Passing shows:</strong> {summary}</p>
+  {guide}
+  {grading}
+</section>""")
     prereqs = "".join(
         f'<li><a href="/learn/{Path(item["path"]).parts[-2][3:]}/{Path(item["path"]).parts[-1][3:]}">'
         f'{escape(item["title"])}</a></li>'
@@ -451,9 +468,10 @@ def project_page(project):
   <p class="lede">{escape(project.data["summary"])}</p>
   <div class="project-columns">
     <section><h2>What you will build</h2><p>{escape(project.data["youWillBuild"])}</p><h2>Prerequisites</h2><ul>{prereqs}</ul></section>
-    <section><h2>Four stages</h2><ol>{stages}</ol></section>
+    <section><h2>Stages</h2><ol>{"".join(stages)}</ol></section>
   </div>
   <section class="lesson-copy project-readme">{readme}</section>
+  <section class="lesson-copy"><h2>Stage instructions</h2>{"".join(stage_guides)}</section>
 </main>""")
 
 
@@ -521,9 +539,13 @@ def quiz(lesson):
             f'<label><input required type="radio" name="question-{index}" value="{option_index}"> {escape(option)}</label>'
             for option_index, option in enumerate(question["options"])
         )
+        explanation = escape(question.get("explanation", ""))
+        answer = escape(question["options"][question["answer"]])
         fields.append(
             f'<fieldset data-answer="{question["answer"]}">'
-            f'<legend>{index}. {escape(question["question"])}</legend>{options}</fieldset>'
+            f'<legend>{index}. {escape(question["question"])}</legend>{options}'
+            f'<p class="quiz-rationale" hidden><strong>Correct answer:</strong> {answer}'
+            f'{" — " + explanation if explanation else ""}</p></fieldset>'
         )
     return f"""
 <form id="quiz" class="panel">
@@ -917,6 +939,7 @@ def lesson_page(lesson, lab_results="", *, scenario=None):
     source = (lesson.folder / "docs/en.md").read_text(encoding="utf-8").partition("\n")[2]
     tokens = MARKDOWN.parse(source)
     sections = []
+    lab_anchor = ""
     for index, token in enumerate(tokens):
         if token.type == "heading_open" and token.tag in {"h2", "h3"}:
             title = tokens[index + 1].content
@@ -924,6 +947,8 @@ def lesson_page(lesson, lab_results="", *, scenario=None):
             token.attrSet("id", anchor)
             if title == "Learning Objectives":
                 token.attrSet("class", "objectives")
+            if title == "Hands-On Lab" or (title == "Build It" and not lab_anchor):
+                lab_anchor = anchor
             sections.append((anchor, title))
     article = MARKDOWN.renderer.render(tokens, MARKDOWN.options, {})
     phase = f"Phase {lesson.phase} / {PHASES[lesson.phase]}"
@@ -1016,14 +1041,37 @@ def lesson_page(lesson, lab_results="", *, scenario=None):
         f'<a class="button" href="{ordered[index + 1].url}">{escape(ordered[index + 1].title)} →</a>'
         if index + 1 < len(ordered) else ""
     )
+    route_links = []
+    for path in LEARNING_PATHS:
+        if lesson.url not in path.lessons:
+            continue
+        step = path.lessons.index(lesson.url)
+        if step + 1 < len(path.lessons):
+            next_url = f"{path.lessons[step + 1]}?path={path.slug}"
+            next_label = f"Next in {path.title}"
+        elif path.project:
+            next_url = PROJECTS[path.project].url
+            next_label = f"Open {PROJECTS[path.project].data['title']}"
+        else:
+            next_url = "#artifacts"
+            next_label = "Open final lesson resources"
+        route_links.append(
+            f'<nav class="lesson-footer" data-lesson-route="{path.slug}" aria-label="{escape(path.title)}" hidden>'
+            f'<a class="button" href="/learning-paths#{path.slug}">Back to path</a>'
+            f'<a class="button primary" href="{next_url}">{escape(next_label)}</a></nav>'
+        )
+    jump = f'<a class="button" href="#{lab_anchor}">Jump to local lab steps</a>' if lab_anchor else ""
     return page(lesson.title, f"""
 <div class="lesson-layout">
   <aside class="sidebar">
+    <details id="phase-navigation">
+    <summary>Lessons in this phase</summary>
     <nav aria-label="Lessons in this phase">
       <a href="/catalog#phase-{lesson.phase}">← All phases</a>
       <p class="eyebrow">{escape(phase)}</p>
       {sidebar}
     </nav>
+    </details>
   </aside>
   <main class="lesson" id="main" data-lesson="{lesson.url}">
     <div class="lesson-top">
@@ -1035,6 +1083,7 @@ def lesson_page(lesson, lab_results="", *, scenario=None):
     </div>
     <article>
       <h1>{escape(lesson.title)}</h1>
+      {jump}
       {intro}
       <p class="lesson-meta">
         <strong>Type:</strong> {escape(metadata["type"])}
@@ -1067,6 +1116,7 @@ def lesson_page(lesson, lab_results="", *, scenario=None):
         <ul>{artifacts}</ul>
       </section>
     </article>
-    <nav class="lesson-footer" aria-label="Previous and next lessons">{previous}{following}</nav>
+    <nav class="lesson-footer" id="curriculum-navigation" aria-label="Previous and next lessons">{previous}{following}</nav>
+    {"".join(route_links)}
   </main>
 </div>""")

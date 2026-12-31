@@ -32,9 +32,20 @@ threshold reliably identifies membership.
 
 ## Build It
 
+Check tenant scope before returning any representation of a result, including
+scores and identifiers.
+
+## Hands-On Lab
+
+Predict whether an ID filter by itself protects a separate score endpoint.
+Run locally from this lesson directory:
+
 ```bash
 python3 code/main.py
 ```
+
+Expect a raw score in the deliberately unscoped comparison and `()` for
+the unauthorized tenant's scoped result.
 
 The program shows an unscoped score leak, a synthetic membership guess, and an
 empty result for an unauthorized tenant. No model is downloaded and no

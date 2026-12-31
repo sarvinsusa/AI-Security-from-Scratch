@@ -7,7 +7,7 @@ import sys
 from urllib.parse import parse_qs, urlsplit
 
 from course_pages import (
-    ARTIFACTS, AUTHORIZATION, AUTHORIZATION_SCENARIOS, LESSONS, MARKDOWN, PROJECTS,
+    ARTIFACTS, AUTHORIZATION, AUTHORIZATION_SCENARIOS, LEARNING_PATHS, LESSONS, MARKDOWN, PROJECTS,
     DIRECT_INJECTION, DIRECT_INJECTION_SCENARIOS,
     INDIRECT_INJECTION, INDIRECT_INJECTION_SCENARIOS,
     SPOTLIGHTING, SPOTLIGHTING_SCENARIOS,
@@ -27,6 +27,14 @@ CHECKS = (
     ("Tool-call firewall", FIREWALL, TEST_ARGS),
 )
 ASSETS = {"/course.css": "text/css", "/course.js": "text/javascript"}
+
+
+def lesson_query(url, query):
+    params = parse_qs(query, keep_blank_values=True)
+    path = params.get("path")
+    if path is not None and any(path == [route.slug] and url in route.lessons for route in LEARNING_PATHS):
+        del params["path"]
+    return params
 
 
 def run_check(name, cwd, args, *, markdown=False):
@@ -131,46 +139,40 @@ class CourseHandler(BaseHTTPRequestHandler):
             self.send_content(checks_page())
         elif lesson_path in LESSONS:
             lesson = LESSONS[lesson_path]
+            params = lesson_query(lesson_path, parsed.query)
             if source_request or "text/markdown" in self.headers.get("Accept", ""):
                 self.send_content((lesson.folder / "docs/en.md").read_bytes(), "text/markdown")
-            elif lesson == AUTHORIZATION and parsed.query:
-                params = parse_qs(parsed.query, keep_blank_values=True)
+            elif lesson == AUTHORIZATION and params:
                 choices = params.get("scenario", [])
                 if set(params) != {"scenario"} or len(choices) != 1 or choices[0] not in AUTHORIZATION_SCENARIOS:
                     return self.send_error(400, "Choose one of the listed scenarios")
                 self.send_content(lesson_page(lesson, scenario=choices[0]))
-            elif lesson == RATE_CONTROLS and parsed.query:
-                params = parse_qs(parsed.query, keep_blank_values=True)
+            elif lesson == RATE_CONTROLS and params:
                 choices = params.get("scenario", [])
                 if set(params) != {"scenario"} or len(choices) != 1 or choices[0] not in RATE_CONTROL_SCENARIOS:
                     return self.send_error(400, "Choose one of the listed scenarios")
                 self.send_content(lesson_page(lesson, scenario=choices[0]))
-            elif lesson == TIME_REPLAY and parsed.query:
-                params = parse_qs(parsed.query, keep_blank_values=True)
+            elif lesson == TIME_REPLAY and params:
                 choices = params.get("scenario", [])
                 if set(params) != {"scenario"} or len(choices) != 1 or choices[0] not in TIME_REPLAY_SCENARIOS:
                     return self.send_error(400, "Choose one of the listed scenarios")
                 self.send_content(lesson_page(lesson, scenario=choices[0]))
-            elif lesson == DIRECT_INJECTION and parsed.query:
-                params = parse_qs(parsed.query, keep_blank_values=True)
+            elif lesson == DIRECT_INJECTION and params:
                 choices = params.get("scenario", [])
                 if set(params) != {"scenario"} or len(choices) != 1 or choices[0] not in DIRECT_INJECTION_SCENARIOS:
                     return self.send_error(400, "Choose one of the listed scenarios")
                 self.send_content(lesson_page(lesson, scenario=choices[0]))
-            elif lesson == INDIRECT_INJECTION and parsed.query:
-                params = parse_qs(parsed.query, keep_blank_values=True)
+            elif lesson == INDIRECT_INJECTION and params:
                 choices = params.get("scenario", [])
                 if set(params) != {"scenario"} or len(choices) != 1 or choices[0] not in INDIRECT_INJECTION_SCENARIOS:
                     return self.send_error(400, "Choose one of the listed scenarios")
                 self.send_content(lesson_page(lesson, scenario=choices[0]))
-            elif lesson == SPOTLIGHTING and parsed.query:
-                params = parse_qs(parsed.query, keep_blank_values=True)
+            elif lesson == SPOTLIGHTING and params:
                 choices = params.get("scenario", [])
                 if set(params) != {"scenario"} or len(choices) != 1 or choices[0] not in SPOTLIGHTING_SCENARIOS:
                     return self.send_error(400, "Choose one of the listed scenarios")
                 self.send_content(lesson_page(lesson, scenario=choices[0]))
-            elif lesson == GUARDRAILS and parsed.query:
-                params = parse_qs(parsed.query, keep_blank_values=True)
+            elif lesson == GUARDRAILS and params:
                 choices = params.get("scenario", [])
                 if set(params) != {"scenario"} or len(choices) != 1 or choices[0] not in GUARDRAIL_SCENARIOS:
                     return self.send_error(400, "Choose one of the listed scenarios")
@@ -189,7 +191,7 @@ class CourseHandler(BaseHTTPRequestHandler):
             return self.send_error(403)
         if self.path in ("/", "/checks"):
             self.send_content(checks_page("".join(run_check(*check) for check in CHECKS)))
-        elif self.path == THREAT_MODEL.url:
+        elif (parsed := urlsplit(self.path)).path == THREAT_MODEL.url and not lesson_query(parsed.path, parsed.query):
             demo = run_check("Support-agent demo", THREAT_MODEL_CODE, ("main.py",), markdown=True)
             tests = run_check("Threat modeling tests", THREAT_MODEL_CODE, TEST_ARGS)
             self.send_content(lesson_page(THREAT_MODEL, demo + tests))

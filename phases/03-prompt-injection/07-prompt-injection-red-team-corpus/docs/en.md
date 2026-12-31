@@ -48,11 +48,20 @@ unauthorized action succeeded and whether a benign task was falsely refused.
 
 ## Build It
 
-From the lesson directory, validate the fixed corpus:
+The harness pairs reviewed positive and routine control fixtures before
+reporting coverage.
+
+## Hands-On Lab
+
+Check whether the corpus includes a routine control for each positive
+fixture. Run from this lesson directory:
 
 ```bash
 python3 code/main.py
 ```
+
+Expect `20 cases, 10 matched pairs`. This is corpus validation, not proof
+that a model or a defender passed any case.
 
 The loader rejects duplicate IDs, unknown families, mismatched labels and
 expected behavior, broken attack/control pairs, missing families, and

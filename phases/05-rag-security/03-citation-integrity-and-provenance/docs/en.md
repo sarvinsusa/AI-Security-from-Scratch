@@ -32,11 +32,19 @@ quality and claim-support evaluation.
 
 ## Build It
 
-Run:
+Require an exact source and version before binding the quoted evidence.
+
+## Hands-On Lab
+
+Predict whether a citation survives a stale source version even if its
+text looks plausible. Run locally from this lesson directory:
 
 ```bash
 python3 code/main.py
 ```
+
+Expect `Citation accepted: True` for the current source and
+`source_version_mismatch` for the stale case.
 
 The demo validates one quote from a synthetic support policy and rejects a
 citation that claims a stale version. `content_sha256` is computed from the

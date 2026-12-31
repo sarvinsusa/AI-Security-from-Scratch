@@ -2,6 +2,7 @@ import http.client
 from http.server import HTTPServer
 import json
 from pathlib import Path
+import re
 import threading
 import unittest
 
@@ -71,7 +72,7 @@ class CourseSiteTest(unittest.TestCase):
         self.assertIn("Recommended route", agents)
         self.assertIn("Estimated effort:", agents)
         self.assertIn("12h staged project", agents)
-        self.assertIn('href="/learn/agents-tools-and-mcp/tool-call-firewall" data-route-action', agents)
+        self.assertIn('href="/learn/agents-tools-and-mcp/tool-call-firewall?path=secure-agents-and-tools" data-route-action', agents)
         self.assertIn('data-route-lesson="/learn/rag-security/permission-aware-retrieval"', agents)
         self.assertIn('data-route-lesson="/learn/red-teaming-and-evals/attack-success-rate-harness"', agents)
         self.assertIn('href="/projects/secure-agent-capstone" data-route-deliverable', agents)
@@ -79,6 +80,27 @@ class CourseSiteTest(unittest.TestCase):
         self.assertIn("Final deliverable:", foundations)
         self.assertIn("/agent-loop-and-tool-calling#artifacts", foundations)
         self.assertNotIn("/projects/", foundations)
+
+    def test_route_lessons_offer_contextual_navigation_and_lab_jump(self):
+        url = "/learn/agents-tools-and-mcp/request-bound-approvals"
+        status, lesson = self.request(f"{url}?path=secure-agents-and-tools")
+        self.assertEqual(status, 200)
+        self.assertIn('data-lesson-route="secure-agents-and-tools"', lesson)
+        self.assertIn('/detect-suspicious-ai-tool-traces?path=secure-agents-and-tools', lesson)
+        self.assertIn('id="curriculum-navigation"', lesson)
+        self.assertIn('<summary>Lessons in this phase</summary>', lesson)
+        self.assertIn('>Jump to local lab steps</a>', lesson)
+        self.assertIn('class="quiz-rationale" hidden', lesson)
+        self.assertIn("does not authorize different arguments", lesson)
+
+    def test_project_stage_links_reach_guides_with_grader_commands(self):
+        status, project = self.request("/projects/secure-agent-capstone")
+        self.assertEqual(status, 200)
+        self.assertIn('href="#stage-03-dispatch-once"', project)
+        self.assertIn('id="stage-03-dispatch-once"', project)
+        self.assertIn("verified absence", project)
+        stage = project.split('id="stage-03-dispatch-once"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("--stage 3 --path learning-artifacts/secure-agent-capstone", re.sub(r"<[^>]+>", "", stage))
 
     def test_new_phase_lessons_render_from_curriculum(self):
         for path, title in (

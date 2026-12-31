@@ -44,6 +44,39 @@ if (lesson) {
   const quiz = lesson.querySelector("#quiz");
   const questions = [...quiz.querySelectorAll("fieldset")];
   const feedback = quiz.querySelector("#quiz-feedback");
+  for (const question of questions) {
+    const options = [...question.querySelectorAll("label")];
+    for (let index = options.length - 1; index > 0; index--) {
+      const other = Math.floor(Math.random() * (index + 1));
+      [options[index], options[other]] = [options[other], options[index]];
+    }
+    question.querySelector(".quiz-rationale").before(...options);
+  }
+  const phaseNavigation = document.querySelector("#phase-navigation");
+  const narrow = matchMedia("(max-width: 700px)");
+  phaseNavigation.open = !narrow.matches;
+  narrow.addEventListener("change", (event) => { phaseNavigation.open = !event.matches; });
+
+  const path = new URLSearchParams(location.search).get("path");
+  const route = [...lesson.querySelectorAll("[data-lesson-route]")]
+    .find((nav) => nav.dataset.lessonRoute === path);
+  if (route) {
+    document.querySelector("#curriculum-navigation").hidden = true;
+    route.hidden = false;
+    for (const form of lesson.querySelectorAll("#playground form")) {
+      if (form.method === "get") {
+        const field = document.createElement("input");
+        field.type = "hidden";
+        field.name = "path";
+        field.value = path;
+        form.append(field);
+      } else {
+        const action = new URL(form.action);
+        action.searchParams.set("path", path);
+        form.action = action;
+      }
+    }
+  }
   let state = { checkpoints: [], passed: false };
   try {
     const saved = JSON.parse(storage.read(key));
@@ -71,9 +104,14 @@ if (lesson) {
   });
   quiz.addEventListener("submit", (event) => {
     event.preventDefault();
-    const score = questions.filter(
-      (question) => question.querySelector("input:checked")?.value === question.dataset.answer,
-    ).length;
+    let score = 0;
+    for (const question of questions) {
+      const correct = question.querySelector("input:checked")?.value === question.dataset.answer;
+      if (correct) score++;
+      const rationale = question.querySelector(".quiz-rationale");
+      rationale.dataset.correct = String(correct);
+      rationale.hidden = false;
+    }
     const passed = score === questions.length;
     feedback.textContent = `${score}/${questions.length} correct. ${passed ? "Quiz passed." : "Review the lesson and try again."}`;
     if (passed) {

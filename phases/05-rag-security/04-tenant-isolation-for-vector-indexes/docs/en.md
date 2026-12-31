@@ -24,11 +24,18 @@ to make the cross-tenant failure visible.
 
 ## Build It
 
-Run:
+Scope candidate generation using the server-owned principal before ranking.
+
+## Hands-On Lab
+
+Predict whether sharing a group name permits cross-tenant retrieval.
+Run locally from this lesson directory:
 
 ```bash
 python3 code/main.py
 ```
+
+Expect the global preview to show both tenants but `Scoped search tenants: tenant-a`.
 
 The local fixture contains two tenants with a `finance` group and a document
 called `payroll` in each. Global search can return both tenants. Scoped search

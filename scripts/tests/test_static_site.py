@@ -21,8 +21,10 @@ class StaticSiteTest(unittest.TestCase):
             self.assertIn('href="/course/learning-paths#secure-agents-and-tools"', home)
             paths = (output / "learning-paths/index.html").read_text(encoding="utf-8")
             firewall = "/learn/agents-tools-and-mcp/tool-call-firewall"
-            self.assertIn(f'href="/course{firewall}" data-route-lesson="{firewall}"', paths)
+            self.assertIn(f'href="/course{firewall}?path=secure-agents-and-tools" data-route-lesson="{firewall}"', paths)
             self.assertIn('href="/course/projects/secure-agent-capstone" data-route-deliverable', paths)
+            approvals = (output / "learn/agents-tools-and-mcp/request-bound-approvals/index.html").read_text(encoding="utf-8")
+            self.assertIn('href="/course/learn/detection-engineering/detect-suspicious-ai-tool-traces?path=secure-agents-and-tools"', approvals)
             self.assertTrue((output / "learn/prompt-injection/quarantine-llm-and-capability-separation/index.html").is_file())
             self.assertTrue((output / "learn/prompt-injection/prompt-injection-red-team-corpus/index.html").is_file())
             self.assertTrue((output / "learn/agents-tools-and-mcp/audit-evidence-for-tool-actions/index.html").is_file())

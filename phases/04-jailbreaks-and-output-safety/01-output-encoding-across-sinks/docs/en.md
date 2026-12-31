@@ -27,9 +27,17 @@ It demonstrates an HTML payload, a SQL injection string, and shell
 metacharacters without executing them. The command representation is an
 allowlisted argv tuple.
 
+## Hands-On Lab
+
+Predict which outputs use escaping and which keep the input separate from
+the command or statement. Run locally from this lesson directory:
+
 ```bash
 python3 code/main.py
 ```
+
+Expect an `HTML:` line with escaped markup and a `SQL:` line containing a
+`?` placeholder with a separate value. The demo executes neither form.
 
 ## Prove It
 

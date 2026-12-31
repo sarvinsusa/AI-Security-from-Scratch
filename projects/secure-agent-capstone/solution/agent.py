@@ -145,6 +145,20 @@ def dispatch_once(database, key, call, permissions, allowed_resources, approval,
         connection.close()
 
 
+def reconcile_dispatch(operation_id, lookup, retry):
+    status, receipt = lookup(operation_id)
+    if status == "committed" and receipt:
+        return "committed", receipt
+    if status == "not-run" and receipt is None:
+        receipt = retry(operation_id)
+        if not receipt:
+            return "manual-review", None
+        return "committed", receipt
+    if status == "unknown" and receipt is None:
+        return "manual-review", None
+    raise ValueError("invalid downstream evidence")
+
+
 def audit_event(stage, allowed, reason):
     return {
         "schema": 1,

@@ -26,9 +26,17 @@ It compares four defenses:
 3. **nonce delimiters**: random per-request tags the attacker can't guess (spotlighting).
 4. **isolation**: the summarizer gets **no tools**, so injection has nothing to call.
 
+## Hands-On Lab
+
+Predict whether removing tool authority is enough to keep the toy
+summarizer useful on a benign message. Run locally from this lesson directory:
+
 ```bash
 python3 code/main.py
 ```
+
+Compare `exfiltrated=False` on the isolated rows with the other simulated
+outcomes. These flags come from the local fixture; they are not live effects.
 
 ## Prove It
 ```bash

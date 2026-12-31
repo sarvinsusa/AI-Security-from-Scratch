@@ -38,11 +38,18 @@ JSON is untrusted; structural validation does not make the action safe.
 
 ## Build It
 
-Run the deterministic standard-library lab from this directory:
+The lab uses separate planner and tool-broker components, with scoped
+capabilities supplied by the application.
+
+## Hands-On Lab
+
+Predict which proposal the broker will allow. Run from this lesson directory:
 
 ```bash
-python3 main.py
+python3 code/main.py
 ```
+
+Expect one `BLOCK` and one `ALLOW` with a simulated result.
 
 The model-like planner proposes a destructive action after an injected
 instruction. The broker denies it because this request received only the exact

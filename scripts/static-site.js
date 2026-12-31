@@ -9,7 +9,10 @@ async function showStaticScenario(route, scenario) {
     if (!html) throw new Error("Unknown fixed scenario");
     const parsed = new DOMParser().parseFromString(html, "text/html");
     document.querySelector("#playground").replaceWith(parsed.body.firstElementChild);
-    history.replaceState(null, "", `${location.pathname}?scenario=${encodeURIComponent(scenario)}#playground`);
+    const url = new URL(location.href);
+    url.searchParams.set("scenario", scenario);
+    url.hash = "playground";
+    history.replaceState(null, "", url);
   } catch (error) {
     const status = document.querySelector("#playground .playground");
     if (status) {

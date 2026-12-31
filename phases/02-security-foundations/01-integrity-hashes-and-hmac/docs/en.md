@@ -16,9 +16,18 @@ its integrity claim.
 - signs a JSON **manifest** (name, version, sha256) with **HMAC-SHA256**, using canonical JSON so key order doesn't matter
 - verifies with `hmac.compare_digest`, a constant-time comparison, and checks the weights against the signed hash
 
+## Hands-On Lab
+
+Predict which artifact a verifier can trust when the publisher's manifest
+is authenticated. Run locally from this lesson directory:
+
 ```bash
 python3 code/main.py
 ```
+
+Expect `HMAC accepts original: True` and `HMAC accepts swapped weights: False`.
+The trusted manifest binds the content; a matching hash supplied alongside
+untrusted bytes does not.
 
 ## Prove It
 ```bash

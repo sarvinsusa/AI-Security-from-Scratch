@@ -19,9 +19,18 @@ language model to forget them later.
 | `post_filter_retrieve` | no | top-k first, then filter, so users get too few results |
 | `pre_filter_retrieve` | no | filters by ACL *before* ranking; correct and complete |
 
+## Hands-On Lab
+
+Predict what happens when the top two global results are disallowed. Run
+locally from this lesson directory:
+
 ```bash
 python3 code/main.py
 ```
+
+Expect `post_filter_retrieve` to return `[]`, and `pre_filter_retrieve` to
+return `['handbook', 'faq']`. Filtering first protects the boundary
+without spending ranking slots on inaccessible documents.
 
 ## Prove It
 ```bash

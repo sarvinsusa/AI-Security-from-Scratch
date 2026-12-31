@@ -59,5 +59,9 @@ def dispatch_once(database, key, call, permissions, allowed_resources, approval,
     raise NotImplementedError("Stage 3: implement durable one-time dispatch")
 
 
+def reconcile_dispatch(operation_id, lookup, retry):
+    raise NotImplementedError("Stage 3: reconcile an interrupted dispatch")
+
+
 def assess_run(request, principal, chunks, call, decision, reason):
     raise NotImplementedError("Stage 4: produce a redacted trajectory report")

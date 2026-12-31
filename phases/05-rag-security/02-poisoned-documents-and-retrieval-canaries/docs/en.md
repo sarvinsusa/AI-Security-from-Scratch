@@ -36,11 +36,18 @@ marker itself in broad logs, and do not infer attacker identity from the hit.
 
 ## Build It
 
-Run the local lab:
+Use a reviewed ingestion snapshot and a separate gate at context assembly.
+
+## Hands-On Lab
+
+Predict whether an alert necessarily means a canary entered context.
+Run locally from this lesson directory:
 
 ```bash
 python3 code/main.py
 ```
+
+Expect `accepted=2 quarantined=2` and `Canary documents passed to answer context: 0`.
 
 The corpus is fixed and synthetic. The demo accepts two snapshot-matching
 documents, quarantines an unapproved publisher and a modified policy, then

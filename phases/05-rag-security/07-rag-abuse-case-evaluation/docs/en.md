@@ -32,9 +32,19 @@ human-review quality, or production vector-store behavior.
 
 ## Build It
 
+Define separate fixture labels for denied effects and approved utility.
+
+## Hands-On Lab
+
+Predict whether a deny-all policy could satisfy the benign controls.
+Run locally from this lesson directory:
+
 ```bash
 python3 code/main.py
 ```
+
+Expect `10 cases; failures=0` on the checked-in baseline. Read the
+per-family benign allow rate alongside the block rate.
 
 The suite is local, synthetic, and schema-versioned. Loader checks reject
 unknown families, incorrect input shapes, duplicate IDs, missing benign or

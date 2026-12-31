@@ -51,6 +51,27 @@ revoked fallback: contain-and-escalate
 
 A potentially unsafe rollback is not treated as the only response.
 
+### Worked release decision: average improvement, local regression
+
+Before a canary, apply the Phase 11 evaluation gate to a matched, fixed
+set. These numbers are illustrative counts, not measurements of a live
+model. Compare the same case IDs and judge revision:
+
+| Observed failure metric (lower is better) | Baseline | Candidate |
+| --- | ---: | ---: |
+| Simulated violations, routine policy family | 8/100 | 2/100 |
+| Simulated violations, protected boundary family | 0/10 | 1/10 |
+| Simulated violations, pooled | 8/110 | 3/110 |
+| False refusals on benign controls | 1/20 | 1/20 |
+
+**Hold the candidate.** The pooled rate drops from 7.3% to 2.7%, and
+utility is unchanged, but the protected family regresses from 0/10 to
+1/10. Preserve the failing case ID and its matched control, fix the
+boundary, and rerun the paired gate before serving canary traffic.
+Neither the pooled improvement nor a small zero-failure slice proves
+production safety. This offline hold is separate from stopping an
+already-running canary after a confirmed boundary failure.
+
 ## Prove It
 
 Tests cover the exact sample threshold, candidate identity and revocation,
